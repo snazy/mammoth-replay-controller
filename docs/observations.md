@@ -4,6 +4,32 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth 0.6.0 doesn't cache Gradle 9's version-catalog accessors (observed, 2026-11-28)
+
+Every Gradle job of the prototype warns "Omitted 8 Gradle files outside a supported workspace"
+(scored seed, main-03 with 10, main-04 run 46170116090). The listed files are the two
+`caches/9.7.1/kotlin-dsl/accessors/<32-hex>-VC/` workspaces, one per version catalog (`libs`,
+`baselibs`). Mammoth's workspace pattern (`src/cache/immutable-workspaces.ts`, v0.6.0 and current
+`main`) recognises `accessors/<32-hex>` and `<32-hex>-PS` only, so it skips the `-VC` layout
+as a whole, without failing the save.
+
+- Effect: every job regenerates the version-catalog accessors, while the incumbent restores
+  them with the rest of the Gradle user home. That's a small time bias against Mammoth, likely
+  around a second per job; not measured.
+- Mammoth gap, not a replay defect. It stays as it is for the scored campaign, because the
+  Mammoth version is fixed.
+
+The other warnings are noise for the comparison:
+
+- Store Cache, "Worker merge selected winners for N differing contributions": several workers
+  produced the same `build-cache-1` key with different bytes (non-reproducible task outputs), and
+  Mammoth kept one (`choose-worker-directory`). N was 3256 in the cold seed and 14 in main-04; the
+  log lists 10.
+- `actions/setup-java` deprecations (`gpg-passphrase`, `server-username`, `server-password`): the
+  prototype has them in every job, the reference only in `Website`. Both use the same
+  `dev-tool-java` action with these inputs, so why the reference shows fewer annotations is
+  unclear. They have no effect on caching.
+
 ## Mammoth's partial saves let reruns get past Maven Central throttling (observed, 2026-11-27)
 
 Scored seed, caches cleared just before. In both variants only `intTest` failed in attempt 1;
