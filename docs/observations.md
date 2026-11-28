@@ -16,8 +16,9 @@ as a whole, without failing the save.
 - Effect: every job regenerates the version-catalog accessors, while the incumbent restores
   them with the rest of the Gradle user home. That's a small time bias against Mammoth, likely
   around a second per job; not measured.
-- Mammoth gap, not a replay defect. It stays as it is for the scored campaign, because the
-  Mammoth version is fixed.
+- Mammoth gap, not a replay defect. Gradle has written `-VC` folders, next to `<hash>` and
+  `<hash>-PS`, since 8.1. Fixed in Mammoth 0.7.0. The scored campaign stays on 0.6.0 so that
+  all events use the same Mammoth version.
 
 The other warnings are noise for the comparison:
 
