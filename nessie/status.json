@@ -1,16 +1,54 @@
 {
  "applied_events": 9,
- "at": "2026-11-28T21:07:13Z",
+ "at": "2026-11-28T21:22:20Z",
  "current": "scored/pr-05",
  "exceptions": [],
  "finished": false,
  "not_before": "2026-11-28T21:22:11Z",
- "notes": [],
+ "notes": [
+  "create_ref reference scored/pr-05 done",
+  "create_pr reference scored/pr-05 done",
+  "create_ref mammoth scored/pr-05 done",
+  "create_pr mammoth scored/pr-05 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/pr-05",
+   "ref": "heads/replay/scored/pr-05",
+   "repo": "snazy/nessie-mammoth-reference",
+   "sha": "fb7c44ea6376abbc90506b90d4b16e0171a60d44",
+   "type": "create_ref",
+   "variant": "reference"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-05",
+   "head": "replay/scored/pr-05",
+   "repo": "snazy/nessie-mammoth-reference",
+   "title": "Update dependency com.github.dasniko:testcontainers-keycloak to v4.4.0 (PR 13116)",
+   "type": "create_pr",
+   "variant": "reference"
+  },
+  {
+   "event": "scored/pr-05",
+   "ref": "heads/replay/scored/pr-05",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "sha": "19c5eb295ed3c055a0093fb2d96f73f3ca3d82b8",
+   "type": "create_ref",
+   "variant": "mammoth"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-05",
+   "head": "replay/scored/pr-05",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "title": "Update dependency com.github.dasniko:testcontainers-keycloak to v4.4.0 (PR 13116)",
+   "type": "create_pr",
+   "variant": "mammoth"
+  }
+ ],
  "profile": "nessie",
  "total_events": 47,
- "waiting": [
-  "scored/pr-05: not before 2026-11-28T21:22:11Z"
- ]
+ "waiting": []
 }
