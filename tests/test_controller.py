@@ -498,6 +498,26 @@ class TestClassify(unittest.TestCase):
         patterns = profile["controller"]["failure_patterns"]
         self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure")
 
+    def test_gradle_repository_timeout_is_infrastructure(self):
+        # the plugin portal timed out in most jobs of reference run 46228871850, attempt 1
+        log = (
+            "2026-11-29T05:27:07.0000000Z > Could not download develocity-gradle-plugin-4.6.0.jar (com.gradle:develocity-gradle-plugin:4.6.0)\n"
+            "2026-11-29T05:27:07.0000000Z    > Could not get resource 'https://plugins.gradle.org/m2/com/gradle/develocity-gradle-plugin/4.6.0/develocity-gradle-plugin-4.6.0.jar'.\n"
+            "2026-11-29T05:27:07.0000000Z       > Could not HEAD 'https://plugins.gradle.org/m2/com/gradle/develocity-gradle-plugin/4.6.0/develocity-gradle-plugin-4.6.0.jar'.\n"
+            "2026-11-29T05:27:07.0000000Z          > Read timed out\n"
+            "2026-11-29T05:27:08.0000000Z ##[error]Process completed with exit code 1.\n"
+        )
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure")
+        # a read timeout in a test is not an infrastructure failure
+        test_log = (
+            "2026-11-29T05:27:07.0000000Z TestRestClient > fetch() FAILED\n"
+            "2026-11-29T05:27:07.0000000Z     java.net.SocketTimeoutException: Read timed out\n"
+            "2026-11-29T05:27:08.0000000Z > Task :nessie-client:test FAILED\n"
+        )
+        self.assertNotEqual(classify.classify("failure", classify.extract(test_log, patterns), patterns), "infrastructure")
+
     def test_aggregator_failure_follows_producer_failure(self):
         plan = {"jobs": {"producers": ["test"], "aggregator": "store-cache"}}
 
