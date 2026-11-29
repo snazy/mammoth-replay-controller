@@ -1,10 +1,9 @@
 # Replay status (nessie)
 
-As of 2026-11-29T01:22:21Z.
-Applied in all variants: 10 of 47 CI events. Current: `scored/main-05`.
-Next mutation not before 2026-11-29T01:22:20Z.
+As of 2026-11-29T01:32:00Z.
+Applied in all variants: 11 of 47 CI events. Current: `scored/main-05`.
 
-## This tick
+## Waiting
 
-- update_ref mammoth scored/main-05 done
-- update_ref reference scored/main-05 done
+- reference: run 46210879512 attempt 1 in_progress
+- mammoth: run 46210878229 attempt 1 in_progress
