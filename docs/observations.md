@@ -4,6 +4,49 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Incumbent: warm-cache jobs still fetch the Develocity plugin from the network (observed, 2026-11-29)
+
+Failed jobs of all scored runs up to main-07, by error in the job log:
+
+| | Develocity plugin 4.6.0 | Other dependency | Not dependency-related |
+| --- | --- | --- | --- |
+| reference | 19 jobs in 7 runs | – | 2 |
+| prototype | – | 4 (see below) | 2 (Website, GitHub API rate limit) |
+
+- The reference fails on `com.gradle.develocity:4.6.0` also with a restored warm cache. It fails
+  either as "could not resolve plugin artifact" or as `Could not HEAD
+  'https://plugins.gradle.org/m2/com/gradle/develocity-gradle-plugin/4.6.0/develocity-gradle-plugin-4.6.0.jar'`.
+  Run 46248320411 (main-07): `Code Checks et al` restored the `gradle-home` and
+  `gradle-dependencies` entries (~1.9 GB), then failed 12 s into Gradle. The replay commit changes
+  only a Maven wrapper property. In run 46228871850 attempt 1 (main-06), 7 of the reference jobs
+  timed out on that HEAD request. The prototype run of the same event started in the same minute
+  (05:22Z); all its Gradle jobs passed.
+- The prototype's dependency failures:
+  - the plugin `com.gradleup.nmcp.settings` in the cold seed;
+  - the pom of `testcontainers-keycloak` 4.4.0, the version that event introduced (HTTP 429);
+  - two HEAD timeouts on `opentelemetry-exporter-*` 1.31.0 poms (runs 46128165120, 46148029045).
+    So Mammoth isn't immune to such network checks, but they hit it less often.
+- Mechanism: a HEAD request on an artifact means that Gradle found a local candidate file but no
+  cached resolution for that URL, so it checks the remote file before reusing the local one.
+  The incumbent's worker deltas (`.github/actions/ci-incr-build-cache-save`) contain only files
+  changed under `*/kotlin-dsl/`, `jars-*/`, `modules-*/files-*/` and `build-cache-*/`, not
+  `modules-*/metadata-*`. Store Cache untars all deltas over one Gradle home
+  (`ci-incr-build-cache-prepare`) and saves it. So a dependency downloaded by a worker reaches the
+  cache as a file, but its resolution entry doesn't; the saved metadata is only what the Store
+  Cache job itself had. Every later job finds the file without the entry and checks it against the
+  repository. Merging the metadata as well wouldn't work this way: `metadata-*` holds Gradle's
+  binary index stores, and untarring several workers' copies over each other leaves whichever
+  came last, inconsistent with the files from the others. Mammoth instead restores Gradle's
+  metadata atomically per directory (the `dependency-metadata` partition), together with
+  the files, so Gradle reuses them without asking the repository.
+- Not confirmed with a `--info` run, which would show the resolution decisions. Each failing job
+  stops at the first plugin, so the logs don't show whether later dependencies are checked against
+  the repository too.
+- Effect on the comparison: every reference job contacts the plugin repositories at build start, even when nothing changed. So each job is exposed to
+  throttling and timeouts. That's an inefficiency of the incumbent's caching, not of the replay.
+  The controller classifies these failures as `dependency-download` and reruns them, so they show
+  up in the rerun metrics: reruns, failed-job time and time until the run succeeds.
+
 ## Mammoth 0.6.0 doesn't cache Gradle 9's version-catalog accessors (observed, 2026-11-28)
 
 Every Gradle job of the prototype warns "Omitted 8 Gradle files outside a supported workspace"
