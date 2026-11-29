@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-11-29T08:58:08Z.
+As of 2026-11-29T08:59:26Z.
 Applied in all variants: 12 of 47 CI events. Current: `scored/main-07`.
 Next mutation not before 2026-11-29T09:22:22Z.
 
@@ -10,6 +10,5 @@ Next mutation not before 2026-11-29T09:22:22Z.
 
 ## This tick
 
-- backfilled Mammoth phases of mammoth run 46210878229 attempt 1
-- backfilled Mammoth phases of mammoth run 46210878229 attempt 2
-- phase backfill budget exhausted; continuing next tick
+- backfilled Mammoth phases of mammoth run 46228873368 attempt 1
+- backfilled Mammoth phases of mammoth run 46228873368 attempt 2
