@@ -44,6 +44,8 @@ Repository settings of this controller repo:
 | variable `REPLAY_RELEASED_GATES` | Comma-separated gates to release, e.g. `scored/clear-caches`. |
 
 Current state: `status.md` on the `data` branch, or the job summary of the latest "Replay tick" run.
+It includes an estimated end: the remaining events at their spacing, plus the last event's CI
+(`expected_event_minutes`, default 30), without further reruns or pauses.
 A failed tick run means the controller stopped mutations because of an exception; its summary
 names the run and what to do.
 

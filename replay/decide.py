@@ -70,6 +70,7 @@ class Decision:
     waiting: list[str] = field(default_factory=list)
     current: str | None = None
     not_before: datetime | None = None
+    started_at: datetime | None = None
     finished: bool = False
     progress: dict = field(default_factory=dict)
 
@@ -355,6 +356,7 @@ def decide(plan: dict, snap: dict, evidence: dict, log: list[dict], env: Env) ->
         for v in order:
             d.actions.extend(apply_actions(ctx, v, e))
     else:
+        d.started_at = event_started_at(ctx, key)
         for v in ctx.variants:
             if not flags[v]:
                 d.actions.extend(apply_actions(ctx, v, e))
@@ -368,6 +370,32 @@ def decide(plan: dict, snap: dict, evidence: dict, log: list[dict], env: Env) ->
     if d.exceptions:
         d.actions = []
     return d
+
+
+def estimate_end(plan: dict, d: Decision, now: datetime) -> tuple[datetime | None, str | None]:
+    """Estimated end of the last event's CI if nothing delays the replay any further.
+
+    Each later event starts one spacing after the previous one, or after its CI
+    (expected_event_minutes) and the gap if that's longer. Returns (end, None), or (None, gate)
+    when an unreleased gate lies ahead, or (None, None) when finished.
+    """
+    if d.finished or d.current is None:
+        return None, None
+    events = plan["events"]
+    idx = next(i for i, e in enumerate(events) if event_key(e) == d.current)
+    if events[idx]["type"] == "gate":
+        return None, d.current
+    # The current event started, waits for its spacing, or starts now.
+    start = d.started_at or max(d.not_before or now, now)
+    e = events[idx]
+    for nxt in events[idx + 1:]:
+        if nxt["type"] == "gate":
+            return None, event_key(nxt)
+        ci = timedelta(minutes=campaign_setting(plan, e, "expected_event_minutes", 30))
+        gap = timedelta(minutes=campaign_setting(plan, nxt, "min_event_gap_minutes", 15))
+        start = max(start + timedelta(minutes=spacing_minutes(plan, nxt)), start + ci + gap)
+        e = nxt
+    return start + timedelta(minutes=campaign_setting(plan, e, "expected_event_minutes", 30)), None
 
 
 def gate_status(ctx: _Ctx, g: dict, d: Decision) -> str:

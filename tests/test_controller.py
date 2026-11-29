@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from replay import classify, collect, controller
-from replay.decide import Env
+from replay.decide import Decision, Env, estimate_end
 from replay.decide import event_not_before as controller_not_before
 from replay.decide import rerun_wait as controller_rerun_wait
 from replay.decide import spacing_minutes as controller_spacing
@@ -196,6 +196,43 @@ class TestHappyPath(Harness):
         # no recorded start: from the finish, as before
         self.assertEqual(controller_not_before(plan, e, None, t + h(1)), t + h(5))
 
+
+    def test_estimate_end(self):
+        plan = {"settings": {"min_event_spacing_minutes": 240}, "events": [
+            {"campaign": "scored", "id": "clear-caches", "type": "gate"},
+            {"campaign": "scored", "id": "main-01", "type": "main"},
+            {"campaign": "scored", "id": "pr-02", "type": "pr"},
+            {"campaign": "scored", "id": "main-02", "type": "main"},
+        ]}
+        t = datetime(2026, 11, 29, 21, 52, tzinfo=timezone.utc)
+        h = lambda n: timedelta(hours=n)  # noqa: E731
+        # waiting for main-01: two more spacings, then the last event's CI
+        d = Decision(current="scored/main-01", not_before=t)
+        self.assertEqual(estimate_end(plan, d, t - h(1)), (t + h(8.5), None))
+        # main-01 running since t: same; a past not_before counts from now
+        self.assertEqual(estimate_end(plan, Decision(current="scored/main-01", started_at=t), t + h(1)), (t + h(8.5), None))
+        self.assertEqual(estimate_end(plan, Decision(current="scored/main-01", not_before=t), t + h(1)), (t + h(9.5), None))
+        # a long expected CI stretches the cadence
+        plan["settings"]["expected_event_minutes"] = 300
+        self.assertEqual(estimate_end(plan, Decision(current="scored/pr-02", started_at=t), t)[0], t + h(5.25 + 5))
+        # an unreleased gate ahead, the current gate, finished
+        plan["events"].append({"campaign": "next", "id": "gate", "type": "gate"})
+        self.assertEqual(estimate_end(plan, Decision(current="scored/main-02", started_at=t), t), (None, "next/gate"))
+        self.assertEqual(estimate_end(plan, Decision(current="scored/clear-caches"), t), (None, "scored/clear-caches"))
+        self.assertEqual(estimate_end(plan, Decision(finished=True), t), (None, None))
+
+    def test_status_shows_estimated_end(self):
+        # the smoke campaign: the gate before the scored campaign bounds the estimate
+        self.tick()
+        status = json.loads((self.data / "status.json").read_text())
+        self.assertEqual((status["eta"], status["eta_after_gate"]), (None, "scored/clear-caches"))
+        self.assertIn("Estimated end: after gate `scored/clear-caches` is released.", (self.data / "status.md").read_text())
+        # without the gates: the last event's CI after one smoke-spacing per later event
+        self.plan["events"] = [e for e in self.plan["events"] if e["type"] != "gate"]
+        self.tick()
+        status = json.loads((self.data / "status.json").read_text())
+        self.assertEqual(status["eta"], controller.iso(self.now + timedelta(minutes=6 * SPACING + 30)))
+        self.assertIn(f"Estimated end: {status['eta']} (without further reruns or pauses).", (self.data / "status.md").read_text())
 
 class TestFailures(Harness):
     def start_seed(self):

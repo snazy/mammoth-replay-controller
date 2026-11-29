@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import collect as collect_mod
-from .decide import Decision, Env, decide, iso, take_snapshot
+from .decide import Decision, Env, decide, estimate_end, iso, take_snapshot
 from .github import GitHubError
 
 MAX_ACTIONS_PER_TICK = 6
@@ -87,6 +87,7 @@ def tick(plan: dict, api, data_dir: Path, env: Env) -> tuple[Decision, list[str]
 
 def write_status(plan: dict, d: Decision, env: Env, notes: list[str], data_dir: Path) -> None:
     done = sum(1 for flags in d.progress.values() if all(flags.values()))
+    eta, eta_gate = estimate_end(plan, d, env.now)
     status = {
         "at": iso(env.now),
         "profile": plan["profile"],
@@ -94,6 +95,8 @@ def write_status(plan: dict, d: Decision, env: Env, notes: list[str], data_dir: 
         "finished": d.finished,
         "current": d.current,
         "not_before": iso(d.not_before) if d.not_before else None,
+        "eta": iso(eta) if eta else None,
+        "eta_after_gate": eta_gate,
         "applied_events": done,
         "total_events": len(d.progress),
         "exceptions": d.exceptions,
@@ -110,6 +113,11 @@ def write_status(plan: dict, d: Decision, env: Env, notes: list[str], data_dir: 
     lines.append(f"Applied in all variants: {done} of {len(d.progress)} CI events. Current: `{d.current}`.")
     if d.not_before:
         lines.append(f"Next mutation not before {status['not_before']}.")
+    if eta:
+        bound = "at the earliest; " if env.paused or d.exceptions else ""
+        lines.append(f"Estimated end: {status['eta']} ({bound}without further reruns or pauses).")
+    elif eta_gate:
+        lines.append(f"Estimated end: after gate `{eta_gate}` is released.")
     for title, items in (("Exceptions (mutations stopped)", d.exceptions), ("Waiting", d.waiting), ("This tick", notes)):
         if items:
             lines += ["", f"## {title}", ""] + [f"- {i}" for i in items]
