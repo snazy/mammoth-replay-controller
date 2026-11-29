@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from replay import collect, report
+from replay import classify, collect, report
 
 from tests.test_controller import make_plan
 
@@ -149,6 +149,64 @@ class TestReport(unittest.TestCase):
         self.assertEqual(r["failed_exec_s_by_cause"], {"dependency-download": 150})
         report.write_report(self.plan, self.data, self.data / "report")
         self.assertIn("Reruns and wasted runner time", (self.data / "report/index.html").read_text())
+
+    def test_mammoth_phases(self):
+        log = (
+            "2026-11-28T17:22:50.0400000Z Mammoth: Started base SDK restore [partition=dependency-artifacts].\n"
+            "2026-11-28T17:22:50.0400000Z Mammoth: Finished base SDK restore [partition=dependency-artifacts] after 00:20.748 (hit).\n"
+            "2026-11-28T17:25:20.0000000Z Mammoth: Finished preparation after 02:43.256 (current-lineage-hit).\n"
+        )
+        self.assertEqual(classify.mammoth_phases(log), [
+            {"phase": "base SDK restore", "attrs": "partition=dependency-artifacts", "s": 20.748, "outcome": "hit"},
+            {"phase": "preparation", "attrs": "", "s": 163.256, "outcome": "current-lineage-hit"},
+        ])
+        self.assertNotIn("mammoth_phases", classify.extract("no phases here\n"))
+
+        # scored/main-01: new evidence carries the phases, the older seed record gets them from phases/
+        for event, run_id in (("scored/main-01", 1002), ("scored/seed", 2)):
+            path = collect.run_path(self.data, "mammoth", run_id, 1)
+            rec = json.loads(path.read_text())
+            if event == "scored/main-01":
+                rec["collector_version"] = 2
+                rec["jobs"][0]["log"]["mammoth_phases"] = [{"phase": "preparation", "attrs": "", "s": 50.0, "outcome": "hit"}]
+            else:
+                collect.write_atomic(collect.phases_path(self.data, "mammoth", run_id, 1), {"jobs": {"build": [{"phase": "preparation", "attrs": "", "s": 70.0, "outcome": "hit"}]}})
+            collect.write_atomic(path, rec)
+        rows = []
+        report.build_rows(self.plan, self.data, rows)
+        self.assertEqual([(r["event"], r["mode"], r["s"]) for r in rows], [("scored/seed", "worker", 70.0), ("scored/main-01", "worker", 50.0)])
+        # the seed is warm-up, so only main-01 counts
+        self.assertEqual(report.summarize_phases(rows), [{"variant": "mammoth", "mode": "worker", "phase": "preparation", "attrs": "", "n": 1, "median_s": 50.0, "max_s": 50.0}])
+        report.write_report(self.plan, self.data, self.data / "report")
+        self.assertIn("Mammoth phases", (self.data / "report/index.html").read_text())
+        self.assertTrue((self.data / "report/phases.csv").exists())
+
+    def test_backfill_phases(self):
+        class Api:
+            calls = []
+
+            def job_log(self, repo, job_id):
+                Api.calls.append(job_id)
+                if job_id == 99:
+                    raise RuntimeError("HTTP 410: gone")
+                return "x Mammoth: Finished preparation after 00:54.074 (current-lineage-hit).\n"
+
+        rec = json.loads(collect.run_path(self.data, "mammoth", 1002, 1).read_text())
+        for i, j in enumerate(rec["jobs"]):
+            j["api_id"] = 98 + i
+        collect.write_atomic(collect.run_path(self.data, "mammoth", 1002, 1), rec)
+        now = report.parse_ts("2026-12-02T10:00:00Z")
+        # mammoth runs 2, 1002 and 2002 (two attempts) have Mammoth steps; the reference runs don't
+        notes = collect.backfill_phases(self.plan, Api(), self.data, now, budget=1)
+        self.assertIn("budget exhausted", notes[-1])
+        notes += collect.backfill_phases(self.plan, Api(), self.data, now, budget=10)
+        side = json.loads(collect.phases_path(self.data, "mammoth", 1002, 1).read_text())
+        self.assertEqual(side["jobs"]["build"], [{"phase": "preparation", "attrs": "", "s": 54.074, "outcome": "current-lineage-hit"}])
+        self.assertIn("missing", side["jobs"]["store-cache"])
+        self.assertFalse(collect.phases_path(self.data, "reference", 1001, 1).exists())
+        Api.calls.clear()
+        self.assertEqual(collect.backfill_phases(self.plan, Api(), self.data, now), [])
+        self.assertEqual(Api.calls, [])
 
 
 if __name__ == "__main__":

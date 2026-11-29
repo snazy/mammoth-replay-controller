@@ -2,7 +2,7 @@
 
 import re
 
-COLLECTOR_VERSION = 1
+COLLECTOR_VERSION = 2  # 2: Mammoth phase timings
 LOG_TS = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ")
 # Develocity prints public scans as https://gradle.com/s/<id>; older versions used scans.gradle.com.
 SCAN_URL = re.compile(r"https://(?:scans\.)?gradle\.com/s/[a-z0-9]+")
@@ -10,6 +10,9 @@ HTTP_429 = re.compile(r"\b429\b.*(Too Many Requests|status code)|(Too Many Reque
 MAVEN_CENTRAL = re.compile(r"repo1?\.maven(\.apache)?\.org", re.IGNORECASE)
 FAILURE_LINE = re.compile(r"FAILED|What went wrong|##\[error\]|Execution failed for task")
 EXCERPT_LINES = 40
+# Mammoth logs "Mammoth: Finished <phase> [k=v, ...] after mm:ss.mmm (<outcome>)." around its operations
+MAMMOTH_PHASE = re.compile(r"Mammoth: Finished (?P<phase>[^\[]+?)(?: \[(?P<attrs>[^\]]*)\])? after (?P<m>\d+):(?P<s>\d\d\.\d{3}) \((?P<outcome>[^)]*)\)\.")
+MAX_PHASES = 500
 
 DEFAULT_INFRASTRUCTURE = [
     r"The runner has received a shutdown signal",
@@ -28,6 +31,16 @@ def infrastructure_patterns(patterns: dict) -> list[str]:
     return [*DEFAULT_INFRASTRUCTURE, *patterns.get("infrastructure", [])]
 
 
+def mammoth_phases(log: str) -> list[dict]:
+    """Mammoth's phase timings, in log order."""
+    out = []
+    for m in MAMMOTH_PHASE.finditer(log):
+        out.append({"phase": m["phase"], "attrs": m["attrs"] or "", "s": int(m["m"]) * 60 + float(m["s"]), "outcome": m["outcome"]})
+        if len(out) >= MAX_PHASES:
+            break
+    return out
+
+
 def extract(log: str, patterns: dict | None = None) -> dict:
     lines = [strip_ts(line) for line in log.splitlines()]
     scans = sorted(set(SCAN_URL.findall(log)))
@@ -36,7 +49,9 @@ def extract(log: str, patterns: dict | None = None) -> dict:
     # infrastructure messages need not be on a failure line, e.g. Gradle's plugin resolution details
     infra = infrastructure_patterns(patterns or {})
     infra_lines = [line.strip()[:300] for line in lines if any(re.search(pat, line) for pat in infra)]
+    phases = mammoth_phases(log)
     return {
+        **({"mammoth_phases": phases} if phases else {}),
         "scan_urls": scans,
         "http_429": len(r429),
         "http_429_maven_central": sum(1 for line in r429 if MAVEN_CENTRAL.search(line)),

@@ -70,6 +70,7 @@ def tick(plan: dict, api, data_dir: Path, env: Env) -> tuple[Decision, list[str]
     data_dir.mkdir(parents=True, exist_ok=True)
     snap = take_snapshot(plan, api)
     notes = collect_mod.collect(plan, api, snap, data_dir, env.now)
+    notes += collect_mod.backfill_phases(plan, api, data_dir, env.now)
     collect_mod.record_usage(plan, snap, data_dir, env.now)
     evidence = collect_mod.load_evidence(data_dir)
     log = collect_mod.read_jsonl(data_dir / "actions.jsonl")

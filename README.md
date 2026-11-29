@@ -84,6 +84,11 @@ over all scored runs:
 - reruns and failed-job time split by cause, dependency download or other (see
   `dependency_failure_patterns` and `failure_cause_overrides` in the profile).
 
+Mammoth's own phase timings (`Mammoth: Finished …` log lines) go into the evidence from collector
+version 2 on. For attempts collected earlier, each tick backfills up to 2 attempts into
+`phases/` while the job logs still exist. The report lists them in `phases.csv` and as medians
+per phase.
+
 ## Changing things during the experiment
 
 Controller fixes are fine; collected evidence is immutable. Don't change `plans/nessie.json`,

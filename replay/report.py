@@ -14,6 +14,9 @@ Rerun rules:
   maven-central-429 or has an infrastructure line matching settings.dependency_failure_patterns;
   settings.failure_cause_overrides ("<variant>/<run id>/<attempt>": cause) sets the cause of all failed
   jobs of attempts collected before a pattern existed
+
+Mammoth phases: the "Mammoth: Finished ..." timings of successful first-attempt jobs, from the
+evidence or, for attempts collected before collector version 2, from phases/ (backfilled).
 """
 
 import csv
@@ -171,7 +174,37 @@ def rerun_metrics(attempts: dict[int, dict], controller: int, dependency_pattern
     }
 
 
-def build_rows(plan: dict, data_dir: Path) -> tuple[list[dict], list[dict]]:
+def load_phase_sidecar(data_dir: Path, rec: dict) -> dict:
+    p = data_dir / "phases" / rec["variant"] / f"{rec['run_id']}-a{rec['attempt']}.json"
+    return json.loads(p.read_text())["jobs"] if p.exists() else {}
+
+
+def phase_mode(job: str, telemetry: dict, aggregator: str) -> str:
+    if job == aggregator:
+        return "aggregator"
+    outputs = ((telemetry.get(job) or {}).get("job") or {}).get("cacheOutputs") or {}
+    return "read-only" if outputs.get("read-only") == "true" else "worker"
+
+
+def phase_rows_of(rec: dict, data_dir: Path, aggregator: str, base: dict) -> list[dict]:
+    sidecar = None
+    rows = []
+    for j in rec["jobs"]:
+        if j["conclusion"] != "success":
+            continue
+        job = j.get("job") or j["name"]
+        phases = (j.get("log") or {}).get("mammoth_phases")
+        if phases is None and rec.get("collector_version", 1) < 2:
+            sidecar = load_phase_sidecar(data_dir, rec) if sidecar is None else sidecar
+            phases = sidecar.get(job)
+        if not isinstance(phases, list):
+            continue
+        mode = phase_mode(job, rec.get("telemetry", {}), aggregator)
+        rows += [{**base, "job": job, "mode": mode, "phase": ph["phase"], "attrs": ph["attrs"], "s": ph["s"], "outcome": ph["outcome"]} for ph in phases]
+    return rows
+
+
+def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
     settings = plan["settings"]
     aggregator = plan["jobs"].get("aggregator")
     needs = {jid: j["needs"] for jid, j in plan["workflow"]["jobs"].items()}
@@ -205,6 +238,8 @@ def build_rows(plan: dict, data_dir: Path) -> tuple[list[dict], list[dict]]:
             final = attempts[max(attempts)]
             metrics = [job_metrics(j, v, first.get("telemetry", {}), settings, aggregator) for j in first["jobs"] if j["conclusion"] != "skipped"]
             rerun_jobs = sorted({m["job"] for m in metrics if m["conclusion"] != "success"})
+            if phase_rows is not None:
+                phase_rows += phase_rows_of(first, data_dir, aggregator, {"event": key, "variant": v, "run_id": first["run_id"], "flags": list(flags)})
             for m in metrics:
                 job_rows.append({"event": key, "event_type": e["type"], "variant": v, "run_id": first["run_id"], "attempt": first["attempt"], **m})
             ok = {m["job"]: m["net_s"] for m in metrics if m["conclusion"] == "success" and m["net_s"] is not None}
@@ -248,6 +283,16 @@ def _sum_opt(values) -> int | None:
     return sum(vals) if vals else None
 
 
+def summarize_phases(phase_rows: list[dict]) -> list[dict]:
+    """Median phase time per (mode, phase, attrs) over unflagged runs; durations in seconds."""
+    groups = {}
+    for r in phase_rows:
+        if not r["flags"]:
+            groups.setdefault((r["variant"], r["mode"], r["phase"], r["attrs"]), []).append(r["s"])
+    out = [{"variant": v, "mode": m, "phase": ph, "attrs": a, "n": len(x), "median_s": statistics.median(x), "max_s": max(x)} for (v, m, ph, a), x in groups.items()]
+    return sorted(out, key=lambda r: (r["variant"], r["mode"], -r["median_s"]))
+
+
 def summarize(plan: dict, run_rows: list[dict]) -> dict:
     variants = list(plan["variants"])
     groups = {}
@@ -283,11 +328,14 @@ def summarize_reruns(variants: list[str], run_rows: list[dict]) -> dict:
 
 
 def write_report(plan: dict, data_dir: Path, out_dir: Path) -> dict:
-    job_rows, run_rows = build_rows(plan, data_dir)
+    phase_rows = []
+    job_rows, run_rows = build_rows(plan, data_dir, phase_rows)
     summary = summarize(plan, run_rows)
+    summary["mammoth_phases"] = summarize_phases(phase_rows)
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_csv(out_dir / "jobs.csv", job_rows)
     _write_csv(out_dir / "runs.csv", run_rows)
+    _write_csv(out_dir / "phases.csv", phase_rows)
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (out_dir / "index.html").write_text(render_html(plan, run_rows, summary, data_dir))
     return summary
@@ -360,6 +408,11 @@ def render_html(plan: dict, run_rows: list[dict], summary: dict, data_dir: Path)
     for label, k, fmt in (("reruns", "reruns_by_cause", str), ("runner time of failed jobs", "failed_exec_s_by_cause", float)):
         for cause in sorted({c for v in variants for c in rr[v][k]}):
             reruns.append(f"<tr><td>{label}, {cause}</td>" + "".join(f"<td class=n>{_fmt(fmt(rr[v][k].get(cause, 0)))}</td>" for v in variants) + "</tr>")
+    phases = [
+        f"<tr><td>{html.escape(r['mode'])}</td><td>{html.escape(r['phase'])}</td><td>{html.escape(r['attrs'])}</td>"
+        f"<td class=n>{r['n']}</td><td class=n>{_fmt(float(r['median_s']))}</td><td class=n>{_fmt(float(r['max_s']))}</td></tr>"
+        for r in summary.get("mammoth_phases", []) if r["median_s"] >= 1
+    ]
     head = "".join(f"<th>{m} {v}</th>" for m in ("exec", "crit", "cache") for v in [*variants, "Δ"])
     return f"""<!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
@@ -381,6 +434,10 @@ Rows with flags are excluded from medians. Tasks column: from-cache/executed. Mi
 <p class=muted>All collected scored runs, warm-up and flagged ones included. Manual = reruns the controller didn't start.
 Runner time is job execution time. Delay until success = from the end of the first attempt to the end of the successful one.</p>
 <table><tr><th>metric</th>{''.join(f'<th>{v}</th>' for v in variants)}</tr>{''.join(reruns)}</table>
+<h2>Mammoth phases</h2>
+<p class=muted>Mammoth's own phase timings ("Mammoth: Finished …") of successful first-attempt jobs in unflagged runs, median ≥ 1 s.
+Phases nest, so their times don't add up. All phases: phases.csv.</p>
+<div class=wrap><table><tr><th>mode</th><th>phase</th><th>attributes</th><th>n</th><th>median</th><th>max</th></tr>{''.join(phases)}</table></div>
 <h2>Cache storage</h2><table><tr><th>variant</th><th>peak cache size</th><th>samples</th></tr>{''.join(usage)}</table>
 </body></html>
 """

@@ -181,6 +181,43 @@ def collect(plan: dict, api, snap: dict, data_dir: Path, now: datetime, budget: 
     return notes
 
 
+def phases_path(data_dir: Path, variant: str, run_id: int, attempt: int) -> Path:
+    return data_dir / "phases" / variant / f"{run_id}-a{attempt}.json"
+
+
+def backfill_phases(plan: dict, api, data_dir: Path, now: datetime, budget: int = 2) -> list[str]:
+    """Mammoth phase timings for attempts collected before the collector parsed them.
+
+    Collected evidence stays unchanged; the timings go to phases/<variant>/<run>-a<attempt>.json.
+    Job logs expire, so a failed download is recorded as missing and not retried.
+    """
+    notes = []
+    root = data_dir / "runs"
+    for f in sorted(root.glob("*/*.json")) if root.exists() else []:
+        rec = json.loads(f.read_text())
+        if rec.get("collector_version", 1) >= 2:
+            continue
+        path = phases_path(data_dir, rec["variant"], rec["run_id"], rec["attempt"])
+        if path.exists() or not any((s.get("name") or "").startswith("Mammoth") for j in rec["jobs"] for s in j.get("steps", [])):
+            continue
+        if budget <= 0:
+            notes.append("phase backfill budget exhausted; continuing next tick")
+            break
+        budget -= 1
+        repo = plan["variants"][rec["variant"]]["repo"]
+        jobs = {}
+        for j in rec["jobs"]:
+            if j["conclusion"] in (None, "skipped") or not j.get("api_id"):
+                continue
+            try:
+                jobs[j.get("job") or j["name"]] = classify.mammoth_phases(api.job_log(repo, j["api_id"]))
+            except Exception as ex:  # noqa: BLE001 - recorded as missing evidence
+                jobs[j.get("job") or j["name"]] = {"missing": f"log download failed: {ex}"[:300]}
+        write_atomic(path, {"schema": 1, "collected_at": iso(now), "variant": rec["variant"], "run_id": rec["run_id"], "attempt": rec["attempt"], "jobs": jobs})
+        notes.append(f"backfilled Mammoth phases of {rec['variant']} run {rec['run_id']} attempt {rec['attempt']}")
+    return notes
+
+
 def record_usage(plan: dict, snap: dict, data_dir: Path, now: datetime) -> None:
     for v in plan["variants"]:
         path = data_dir / "usage" / f"{v}.jsonl"
