@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-11-29T06:22:23Z.
+As of 2026-11-29T06:37:20Z.
 Applied in all variants: 12 of 47 CI events. Current: `scored/main-06`.
 
 ## Exceptions (mutations stopped)
