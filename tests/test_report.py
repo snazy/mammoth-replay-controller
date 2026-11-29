@@ -101,6 +101,55 @@ class TestReport(unittest.TestCase):
         self.assertTrue((out / "runs.csv").read_text().startswith("event,"))
         self.assertTrue(json.loads((out / "summary.json").read_text())["groups"])
 
+    def test_reruns(self):
+        def run(at, conclusion="success", started=None):
+            return {"conclusion": conclusion, "run_started_at": ts(started if started is not None else at), "updated_at": ts(at)}
+
+        dep = job("build", "CI Build", 3000, 3020, [], conclusion="failure")
+        dep["failure_class"] = "infrastructure"
+        dep["log"]["infrastructure_lines"] = ["- Plugin Repositories (could not resolve plugin artifact 'x:y:1')"]
+        site = job("site", "CI Site", 3000, 3100, [], conclusion="failure")
+        site["failure_class"] = "infrastructure"
+        ok_site = job("site", "CI Site", 3000, 3100, [])
+        # attempt 1: both fail; attempt 2 (controller): build fails again with 429; attempt 3 (manual): all pass
+        a1 = attempt_record("reference", "scored/main-02", 2001, 1, [dep, site], "failure") | {"run": run(3100, "failure", 3000)}
+        again = job("build", "CI Build", 4000, 4030, [], conclusion="failure")
+        again["failure_class"] = "maven-central-429"
+        a2 = attempt_record("reference", "scored/main-02", 2001, 2, [again, ok_site], "failure") | {"run": run(4030, "failure", 3900)}
+        a3 = attempt_record("reference", "scored/main-02", 2001, 3, [job("build", "CI Build", 9000, 9600, []), ok_site]) | {"run": run(9600, started=8000)}
+        for rec in (a1, a2, a3):
+            collect.write_atomic(collect.run_path(self.data, "reference", 2001, rec["attempt"]), rec)
+        (self.data / "actions.jsonl").write_text("\n".join(json.dumps(r) for r in [
+            {"type": "rerun_failed", "phase": "intent", "variant": "reference", "run_id": 2001, "attempt": 1},
+            {"type": "rerun_failed", "phase": "done", "variant": "reference", "run_id": 2001, "attempt": 1},
+            {"type": "rerun_failed", "phase": "intent", "variant": "reference", "run_id": 2001, "attempt": 2},
+            {"type": "rerun_failed", "phase": "error", "variant": "reference", "run_id": 2001, "attempt": 2},
+        ]) + "\n")
+        self.plan["settings"]["dependency_failure_patterns"] = ["could not resolve plugin artifact"]
+        _, runs = report.build_rows(self.plan, self.data)
+        r = next(x for x in runs if (x["event"], x["variant"]) == ("scored/main-02", "reference"))
+        self.assertEqual((r["reruns"], r["reruns_controller"], r["reruns_manual"]), (2, 1, 1))
+        self.assertEqual(r["reruns_by_cause"], {"dependency-download": 2})
+        # attempt 2 reran only build (30 s), attempt 3 only build (600 s); the site jobs were carried over
+        self.assertEqual(r["rerun_exec_s"], 630)
+        self.assertEqual(r["failed_exec_s"], 20 + 100 + 30)
+        self.assertEqual(r["failed_exec_s_by_cause"], {"dependency-download": 50, "other": 100})
+        # waits: 3100 -> 3900 and 4030 -> 8000
+        self.assertEqual(r["rerun_wait_s"], 800 + 3970)
+        self.assertEqual(r["delay_to_success_s"], 6500)
+        s = report.summarize_reruns(["reference", "mammoth"], runs)
+        self.assertEqual((s["reference"]["reruns"], s["reference"]["reruns_manual"], s["reference"]["runs_with_reruns"]), (2, 1, 1))
+        # mammoth's main-02 rerun (fixture without timestamps) counts as manual and has no wait
+        self.assertEqual((s["mammoth"]["reruns"], s["mammoth"]["reruns_manual"], s["mammoth"]["rerun_wait_s"]), (1, 1, None))
+        self.assertEqual(s["mammoth"]["reruns_by_cause"], {"other": 1})
+        # an attempt collected before its pattern existed
+        self.plan["settings"]["failure_cause_overrides"] = {"reference/2001/1": "dependency-download"}
+        _, runs = report.build_rows(self.plan, self.data)
+        r = next(x for x in runs if (x["event"], x["variant"]) == ("scored/main-02", "reference"))
+        self.assertEqual(r["failed_exec_s_by_cause"], {"dependency-download": 150})
+        report.write_report(self.plan, self.data, self.data / "report")
+        self.assertIn("Reruns and wasted runner time", (self.data / "report/index.html").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -70,6 +70,10 @@
         "Could not (?:HEAD|GET) 'https?://"
       ]
     },
+    "dependency_failure_patterns": ["could not resolve plugin artifact", "Could not (?:HEAD|GET) 'https?://"],
+    "failure_cause_overrides": {
+      "reference/46228871850/1": "dependency-download"
+    },
     "cache_steps": {
       "reference": ["Prepare Gradle build cache", "Collect partial Gradle build caches", "Save partial Gradle build cache"],
       "mammoth": ["Mammoth Gradle cache (distributed worker)", "Mammoth Gradle cache (aggregator)", "Mammoth Gradle cache (read-only)"]

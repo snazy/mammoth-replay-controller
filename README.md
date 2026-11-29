@@ -76,6 +76,14 @@ python3 -m replay report --plan plans/nessie.json --data ../data/nessie --out /t
 python3 -m replay show-plan --plan plans/nessie.json
 ```
 
+The report compares job timings from first attempts. It also adds up the extra work per variant,
+over all scored runs:
+- reruns, split into those the controller started and manual ones;
+- runner time of rerun and of failed jobs;
+- the wait before each rerun and the delay until the run succeeded;
+- reruns and failed-job time split by cause, dependency download or other (see
+  `dependency_failure_patterns` and `failure_cause_overrides` in the profile).
+
 ## Changing things during the experiment
 
 Controller fixes are fine; collected evidence is immutable. Don't change `plans/nessie.json`,
