@@ -1,9 +1,11 @@
 # Replay status (nessie)
 
-As of 2026-11-29T01:37:21Z.
+As of 2026-11-29T01:52:15Z.
 Applied in all variants: 11 of 47 CI events. Current: `scored/main-05`.
 
-## Waiting
+## This tick
 
-- reference: run 46210879512 attempt 1 in_progress
-- mammoth: run 46210878229 attempt 1 in_progress
+- collected reference scored/main-05 run 46210879512 attempt 1
+- collected mammoth scored/main-05 run 46210878229 attempt 1
+- rerun_failed reference scored/main-05 done
+- rerun_failed mammoth scored/main-05 done
