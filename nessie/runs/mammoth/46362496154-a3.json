@@ -1,0 +1,5041 @@
+{
+ "attempt": 3,
+ "collected_at": "2026-11-30T06:52:17Z",
+ "collector_version": 2,
+ "event": "scored/pr-12",
+ "event_type": "pr",
+ "failures": [],
+ "jobs": [
+  {
+   "api_id": 141676959988,
+   "completed_at": "2026-11-30T06:49:18Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:24Z",
+   "job": "site",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 245969,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.022
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.164
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.01
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 15.741
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.16
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.279
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.144
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.736
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.449
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 17.256
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.311
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 4.937
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 46.221
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.032
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.074
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.006
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 46.711
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.097
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/elbp2oa4wpj6s"
+    ]
+   },
+   "name": "CI Website",
+   "runner_name": "GitHub Actions 1000020189",
+   "started_at": "2026-11-30T06:37:27Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T06:37:29Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T06:37:27Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:37:31Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T06:37:29Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:37:33Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T06:37:31Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:37:33Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T06:37:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:38:20Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (read-only)",
+     "number": 5,
+     "started_at": "2026-11-30T06:37:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:38:21Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T06:38:20Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:38:26Z",
+     "conclusion": "success",
+     "name": "Setup Python",
+     "number": 7,
+     "started_at": "2026-11-30T06:38:21Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:14Z",
+     "conclusion": "success",
+     "name": "Generate Static Site",
+     "number": 8,
+     "started_at": "2026-11-30T06:38:26Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:14Z",
+     "conclusion": "success",
+     "name": "Check code block indentation",
+     "number": 9,
+     "started_at": "2026-11-30T06:49:14Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:14Z",
+     "conclusion": "skipped",
+     "name": "Deploy Static Site to GitHub",
+     "number": 10,
+     "started_at": "2026-11-30T06:49:14Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 11,
+     "started_at": "2026-11-30T06:49:14Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Post Setup Python",
+     "number": 19,
+     "started_at": "2026-11-30T06:49:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (read-only)",
+     "number": 20,
+     "started_at": "2026-11-30T06:49:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 21,
+     "started_at": "2026-11-30T06:49:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 22,
+     "started_at": "2026-11-30T06:49:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:49:16Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 23,
+     "started_at": "2026-11-30T06:49:16Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141676961931,
+   "completed_at": "2026-11-30T06:01:36Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:25Z",
+   "job": "test-quarkus",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 196356,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.114
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.118
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.008
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 13.751
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.17
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.245
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.395
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.626
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.202
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 17.803
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.85
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.674
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 41.863
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.018
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.064
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 42.479
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.088
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/5lqfkw74y6j2o",
+     "https://gradle.com/s/sblg625vhmbx4",
+     "https://gradle.com/s/vp422dhbeiuxc"
+    ]
+   },
+   "name": "CI Test Quarkus",
+   "runner_name": "GitHub Actions 1000020173",
+   "started_at": "2026-11-30T05:52:37Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:40Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:45Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:49Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:50Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:32Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:33Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:32Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:22Z",
+     "conclusion": "success",
+     "name": "Gradle / Test Quarkus Server",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:27Z",
+     "conclusion": "success",
+     "name": "Gradle / Test Quarkus Events",
+     "number": 8,
+     "started_at": "2026-11-30T06:01:22Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:33Z",
+     "conclusion": "success",
+     "name": "Gradle / Test Quarkus Events RI",
+     "number": 9,
+     "started_at": "2026-11-30T06:01:27Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:33Z",
+     "conclusion": "skipped",
+     "name": "Dump quarkus.log",
+     "number": 10,
+     "started_at": "2026-11-30T06:01:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:33Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 11,
+     "started_at": "2026-11-30T06:01:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:34Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 12,
+     "started_at": "2026-11-30T06:01:33Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:35Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 22,
+     "started_at": "2026-11-30T06:01:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:35Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 23,
+     "started_at": "2026-11-30T06:01:35Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:35Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 24,
+     "started_at": "2026-11-30T06:01:35Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:35Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 25,
+     "started_at": "2026-11-30T06:01:35Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141676961957,
+   "completed_at": "2026-11-30T05:54:42Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:25Z",
+   "job": "int-test-stores",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 121219,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.015
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.452
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.008
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 20.483
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.565
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.657
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.262
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.266
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.602
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 18.074
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.875
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 5.258
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 53.527
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.027
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.089
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.008
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 54.181
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.108
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/kg5tqckx3kljy",
+     "https://gradle.com/s/mwo7xdjbkptng",
+     "https://gradle.com/s/tqhzlqua6ciyc"
+    ]
+   },
+   "name": "CI intTest versioned/stores",
+   "runner_name": "GitHub Actions 1000020177",
+   "started_at": "2026-11-30T05:52:38Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:41Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:42Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:41Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:44Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:45Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:39Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:40Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:38Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest versioned/stores",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:38Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 8,
+     "started_at": "2026-11-30T05:54:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:40Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 9,
+     "started_at": "2026-11-30T05:54:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:40Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-11-30T05:54:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:40Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 17,
+     "started_at": "2026-11-30T05:54:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:40Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 18,
+     "started_at": "2026-11-30T05:54:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:40Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-11-30T05:54:40Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141676962316,
+   "completed_at": "2026-11-30T06:11:42Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:25Z",
+   "job": "test",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 244895,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.067
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.919
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 22.922
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.515
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.301
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.478
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.63
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.353
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 25.346
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.424
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.758
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 69.672
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.024
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.059
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 70.294
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.081
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/siit5udtou5lk"
+    ]
+   },
+   "name": "CI Test",
+   "runner_name": "GitHub Actions 1000020185",
+   "started_at": "2026-11-30T06:07:48Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T06:07:53Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T06:07:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:07:57Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T06:07:53Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:08:04Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T06:07:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:08:04Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T06:08:04Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:09:15Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T06:08:04Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:09:15Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T06:09:15Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:36Z",
+     "conclusion": "success",
+     "name": "Gradle / test",
+     "number": 7,
+     "started_at": "2026-11-30T06:09:15Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:36Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 8,
+     "started_at": "2026-11-30T06:11:36Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:38Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 9,
+     "started_at": "2026-11-30T06:11:36Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:38Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-11-30T06:11:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:38Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 17,
+     "started_at": "2026-11-30T06:11:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:38Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 18,
+     "started_at": "2026-11-30T06:11:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:11:38Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-11-30T06:11:38Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141676962700,
+   "completed_at": "2026-11-30T05:52:53Z",
+   "conclusion": "skipped",
+   "created_at": "2026-11-30T06:37:25Z",
+   "job": "docker-testing",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "name": "CI Docker and Helm checks",
+   "runner_name": null,
+   "started_at": "2026-11-30T06:37:25Z",
+   "status": "completed",
+   "steps": []
+  },
+  {
+   "api_id": 141676962727,
+   "completed_at": "2026-11-30T06:11:42Z",
+   "conclusion": "skipped",
+   "created_at": "2026-11-30T06:37:25Z",
+   "job": "store-cache",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "name": "CI Store Cache",
+   "runner_name": null,
+   "started_at": "2026-11-30T06:37:25Z",
+   "status": "completed",
+   "steps": []
+  },
+  {
+   "api_id": 141676999850,
+   "completed_at": "2026-11-30T05:54:20Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:30Z",
+   "job": "int-test-quarkus-events",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 71424,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.02
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.401
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 17.477
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.567
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.026
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.218
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.428
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.686
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 18.797
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.855
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.491
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 49.97
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.019
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.059
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 50.574
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.095
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/i4fx3hjtdc7sa"
+    ]
+   },
+   "name": "CI intTest Quarkus Events",
+   "runner_name": "GitHub Actions 1000020182",
+   "started_at": "2026-11-30T05:52:41Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:44Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:45Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:48Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:48Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:39Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:40Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:16Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest Quarkus Events",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:16Z",
+     "conclusion": "skipped",
+     "name": "Dump quarkus.log",
+     "number": 8,
+     "started_at": "2026-11-30T05:54:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:16Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 9,
+     "started_at": "2026-11-30T05:54:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:18Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 10,
+     "started_at": "2026-11-30T05:54:16Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:18Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 18,
+     "started_at": "2026-11-30T05:54:18Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:18Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 19,
+     "started_at": "2026-11-30T05:54:18Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:18Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 20,
+     "started_at": "2026-11-30T05:54:18Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:18Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 21,
+     "started_at": "2026-11-30T05:54:18Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677004111,
+   "completed_at": "2026-11-30T06:01:03Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:31Z",
+   "job": "code-checks",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 1234365,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.027
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.652
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 19.365
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.749
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.461
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.037
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.549
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.005
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 21.655
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.336
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.332
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 57.165
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.023
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.068
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 57.8
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.099
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/abn5vcpgiionu",
+     "https://gradle.com/s/axgamjhj2bbqy",
+     "https://gradle.com/s/ifheii43tz7ra",
+     "https://gradle.com/s/jztv73yjskl72",
+     "https://gradle.com/s/k7p3u5factmyy",
+     "https://gradle.com/s/xavlqvknorrug"
+    ]
+   },
+   "name": "CI Code Checks et al",
+   "runner_name": "GitHub Actions 1000020176",
+   "started_at": "2026-11-30T05:52:38Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:41Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:42Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:41Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:45Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:46Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:44Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:46Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:44Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:26Z",
+     "conclusion": "success",
+     "name": "Gradle / Compile",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:56Z",
+     "conclusion": "success",
+     "name": "Gradle / Compile Quarkus",
+     "number": 8,
+     "started_at": "2026-11-30T05:55:26Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:56:35Z",
+     "conclusion": "success",
+     "name": "Gradle / Code checks",
+     "number": 9,
+     "started_at": "2026-11-30T05:55:56Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:15Z",
+     "conclusion": "success",
+     "name": "Gradle / Assemble",
+     "number": 10,
+     "started_at": "2026-11-30T05:56:35Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:29Z",
+     "conclusion": "success",
+     "name": "Gradle / Publish to Maven local",
+     "number": 11,
+     "started_at": "2026-11-30T05:57:15Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:00:57Z",
+     "conclusion": "success",
+     "name": "Gradle / build tools integration tests",
+     "number": 12,
+     "started_at": "2026-11-30T05:57:29Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:00Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 13,
+     "started_at": "2026-11-30T06:00:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:00Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 24,
+     "started_at": "2026-11-30T06:01:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:00Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 25,
+     "started_at": "2026-11-30T06:01:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:00Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 26,
+     "started_at": "2026-11-30T06:01:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:01:00Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 27,
+     "started_at": "2026-11-30T06:01:00Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677004919,
+   "completed_at": "2026-11-30T05:52:52Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:31Z",
+   "job": "determine-jobs",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 8451,
+    "scan_urls": []
+   },
+   "name": "CI Determine jobs",
+   "runner_name": "GitHub Actions 1000020181",
+   "started_at": "2026-11-30T05:52:40Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:42Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:48Z",
+     "conclusion": "success",
+     "name": "install minimatch",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:51Z",
+     "conclusion": "success",
+     "name": "Determine conditional jobs to run",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:51Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:51Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677007513,
+   "completed_at": "2026-11-30T05:57:04Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:32Z",
+   "job": "int-test",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 202573,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.097
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.917
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.007
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 23.567
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.147
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.292
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.128
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.589
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.337
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 30.361
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.154
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.519
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 74.041
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.018
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.068
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 74.642
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.074
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/dfvuws46hjeda",
+     "https://gradle.com/s/eh2nuw3a3hbhy",
+     "https://gradle.com/s/fm63hoawnydky",
+     "https://gradle.com/s/rvsetektyd3cm"
+    ]
+   },
+   "name": "CI intTest",
+   "runner_name": "GitHub Actions 1000020178",
+   "started_at": "2026-11-30T05:52:39Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:42Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:47Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:52Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:53Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:52Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:08Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:53Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:08Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:54:08Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:56:57Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest",
+     "number": 7,
+     "started_at": "2026-11-30T05:54:08Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:56:57Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 8,
+     "started_at": "2026-11-30T05:56:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:56:59Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 9,
+     "started_at": "2026-11-30T05:56:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:00Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-11-30T05:56:59Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:00Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 17,
+     "started_at": "2026-11-30T05:57:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:00Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 18,
+     "started_at": "2026-11-30T05:57:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:57:00Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-11-30T05:57:00Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677007544,
+   "completed_at": "2026-11-30T06:05:27Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:32Z",
+   "job": "int-test-quarkus-server",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 107395,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.065
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.138
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 13.525
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.176
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.948
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.629
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.645
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.276
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 14.781
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.604
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.708
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 37.454
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.019
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.066
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 37.959
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.084
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/4ry6jwnnvi6gw"
+    ]
+   },
+   "name": "CI intTest Quarkus Server",
+   "runner_name": "GitHub Actions 1000020183",
+   "started_at": "2026-11-30T05:52:55Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:57Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:55Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:01Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:06Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:53:01Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:07Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:53:06Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:45Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:53:07Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:45Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:24Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest Quarkus Server",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:24Z",
+     "conclusion": "skipped",
+     "name": "Dump quarkus.log",
+     "number": 8,
+     "started_at": "2026-11-30T06:05:24Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:24Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 9,
+     "started_at": "2026-11-30T06:05:24Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:25Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 10,
+     "started_at": "2026-11-30T06:05:24Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:26Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 18,
+     "started_at": "2026-11-30T06:05:25Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:26Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 19,
+     "started_at": "2026-11-30T06:05:26Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:26Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 20,
+     "started_at": "2026-11-30T06:05:26Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:05:26Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 21,
+     "started_at": "2026-11-30T06:05:26Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677017289,
+   "completed_at": "2026-11-30T05:56:02Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:33Z",
+   "job": "int-test-integrations",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 121927,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.125
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.903
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.007
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 24.841
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.081
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.248
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.627
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.633
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.479
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 28.3
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.218
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.635
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 72.995
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.025
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.067
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 73.811
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.088
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/apyotscsdyt44",
+     "https://gradle.com/s/ue62fe3p5d326"
+    ]
+   },
+   "name": "CI intTest integrations",
+   "runner_name": "GitHub Actions 1000020180",
+   "started_at": "2026-11-30T05:52:39Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:43Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:47Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:43Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:52Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:52Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:52Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:06Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:52Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:54:07Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:54:06Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:55Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest integrations",
+     "number": 7,
+     "started_at": "2026-11-30T05:54:07Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:55Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 8,
+     "started_at": "2026-11-30T05:55:55Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:57Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 9,
+     "started_at": "2026-11-30T05:55:55Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:58Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-11-30T05:55:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:58Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 17,
+     "started_at": "2026-11-30T05:55:58Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:58Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 18,
+     "started_at": "2026-11-30T05:55:58Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:55:58Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-11-30T05:55:58Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 141677019183,
+   "completed_at": "2026-11-30T06:02:51Z",
+   "conclusion": "success",
+   "created_at": "2026-11-30T06:37:34Z",
+   "job": "int-test-quarkus-tool",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 94603,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.047
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.095
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.008
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 12.569
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.171
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.974
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.958
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.758
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.202
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 20.976
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.707
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 3.437
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 42.874
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.019
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.069
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "fallback-lineage-hit",
+      "phase": "preparation",
+      "s": 43.311
+     },
+     {
+      "attrs": "",
+      "outcome": "read-only",
+      "phase": "finalization",
+      "s": 0.078
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/nobyrvtutgg6a"
+    ]
+   },
+   "name": "CI intTest Admin Tool",
+   "runner_name": "GitHub Actions 1000020179",
+   "started_at": "2026-11-30T05:52:38Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-11-30T05:52:41Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-11-30T05:52:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:44Z",
+     "conclusion": "success",
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 2,
+     "started_at": "2026-11-30T05:52:41Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:50Z",
+     "conclusion": "success",
+     "name": "Setup runner",
+     "number": 3,
+     "started_at": "2026-11-30T05:52:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:52:51Z",
+     "conclusion": "success",
+     "name": "Setup Java, Gradle",
+     "number": 4,
+     "started_at": "2026-11-30T05:52:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:34Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-11-30T05:52:51Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T05:53:34Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-11-30T05:53:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:47Z",
+     "conclusion": "success",
+     "name": "Gradle / intTest Admin Tool",
+     "number": 7,
+     "started_at": "2026-11-30T05:53:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:47Z",
+     "conclusion": "skipped",
+     "name": "Dump quarkus.log",
+     "number": 8,
+     "started_at": "2026-11-30T06:02:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:47Z",
+     "conclusion": "skipped",
+     "name": "Capture Test Reports",
+     "number": 9,
+     "started_at": "2026-11-30T06:02:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:49Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 10,
+     "started_at": "2026-11-30T06:02:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:49Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 18,
+     "started_at": "2026-11-30T06:02:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:49Z",
+     "conclusion": "success",
+     "name": "Post Setup Java, Gradle",
+     "number": 19,
+     "started_at": "2026-11-30T06:02:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:49Z",
+     "conclusion": "success",
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "number": 20,
+     "started_at": "2026-11-30T06:02:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-11-30T06:02:49Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 21,
+     "started_at": "2026-11-30T06:02:49Z",
+     "status": "completed"
+    }
+   ]
+  }
+ ],
+ "run": {
+  "conclusion": "success",
+  "created_at": "2026-11-30T06:37:24Z",
+  "event": "pull_request",
+  "head_branch": "replay/scored/pr-12",
+  "head_sha": "360173cba0ab16cab805d6b92a70f9b76c0ce1a3",
+  "html_url": "https://github.com/snazy/nessie-mammoth-prototype/actions/runs/46362496154",
+  "run_attempt": 3,
+  "run_started_at": "2026-11-30T06:37:22Z",
+  "status": "completed",
+  "updated_at": "2026-11-30T06:49:19Z"
+ },
+ "run_id": 46362496154,
+ "schema": 1,
+ "sha": "360173cba0ab16cab805d6b92a70f9b76c0ce1a3",
+ "telemetry": {
+  "site": {
+   "deps": {
+    "begin": {
+     "at": 1796020701251,
+     "bytes": 2151087180,
+     "files": 3733,
+     "phase": "begin",
+     "roDepCache": ""
+    },
+    "end": {
+     "at": 1796021355402,
+     "bytes": 2151087180,
+     "files": 3733,
+     "phase": "end",
+     "roDepCache": ""
+    }
+   },
+   "invocations": [
+    {
+     "endedAt": 1796020824187,
+     "gradle": "9.7.1",
+     "outcomes": {
+      "executed": 224,
+      "from-cache": 66,
+      "skipped": 37,
+      "up-to-date": 28
+     },
+     "schema": 1,
+     "startedAt": 1796020720064,
+     "task_count": 355,
+     "tasks": [
+      {
+       "end": 1796020735967,
+       "outcome": "skipped",
+       "path": ":nessie-build-logic:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1796020735960
+      },
+      {
+       "end": 1796020736437,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:generateExternalPluginSpecBuilders",
+       "start": 1796020735973
+      },
+      {
+       "end": 1796020736456,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:extractPrecompiledScriptPluginPlugins",
+       "start": 1796020736439
+      },
+      {
+       "end": 1796020739754,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:compilePluginsBlocks",
+       "start": 1796020736458
+      },
+      {
+       "end": 1796020741274,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:generatePrecompiledScriptPluginAccessors",
+       "start": 1796020739755
+      },
+      {
+       "end": 1796020741281,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:generateScriptPluginAdapters",
+       "start": 1796020741275
+      },
+      {
+       "end": 1796020741576,
+       "outcome": "from-cache",
+       "path": ":nessie-build-logic:compileKotlin",
+       "start": 1796020741282
+      },
+      {
+       "end": 1796020741585,
+       "outcome": "skipped",
+       "path": ":nessie-build-logic:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1796020741577
+      },
+      {
+       "end": 1796020741600,
+       "outcome": "executed",
+       "path": ":nessie-build-logic:pluginDescriptors",
+       "start": 1796020741587
+      },
+      {
+       "end": 1796020741619,
+       "outcome": "executed",
+       "path": ":nessie-build-logic:processResources",
+       "start": 1796020741602
+      },
+      {
+       "end": 1796020741620,
+       "outcome": "executed",
+       "path": ":nessie-build-logic:classes",
+       "start": 1796020741620
+      },
+      {
+       "end": 1796020741838,
+       "outcome": "executed",
+       "path": ":nessie-build-logic:jar",
+       "start": 1796020741621
+      },
+      {
+       "end": 1796020755261,
+       "outcome": "skipped",
+       "path": ":nessie-notice:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1796020755254
+      },
+      {
+       "end": 1796020755268,
+       "outcome": "skipped",
+       "path": ":nessie-immutables-std:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1796020755253
+      },
+      {
+       "end": 1796020755278,
+       "outcome": "executed",
+       "path": ":nessie-immutables-std:processResources",
+       "start": 1796020755271
+      },
+      {
+       "end": 1796020755279,
+       "outcome": "executed",
+       "path": ":nessie-immutables-std:classes",
+       "start": 1796020755279
+      },
+      {
+       "end": 1796020755283,
+       "outcome": "executed",
+       "path": ":nessie-cli:processResources",
+       "start": 1796020755262
+      },
+      {
+       "end": 1796020755294,
+       "outcome": "executed",
+       "path": ":nessie-client:processResources",
+       "start": 1796020755283
+      },
+      {
+       "end": 1796020755340,
+       "outcome": "executed",
+       "path": ":nessie-model:processResources",
+       "start": 1796020755298
+      },
+      {
+       "end": 1796020755370,
+       "outcome": "executed",
+       "path": ":nessie-notice:includeNoticeLicenseFiles",
+       "start": 1796020755341
+      },
+      {
+       "end": 1796020755377,
+       "outcome": "from-cache",
+       "path": ":nessie-cli-grammar:generateJsonGrammar",
+       "start": 1796020755253
+      },
+      {
+       "end": 1796020755396,
+       "outcome": "executed",
+       "path": ":nessie-notice:processResources",
+       "start": 1796020755371
+      },
+      {
+       "end": 1796020755397,
+       "outcome": "executed",
+       "path": ":nessie-notice:classes",
+       "start": 1796020755397
+      },
+      {
+       "end": 1796020755405,
+       "outcome": "from-cache",
+       "path": ":nessie-cli-grammar:generateNessieGrammar",
+       "start": 1796020755380
+      },
+      {
+       "end": 1796020755439,
+       "outcome": "executed",
+       "path": ":nessie-immutables-std:jandex",
+       "start": 1796020755293
+      },
+      {
+       "end": 1796020755454,
+       "outcome": "executed",
+       "path": ":nessie-immutables-std:jar",
+       "start": 1796020755439
+      },
+      {
+       "end": 1796020755471,
+       "outcome": "executed",
+       "path": ":nessie-notice:jar",
+       "start": 1796020755402
+      },
+      {
+       "end": 1796020755852,
+       "outcome": "from-cache",
+       "path": ":nessie-doc-generator-annotations:compileJava",
+       "start": 1796020755253
+      },
+      {
+       "end": 1796020755856,
+       "outcome": "skipped",
+       "path": ":nessie-gc-base:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020755853
+      },
+      {
+       "end": 1796020755858,
+       "outcome": "skipped",
+       "path": ":nessie-gc-iceberg:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020755856
+      },
+      {
+       "end": 1796020755863,
+       "outcome": "skipped",
+       "path": ":nessie-gc-iceberg-files:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020755858
+      },
+      {
+       "end": 1796020755865,
+       "outcome": "skipped",
+       "path": ":nessie-gc-repository-jdbc:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020755864
+      },
+      {
+       "end": 1796020755870,
+       "outcome": "executed",
+       "path": ":nessie-gc-tool:processResources",
+       "start": 1796020755866
+      },
+      {
+       "end": 1796020755896,
+       "outcome": "from-cache",
+       "path": ":nessie-immutables:compileJava",
+       "start": 1796020755871
+      },
+      {
+       "end": 1796020755904,
+       "outcome": "executed",
+       "path": ":nessie-immutables:processResources",
+       "start": 1796020755897
+      },
+      {
+       "end": 1796020755905,
+       "outcome": "executed",
+       "path": ":nessie-immutables:classes",
+       "start": 1796020755905
+      },
+      {
+       "end": 1796020755974,
+       "outcome": "from-cache",
+       "path": ":nessie-storage-uri:compileJava",
+       "start": 1796020755407
+      },
+      {
+       "end": 1796020755982,
+       "outcome": "skipped",
+       "path": ":nessie-storage-uri:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020755977
+      },
+      {
+       "end": 1796020755986,
+       "outcome": "up-to-date",
+       "path": ":nessie-storage-uri:classes",
+       "start": 1796020755986
+      },
+      {
+       "end": 1796020756009,
+       "outcome": "executed",
+       "path": ":nessie-immutables:jandex",
+       "start": 1796020755906
+      },
+      {
+       "end": 1796020756024,
+       "outcome": "executed",
+       "path": ":nessie-immutables:jar",
+       "start": 1796020756009
+      },
+      {
+       "end": 1796020756030,
+       "outcome": "skipped",
+       "path": ":nessie-catalog-files-api:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020756025
+      },
+      {
+       "end": 1796020756132,
+       "outcome": "executed",
+       "path": ":nessie-storage-uri:jandex",
+       "start": 1796020755993
+      },
+      {
+       "end": 1796020756156,
+       "outcome": "executed",
+       "path": ":nessie-storage-uri:jar",
+       "start": 1796020756133
+      },
+      {
+       "end": 1796020756168,
+       "outcome": "skipped",
+       "path": ":nessie-catalog-files-impl:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020756161
+      },
+      {
+       "end": 1796020756175,
+       "outcome": "skipped",
+       "path": ":nessie-catalog-model:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020756169
+      },
+      {
+       "end": 1796020756184,
+       "outcome": "skipped",
+       "path": ":nessie-protobuf-relocated:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1796020756177
+      },
+      {
+       "end": 1796020756185,
+       "outcome": "skipped",
+       "path": ":nessie-protobuf-relocated:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020756184
+      },
+      {
+       "end": 1796020756186,
+       "outcome": "up-to-date",
+       "path": ":nessie-protobuf-relocated:classes",
+       "start": 1796020756185
+      },
+      {
+       "end": 1796020756192,
+       "outcome": "skipped",
+       "path": ":nessie-protobuf-relocated:jandex",
+       "skip": "SKIPPED",
+       "start": 1796020756192
+      },
+      {
+       "end": 1796020756253,
+       "outcome": "from-cache",
+       "path": ":nessie-catalog-secrets-api:compileJava",
+       "start": 1796020756031
+      },
+      {
+       "end": 1796020756261,
+       "outcome": "skipped",
+       "path": ":nessie-catalog-secrets-api:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020756254
+      },
+      {
+       "end": 1796020756262,
+       "outcome": "up-to-date",
+       "path": ":nessie-catalog-secrets-api:classes",
+       "start": 1796020756262
+      },
+      {
+       "end": 1796020756289,
+       "outcome": "from-cache",
+       "path": ":nessie-cli-grammar:compileJava",
+       "start": 1796020755456
+      },
+      {
+       "end": 1796020756432,
+       "outcome": "executed",
+       "path": ":nessie-catalog-secrets-api:jandex",
+       "start": 1796020756268
+      },
+      {
+       "end": 1796020756459,
+       "outcome": "executed",
+       "path": ":nessie-catalog-secrets-api:jar",
+       "start": 1796020756433
+      },
+      {
+       "end": 1796020756461,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-transfer-proto:protobufDummy",
+       "start": 1796020756460
+      },
+      {
+       "end": 1796020756474,
+       "outcome": "from-cache",
+       "path": ":nessie-model:compileJava",
+       "start": 1796020755472
+      },
+      {
+       "end": 1796020756481,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:extractProto",
+       "start": 1796020756464
+      },
+      {
+       "end": 1796020756481,
+       "outcome": "executed",
+       "path": ":nessie-model:classes",
+       "start": 1796020756481
+      },
+      {
+       "end": 1796020756503,
+       "outcome": "from-cache",
+       "path": ":nessie-model:generateOpenApiSpec",
+       "start": 1796020756488
+      },
+      {
+       "end": 1796020756552,
+       "outcome": "from-cache",
+       "path": ":nessie-cli-grammar:generateNessieCliSyntax",
+       "start": 1796020756290
+      },
+      {
+       "end": 1796020756588,
+       "outcome": "from-cache",
+       "path": ":nessie-cli-grammar:generateNessieSparkSyntax",
+       "start": 1796020756555
+      },
+      {
+       "end": 1796020757026,
+       "outcome": "executed",
+       "path": ":nessie-cli-grammar:processResources",
+       "start": 1796020756589
+      },
+      {
+       "end": 1796020757027,
+       "outcome": "executed",
+       "path": ":nessie-cli-grammar:classes",
+       "start": 1796020757027
+      },
+      {
+       "end": 1796020757260,
+       "outcome": "executed",
+       "path": ":nessie-model:jandex",
+       "start": 1796020756513
+      },
+      {
+       "end": 1796020757311,
+       "outcome": "from-cache",
+       "path": ":nessie-client:compileJava",
+       "start": 1796020756475
+      },
+      {
+       "end": 1796020757475,
+       "outcome": "executed",
+       "path": ":nessie-model:jar",
+       "start": 1796020757263
+      },
+      {
+       "end": 1796020757476,
+       "outcome": "executed",
+       "path": ":nessie-client:classes",
+       "start": 1796020757476
+      },
+      {
+       "end": 1796020757481,
+       "outcome": "skipped",
+       "path": ":nessie-client:jandex",
+       "skip": "SKIPPED",
+       "start": 1796020757481
+      },
+      {
+       "end": 1796020757526,
+       "outcome": "executed",
+       "path": ":nessie-cli-grammar:jandex",
+       "start": 1796020757029
+      },
+      {
+       "end": 1796020757612,
+       "outcome": "executed",
+       "path": ":nessie-client:jar",
+       "start": 1796020757483
+      },
+      {
+       "end": 1796020757691,
+       "outcome": "executed",
+       "path": ":nessie-cli-grammar:jar",
+       "start": 1796020757527
+      },
+      {
+       "end": 1796020757746,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-base:compileJava",
+       "start": 1796020757613
+      },
+      {
+       "end": 1796020757747,
+       "outcome": "up-to-date",
+       "path": ":nessie-gc-base:classes",
+       "start": 1796020757747
+      },
+      {
+       "end": 1796020757793,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:cliGrammarDocs",
+       "start": 1796020757694
+      },
+      {
+       "end": 1796020757908,
+       "outcome": "executed",
+       "path": ":nessie-gc-base:jandex",
+       "start": 1796020757750
+      },
+      {
+       "end": 1796020757948,
+       "outcome": "executed",
+       "path": ":nessie-gc-base:jar",
+       "start": 1796020757909
+      },
+      {
+       "end": 1796020758092,
+       "outcome": "from-cache",
+       "path": ":nessie-cli:compileJava",
+       "start": 1796020757312
+      },
+      {
+       "end": 1796020758092,
+       "outcome": "executed",
+       "path": ":nessie-cli:classes",
+       "start": 1796020758092
+      },
+      {
+       "end": 1796020758094,
+       "outcome": "skipped",
+       "path": ":nessie-cli:jandex",
+       "skip": "SKIPPED",
+       "start": 1796020758094
+      },
+      {
+       "end": 1796020758099,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-iceberg:compileJava",
+       "start": 1796020757795
+      },
+      {
+       "end": 1796020758100,
+       "outcome": "up-to-date",
+       "path": ":nessie-gc-iceberg:classes",
+       "start": 1796020758100
+      },
+      {
+       "end": 1796020758174,
+       "outcome": "executed",
+       "path": ":nessie-gc-iceberg:jandex",
+       "start": 1796020758101
+      },
+      {
+       "end": 1796020758196,
+       "outcome": "executed",
+       "path": ":nessie-gc-iceberg:jar",
+       "start": 1796020758176
+      },
+      {
+       "end": 1796020758542,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-repository-jdbc:compileJava",
+       "start": 1796020758198
+      },
+      {
+       "end": 1796020758543,
+       "outcome": "up-to-date",
+       "path": ":nessie-gc-repository-jdbc:classes",
+       "start": 1796020758543
+      },
+      {
+       "end": 1796020758683,
+       "outcome": "executed",
+       "path": ":nessie-gc-repository-jdbc:jandex",
+       "start": 1796020758549
+      },
+      {
+       "end": 1796020758704,
+       "outcome": "executed",
+       "path": ":nessie-gc-repository-jdbc:jar",
+       "start": 1796020758684
+      },
+      {
+       "end": 1796020758744,
+       "outcome": "executed",
+       "path": ":nessie-protobuf-relocated:shadowJar",
+       "start": 1796020756192
+      },
+      {
+       "end": 1796020758824,
+       "outcome": "from-cache",
+       "path": ":nessie-catalog-model:compileJava",
+       "start": 1796020758705
+      },
+      {
+       "end": 1796020759221,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-common:compileJava",
+       "start": 1796020758746
+      },
+      {
+       "end": 1796020759222,
+       "outcome": "up-to-date",
+       "path": ":nessie-catalog-model:classes",
+       "start": 1796020759222
+      },
+      {
+       "end": 1796020759729,
+       "outcome": "executed",
+       "path": ":nessie-catalog-model:jandex",
+       "start": 1796020759229
+      },
+      {
+       "end": 1796020759844,
+       "outcome": "executed",
+       "path": ":nessie-catalog-model:jar",
+       "start": 1796020759730
+      },
+      {
+       "end": 1796020759898,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:extractIncludeProto",
+       "start": 1796020759844
+      },
+      {
+       "end": 1796020759921,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-transfer-proto:generateProto",
+       "start": 1796020759900
+      },
+      {
+       "end": 1796020759940,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:updateGeneratedProtoFiles",
+       "start": 1796020759924
+      },
+      {
+       "end": 1796020760019,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-transfer-proto:compileJava",
+       "start": 1796020759942
+      },
+      {
+       "end": 1796020760282,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-transfer-related:compileJava",
+       "start": 1796020760023
+      },
+      {
+       "end": 1796020760314,
+       "outcome": "from-cache",
+       "path": ":nessie-catalog-service-transfer:compileJava",
+       "start": 1796020760285
+      },
+      {
+       "end": 1796020760338,
+       "outcome": "from-cache",
+       "path": ":nessie-services-config:compileJava",
+       "start": 1796020760316
+      },
+      {
+       "end": 1796020760428,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-spi:compileJava",
+       "start": 1796020760341
+      },
+      {
+       "end": 1796020760496,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-iceberg-files:compileJava",
+       "start": 1796020757950
+      },
+      {
+       "end": 1796020760497,
+       "outcome": "up-to-date",
+       "path": ":nessie-gc-iceberg-files:classes",
+       "start": 1796020760497
+      },
+      {
+       "end": 1796020760576,
+       "outcome": "executed",
+       "path": ":nessie-gc-iceberg-files:jandex",
+       "start": 1796020760499
+      },
+      {
+       "end": 1796020760592,
+       "outcome": "executed",
+       "path": ":nessie-gc-iceberg-files:jar",
+       "start": 1796020760577
+      },
+      {
+       "end": 1796020760788,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-tool:compileJava",
+       "start": 1796020760595
+      },
+      {
+       "end": 1796020760789,
+       "outcome": "executed",
+       "path": ":nessie-gc-tool:classes",
+       "start": 1796020760789
+      },
+      {
+       "end": 1796020760837,
+       "outcome": "from-cache",
+       "path": ":nessie-services:compileJava",
+       "start": 1796020760431
+      },
+      {
+       "end": 1796020760883,
+       "outcome": "from-cache",
+       "path": ":nessie-tasks-api:compileJava",
+       "start": 1796020760839
+      },
+      {
+       "end": 1796020760897,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-common:processResources",
+       "start": 1796020760885
+      },
+      {
+       "end": 1796020760904,
+       "outcome": "skipped",
+       "path": ":nessie-catalog-service-config:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020760898
+      },
+      {
+       "end": 1796020760918,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-transfer:processResources",
+       "start": 1796020760905
+      },
+      {
+       "end": 1796020760919,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-transfer:classes",
+       "start": 1796020760919
+      },
+      {
+       "end": 1796020761009,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-transfer:jandex",
+       "start": 1796020760920
+      },
+      {
+       "end": 1796020761024,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-transfer:jar",
+       "start": 1796020761009
+      },
+      {
+       "end": 1796020761029,
+       "outcome": "skipped",
+       "path": ":nessie-doc-generator-annotations:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020761025
+      },
+      {
+       "end": 1796020761029,
+       "outcome": "up-to-date",
+       "path": ":nessie-doc-generator-annotations:classes",
+       "start": 1796020761029
+      },
+      {
+       "end": 1796020761115,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator-annotations:jandex",
+       "start": 1796020761030
+      },
+      {
+       "end": 1796020761131,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator-annotations:jar",
+       "start": 1796020761119
+      },
+      {
+       "end": 1796020761229,
+       "outcome": "from-cache",
+       "path": ":nessie-doc-generator-doclet:compileJava",
+       "start": 1796020761132
+      },
+      {
+       "end": 1796020761234,
+       "outcome": "skipped",
+       "path": ":nessie-doc-generator-doclet:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020761229
+      },
+      {
+       "end": 1796020761234,
+       "outcome": "up-to-date",
+       "path": ":nessie-doc-generator-doclet:classes",
+       "start": 1796020761234
+      },
+      {
+       "end": 1796020761385,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator-doclet:jandex",
+       "start": 1796020761236
+      },
+      {
+       "end": 1796020761418,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator-doclet:jar",
+       "start": 1796020761386
+      },
+      {
+       "end": 1796020761656,
+       "outcome": "from-cache",
+       "path": ":nessie-quarkus-config:compileJava",
+       "start": 1796020761420
+      },
+      {
+       "end": 1796020761715,
+       "outcome": "from-cache",
+       "path": ":nessie-rest-common:compileJava",
+       "start": 1796020761659
+      },
+      {
+       "end": 1796020761716,
+       "outcome": "up-to-date",
+       "path": ":nessie-server-store-proto:protobufDummy",
+       "start": 1796020761716
+      },
+      {
+       "end": 1796020761756,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:extractIncludeProto",
+       "start": 1796020761716
+      },
+      {
+       "end": 1796020761765,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:extractProto",
+       "start": 1796020761758
+      },
+      {
+       "end": 1796020761784,
+       "outcome": "from-cache",
+       "path": ":nessie-server-store-proto:generateProto",
+       "start": 1796020761766
+      },
+      {
+       "end": 1796020761803,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:updateGeneratedProtoFiles",
+       "start": 1796020761789
+      },
+      {
+       "end": 1796020761887,
+       "outcome": "from-cache",
+       "path": ":nessie-server-store-proto:compileJava",
+       "start": 1796020761804
+      },
+      {
+       "end": 1796020761941,
+       "outcome": "from-cache",
+       "path": ":nessie-server-store:compileJava",
+       "start": 1796020761888
+      },
+      {
+       "end": 1796020761942,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-common-proto:protobufDummy",
+       "start": 1796020761942
+      },
+      {
+       "end": 1796020761990,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:extractIncludeProto",
+       "start": 1796020761943
+      },
+      {
+       "end": 1796020761998,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:extractProto",
+       "start": 1796020761991
+      },
+      {
+       "end": 1796020762018,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-common-proto:generateProto",
+       "start": 1796020761999
+      },
+      {
+       "end": 1796020762036,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:updateGeneratedProtoFiles",
+       "start": 1796020762019
+      },
+      {
+       "end": 1796020762121,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-common-proto:compileJava",
+       "start": 1796020762039
+      },
+      {
+       "end": 1796020762180,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-common-serialize:compileJava",
+       "start": 1796020762122
+      },
+      {
+       "end": 1796020762537,
+       "outcome": "from-cache",
+       "path": ":nessie-gc-tool:generateAutoComplete",
+       "start": 1796020760790
+      },
+      {
+       "end": 1796020762544,
+       "outcome": "skipped",
+       "path": ":nessie-gc-tool:jandex",
+       "skip": "SKIPPED",
+       "start": 1796020762544
+      },
+      {
+       "end": 1796020763545,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-bigtable:compileJava",
+       "start": 1796020762182
+      },
+      {
+       "end": 1796020763685,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-cache:compileJava",
+       "start": 1796020763546
+      },
+      {
+       "end": 1796020764678,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-cassandra:compileJava",
+       "start": 1796020763686
+      },
+      {
+       "end": 1796020764742,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-cassandra2:compileJava",
+       "start": 1796020764680
+      },
+      {
+       "end": 1796020765131,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-dynamodb:compileJava",
+       "start": 1796020764743
+      },
+      {
+       "end": 1796020765170,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-dynamodb2:compileJava",
+       "start": 1796020765134
+      },
+      {
+       "end": 1796020765195,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-inmemory:compileJava",
+       "start": 1796020765171
+      },
+      {
+       "end": 1796020765243,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-jdbc:compileJava",
+       "start": 1796020765197
+      },
+      {
+       "end": 1796020765280,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-jdbc2:compileJava",
+       "start": 1796020765244
+      },
+      {
+       "end": 1796020765543,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-mongodb:compileJava",
+       "start": 1796020765281
+      },
+      {
+       "end": 1796020765608,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-mongodb2:compileJava",
+       "start": 1796020765545
+      },
+      {
+       "end": 1796020765930,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-rocksdb:compileJava",
+       "start": 1796020765609
+      },
+      {
+       "end": 1796020766873,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-testextension:compileJava",
+       "start": 1796020765931
+      },
+      {
+       "end": 1796020766899,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-batching:compileJava",
+       "start": 1796020766875
+      },
+      {
+       "end": 1796020766933,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-store:compileJava",
+       "start": 1796020766901
+      },
+      {
+       "end": 1796020766938,
+       "outcome": "skipped",
+       "path": ":nessie-quarkus-authn:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020766934
+      },
+      {
+       "end": 1796020766939,
+       "outcome": "skipped",
+       "path": ":nessie-quarkus-authz:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020766938
+      },
+      {
+       "end": 1796020766949,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-common:processResources",
+       "start": 1796020766939
+      },
+      {
+       "end": 1796020766950,
+       "outcome": "skipped",
+       "path": ":nessie-quarkus-config:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020766949
+      },
+      {
+       "end": 1796020766950,
+       "outcome": "up-to-date",
+       "path": ":nessie-quarkus-config:classes",
+       "start": 1796020766950
+      },
+      {
+       "end": 1796020767092,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-config:jandex",
+       "start": 1796020766955
+      },
+      {
+       "end": 1796020767108,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-config:jar",
+       "start": 1796020767093
+      },
+      {
+       "end": 1796020767112,
+       "outcome": "skipped",
+       "path": ":nessie-rest-common:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020767109
+      },
+      {
+       "end": 1796020767113,
+       "outcome": "up-to-date",
+       "path": ":nessie-rest-common:classes",
+       "start": 1796020767113
+      },
+      {
+       "end": 1796020767219,
+       "outcome": "executed",
+       "path": ":nessie-rest-common:jandex",
+       "start": 1796020767114
+      },
+      {
+       "end": 1796020767233,
+       "outcome": "executed",
+       "path": ":nessie-rest-common:jar",
+       "start": 1796020767219
+      },
+      {
+       "end": 1796020767240,
+       "outcome": "executed",
+       "path": ":nessie-server-store:processResources",
+       "start": 1796020767236
+      },
+      {
+       "end": 1796020767241,
+       "outcome": "executed",
+       "path": ":nessie-server-store:classes",
+       "start": 1796020767241
+      },
+      {
+       "end": 1796020767336,
+       "outcome": "executed",
+       "path": ":nessie-server-store:jandex",
+       "start": 1796020767242
+      },
+      {
+       "end": 1796020767358,
+       "outcome": "executed",
+       "path": ":nessie-server-store:jar",
+       "start": 1796020767336
+      },
+      {
+       "end": 1796020767376,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:processProtoResources",
+       "start": 1796020767359
+      },
+      {
+       "end": 1796020767390,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:processResources",
+       "start": 1796020767376
+      },
+      {
+       "end": 1796020767396,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:classes",
+       "start": 1796020767391
+      },
+      {
+       "end": 1796020767633,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:jandex",
+       "start": 1796020767397
+      },
+      {
+       "end": 1796020767676,
+       "outcome": "executed",
+       "path": ":nessie-server-store-proto:jar",
+       "start": 1796020767633
+      },
+      {
+       "end": 1796020767685,
+       "outcome": "skipped",
+       "path": ":nessie-services:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020767676
+      },
+      {
+       "end": 1796020767686,
+       "outcome": "up-to-date",
+       "path": ":nessie-services:classes",
+       "start": 1796020767686
+      },
+      {
+       "end": 1796020767975,
+       "outcome": "executed",
+       "path": ":nessie-services:jandex",
+       "start": 1796020767688
+      },
+      {
+       "end": 1796020768021,
+       "outcome": "executed",
+       "path": ":nessie-services:jar",
+       "start": 1796020767975
+      },
+      {
+       "end": 1796020768023,
+       "outcome": "skipped",
+       "path": ":nessie-services-config:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020768021
+      },
+      {
+       "end": 1796020768024,
+       "outcome": "up-to-date",
+       "path": ":nessie-services-config:classes",
+       "start": 1796020768024
+      },
+      {
+       "end": 1796020768117,
+       "outcome": "executed",
+       "path": ":nessie-services-config:jandex",
+       "start": 1796020768025
+      },
+      {
+       "end": 1796020768130,
+       "outcome": "executed",
+       "path": ":nessie-services-config:jar",
+       "start": 1796020768119
+      },
+      {
+       "end": 1796020768133,
+       "outcome": "skipped",
+       "path": ":nessie-tasks-api:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020768131
+      },
+      {
+       "end": 1796020768134,
+       "outcome": "up-to-date",
+       "path": ":nessie-tasks-api:classes",
+       "start": 1796020768134
+      },
+      {
+       "end": 1796020768259,
+       "outcome": "executed",
+       "path": ":nessie-tasks-api:jandex",
+       "start": 1796020768135
+      },
+      {
+       "end": 1796020768272,
+       "outcome": "executed",
+       "path": ":nessie-tasks-api:jar",
+       "start": 1796020768260
+      },
+      {
+       "end": 1796020768276,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-spi:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020768272
+      },
+      {
+       "end": 1796020768276,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-spi:classes",
+       "start": 1796020768276
+      },
+      {
+       "end": 1796020768526,
+       "outcome": "executed",
+       "path": ":nessie-versioned-spi:jandex",
+       "start": 1796020768278
+      },
+      {
+       "end": 1796020768587,
+       "outcome": "executed",
+       "path": ":nessie-versioned-spi:jar",
+       "start": 1796020768527
+      },
+      {
+       "end": 1796020768591,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-storage-batching:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020768587
+      },
+      {
+       "end": 1796020768591,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-batching:classes",
+       "start": 1796020768591
+      },
+      {
+       "end": 1796020768705,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-batching:jandex",
+       "start": 1796020768593
+      },
+      {
+       "end": 1796020768723,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-batching:jar",
+       "start": 1796020768706
+      },
+      {
+       "end": 1796020768735,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-bigtable:processResources",
+       "start": 1796020768724
+      },
+      {
+       "end": 1796020768735,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-bigtable:classes",
+       "start": 1796020768735
+      },
+      {
+       "end": 1796020768858,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-bigtable:jandex",
+       "start": 1796020768737
+      },
+      {
+       "end": 1796020768880,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-bigtable:jar",
+       "start": 1796020768859
+      },
+      {
+       "end": 1796020768884,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-storage-cache:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020768881
+      },
+      {
+       "end": 1796020768884,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-cache:classes",
+       "start": 1796020768884
+      },
+      {
+       "end": 1796020769084,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cache:jandex",
+       "start": 1796020768886
+      },
+      {
+       "end": 1796020769188,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cache:jar",
+       "start": 1796020769085
+      },
+      {
+       "end": 1796020769198,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra:processResources",
+       "start": 1796020769189
+      },
+      {
+       "end": 1796020769201,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra:classes",
+       "start": 1796020769201
+      },
+      {
+       "end": 1796020769376,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra:jandex",
+       "start": 1796020769203
+      },
+      {
+       "end": 1796020769402,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra:jar",
+       "start": 1796020769377
+      },
+      {
+       "end": 1796020769412,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra2:processResources",
+       "start": 1796020769402
+      },
+      {
+       "end": 1796020769412,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra2:classes",
+       "start": 1796020769412
+      },
+      {
+       "end": 1796020769585,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra2:jandex",
+       "start": 1796020769417
+      },
+      {
+       "end": 1796020769605,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cassandra2:jar",
+       "start": 1796020769585
+      },
+      {
+       "end": 1796020769614,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common:processResources",
+       "start": 1796020769605
+      },
+      {
+       "end": 1796020769615,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common:classes",
+       "start": 1796020769614
+      },
+      {
+       "end": 1796020770153,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common:jandex",
+       "start": 1796020769616
+      },
+      {
+       "end": 1796020770267,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common:jar",
+       "start": 1796020770154
+      },
+      {
+       "end": 1796020770278,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:processProtoResources",
+       "start": 1796020770268
+      },
+      {
+       "end": 1796020770288,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:processResources",
+       "start": 1796020770279
+      },
+      {
+       "end": 1796020770289,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:classes",
+       "start": 1796020770289
+      },
+      {
+       "end": 1796020770535,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:jandex",
+       "start": 1796020770290
+      },
+      {
+       "end": 1796020770573,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-proto:jar",
+       "start": 1796020770536
+      },
+      {
+       "end": 1796020770577,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-storage-common-serialize:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020770574
+      },
+      {
+       "end": 1796020770577,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-common-serialize:classes",
+       "start": 1796020770577
+      },
+      {
+       "end": 1796020770734,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-serialize:jandex",
+       "start": 1796020770579
+      },
+      {
+       "end": 1796020770755,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-common-serialize:jar",
+       "start": 1796020770736
+      },
+      {
+       "end": 1796020770768,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb:processResources",
+       "start": 1796020770756
+      },
+      {
+       "end": 1796020770768,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb:classes",
+       "start": 1796020770768
+      },
+      {
+       "end": 1796020770950,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb:jandex",
+       "start": 1796020770779
+      },
+      {
+       "end": 1796020770979,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb:jar",
+       "start": 1796020770951
+      },
+      {
+       "end": 1796020770992,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb2:processResources",
+       "start": 1796020770980
+      },
+      {
+       "end": 1796020770992,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb2:classes",
+       "start": 1796020770992
+      },
+      {
+       "end": 1796020771219,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb2:jandex",
+       "start": 1796020770993
+      },
+      {
+       "end": 1796020771237,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-dynamodb2:jar",
+       "start": 1796020771220
+      },
+      {
+       "end": 1796020771246,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-inmemory:processResources",
+       "start": 1796020771238
+      },
+      {
+       "end": 1796020771246,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-inmemory:classes",
+       "start": 1796020771246
+      },
+      {
+       "end": 1796020771356,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-inmemory:jandex",
+       "start": 1796020771247
+      },
+      {
+       "end": 1796020771372,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-inmemory:jar",
+       "start": 1796020771357
+      },
+      {
+       "end": 1796020771380,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc:processResources",
+       "start": 1796020771373
+      },
+      {
+       "end": 1796020771381,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc:classes",
+       "start": 1796020771381
+      },
+      {
+       "end": 1796020771581,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc:jandex",
+       "start": 1796020771384
+      },
+      {
+       "end": 1796020771609,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc:jar",
+       "start": 1796020771581
+      },
+      {
+       "end": 1796020771616,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc2:processResources",
+       "start": 1796020771609
+      },
+      {
+       "end": 1796020771617,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc2:classes",
+       "start": 1796020771616
+      },
+      {
+       "end": 1796020771768,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc2:jandex",
+       "start": 1796020771621
+      },
+      {
+       "end": 1796020771791,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-jdbc2:jar",
+       "start": 1796020771769
+      },
+      {
+       "end": 1796020771798,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb:processResources",
+       "start": 1796020771792
+      },
+      {
+       "end": 1796020771798,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb:classes",
+       "start": 1796020771798
+      },
+      {
+       "end": 1796020771934,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb:jandex",
+       "start": 1796020771799
+      },
+      {
+       "end": 1796020771948,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb:jar",
+       "start": 1796020771935
+      },
+      {
+       "end": 1796020771958,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb2:processResources",
+       "start": 1796020771950
+      },
+      {
+       "end": 1796020771959,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb2:classes",
+       "start": 1796020771959
+      },
+      {
+       "end": 1796020772044,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb2:jandex",
+       "start": 1796020771963
+      },
+      {
+       "end": 1796020772055,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-mongodb2:jar",
+       "start": 1796020772045
+      },
+      {
+       "end": 1796020772060,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-rocksdb:processResources",
+       "start": 1796020772055
+      },
+      {
+       "end": 1796020772060,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-rocksdb:classes",
+       "start": 1796020772060
+      },
+      {
+       "end": 1796020772098,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-api:compileJava",
+       "start": 1796020758825
+      },
+      {
+       "end": 1796020772099,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-api:classes",
+       "start": 1796020772099
+      },
+      {
+       "end": 1796020772232,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-rocksdb:jandex",
+       "start": 1796020772064
+      },
+      {
+       "end": 1796020772372,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-api:jandex",
+       "start": 1796020772100
+      },
+      {
+       "end": 1796020772462,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-api:jar",
+       "start": 1796020772373
+      },
+      {
+       "end": 1796020772650,
+       "outcome": "from-cache",
+       "path": ":nessie-catalog-service-config:compileJava",
+       "start": 1796020772463
+      },
+      {
+       "end": 1796020772740,
+       "outcome": "from-cache",
+       "path": ":nessie-catalog-service-common:compileJava",
+       "start": 1796020772652
+      },
+      {
+       "end": 1796020772742,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-common:classes",
+       "start": 1796020772742
+      },
+      {
+       "end": 1796020772962,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-common:jandex",
+       "start": 1796020772746
+      },
+      {
+       "end": 1796020772991,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-common:jar",
+       "start": 1796020772963
+      },
+      {
+       "end": 1796020772993,
+       "outcome": "up-to-date",
+       "path": ":nessie-catalog-service-config:classes",
+       "start": 1796020772992
+      },
+      {
+       "end": 1796020773158,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-config:jandex",
+       "start": 1796020772994
+      },
+      {
+       "end": 1796020773183,
+       "outcome": "executed",
+       "path": ":nessie-catalog-service-config:jar",
+       "start": 1796020773159
+      },
+      {
+       "end": 1796020773199,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-rocksdb:jar",
+       "start": 1796020773184
+      },
+      {
+       "end": 1796020773202,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-storage-store:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020773199
+      },
+      {
+       "end": 1796020773202,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-store:classes",
+       "start": 1796020773202
+      },
+      {
+       "end": 1796020773373,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-store:jandex",
+       "start": 1796020773204
+      },
+      {
+       "end": 1796020773402,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-store:jar",
+       "start": 1796020773373
+      },
+      {
+       "end": 1796020773409,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-related:processResources",
+       "start": 1796020773405
+      },
+      {
+       "end": 1796020773412,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-related:classes",
+       "start": 1796020773412
+      },
+      {
+       "end": 1796020773484,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-related:jandex",
+       "start": 1796020773413
+      },
+      {
+       "end": 1796020773492,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-related:jar",
+       "start": 1796020773484
+      },
+      {
+       "end": 1796020773497,
+       "outcome": "skipped",
+       "path": ":nessie-server-admin-tool:compileQuarkusGeneratedSourcesJava",
+       "skip": "NO-SOURCE",
+       "start": 1796020773495
+      },
+      {
+       "end": 1796020774142,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:processResources",
+       "start": 1796020773497
+      },
+      {
+       "end": 1796020774191,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-storage-cleanup:compileJava",
+       "start": 1796020774145
+      },
+      {
+       "end": 1796020774192,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-storage-cleanup:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020774192
+      },
+      {
+       "end": 1796020774193,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-storage-cleanup:classes",
+       "start": 1796020774193
+      },
+      {
+       "end": 1796020774350,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cleanup:jandex",
+       "start": 1796020774194
+      },
+      {
+       "end": 1796020774382,
+       "outcome": "executed",
+       "path": ":nessie-versioned-storage-cleanup:jar",
+       "start": 1796020774351
+      },
+      {
+       "end": 1796020774432,
+       "outcome": "from-cache",
+       "path": ":nessie-versioned-transfer:compileJava",
+       "start": 1796020774385
+      },
+      {
+       "end": 1796020774434,
+       "outcome": "skipped",
+       "path": ":nessie-versioned-transfer:processResources",
+       "skip": "NO-SOURCE",
+       "start": 1796020774433
+      },
+      {
+       "end": 1796020774434,
+       "outcome": "up-to-date",
+       "path": ":nessie-versioned-transfer:classes",
+       "start": 1796020774434
+      },
+      {
+       "end": 1796020774611,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer:jandex",
+       "start": 1796020774436
+      },
+      {
+       "end": 1796020774642,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer:jar",
+       "start": 1796020774612
+      },
+      {
+       "end": 1796020774653,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:processProtoResources",
+       "start": 1796020774645
+      },
+      {
+       "end": 1796020774664,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:processResources",
+       "start": 1796020774654
+      },
+      {
+       "end": 1796020774664,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:classes",
+       "start": 1796020774664
+      },
+      {
+       "end": 1796020774975,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:jandex",
+       "start": 1796020774665
+      },
+      {
+       "end": 1796020775045,
+       "outcome": "executed",
+       "path": ":nessie-versioned-transfer-proto:jar",
+       "start": 1796020774981
+      },
+      {
+       "end": 1796020777006,
+       "outcome": "executed",
+       "path": ":nessie-cli:shadowJar",
+       "start": 1796020758095
+      },
+      {
+       "end": 1796020777025,
+       "outcome": "executed",
+       "path": ":nessie-cli:jar",
+       "start": 1796020777007
+      },
+      {
+       "end": 1796020778109,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:cliHelp",
+       "start": 1796020777025
+      },
+      {
+       "end": 1796020783452,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-impl:compileJava",
+       "start": 1796020772233
+      },
+      {
+       "end": 1796020783453,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-impl:classes",
+       "start": 1796020783453
+      },
+      {
+       "end": 1796020783612,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-impl:jandex",
+       "start": 1796020783457
+      },
+      {
+       "end": 1796020783631,
+       "outcome": "executed",
+       "path": ":nessie-catalog-files-impl:jar",
+       "start": 1796020783614
+      },
+      {
+       "end": 1796020783723,
+       "outcome": "executed",
+       "path": ":nessie-gc-tool:shadowJar",
+       "start": 1796020762544
+      },
+      {
+       "end": 1796020784079,
+       "outcome": "executed",
+       "path": ":nessie-gc-tool:copyUberJar",
+       "start": 1796020783723
+      },
+      {
+       "end": 1796020784097,
+       "outcome": "executed",
+       "path": ":nessie-gc-tool:jar",
+       "start": 1796020784081
+      },
+      {
+       "end": 1796020784680,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help",
+       "start": 1796020784098
+      },
+      {
+       "end": 1796020785205,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-completion-script",
+       "start": 1796020784680
+      },
+      {
+       "end": 1796020785677,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-create-sql-schema",
+       "start": 1796020785205
+      },
+      {
+       "end": 1796020786223,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-deferred-deletes",
+       "start": 1796020785677
+      },
+      {
+       "end": 1796020786981,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-delete",
+       "start": 1796020786224
+      },
+      {
+       "end": 1796020787810,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-gc",
+       "start": 1796020786981
+      },
+      {
+       "end": 1796020788508,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-list",
+       "start": 1796020787812
+      },
+      {
+       "end": 1796020789098,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-list-deferred",
+       "start": 1796020788508
+      },
+      {
+       "end": 1796020789653,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-mark",
+       "start": 1796020789099
+      },
+      {
+       "end": 1796020790202,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-show",
+       "start": 1796020789653
+      },
+      {
+       "end": 1796020790728,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-show-licenses",
+       "start": 1796020790205
+      },
+      {
+       "end": 1796020791243,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-show-sql-create-schema-script",
+       "start": 1796020790729
+      },
+      {
+       "end": 1796020791809,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gc-help-sweep",
+       "start": 1796020791243
+      },
+      {
+       "end": 1796020791824,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:gcHelp",
+       "start": 1796020791812
+      },
+      {
+       "end": 1796020792870,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-common:compileJava",
+       "start": 1796020783457
+      },
+      {
+       "end": 1796020792871,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-common:classes",
+       "start": 1796020792871
+      },
+      {
+       "end": 1796020792907,
+       "outcome": "from-cache",
+       "path": ":nessie-quarkus-authn:compileJava",
+       "start": 1796020792871
+      },
+      {
+       "end": 1796020792908,
+       "outcome": "up-to-date",
+       "path": ":nessie-quarkus-authn:classes",
+       "start": 1796020792908
+      },
+      {
+       "end": 1796020792913,
+       "outcome": "from-cache",
+       "path": ":nessie-quarkus-authz:compileJava",
+       "start": 1796020792872
+      },
+      {
+       "end": 1796020792914,
+       "outcome": "up-to-date",
+       "path": ":nessie-quarkus-authz:classes",
+       "start": 1796020792914
+      },
+      {
+       "end": 1796020792948,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-common:jandex",
+       "start": 1796020792873
+      },
+      {
+       "end": 1796020792961,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-common:jar",
+       "start": 1796020792949
+      },
+      {
+       "end": 1796020792987,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-authz:jandex",
+       "start": 1796020792915
+      },
+      {
+       "end": 1796020792993,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-authz:jar",
+       "start": 1796020792988
+      },
+      {
+       "end": 1796020792994,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-authn:jandex",
+       "start": 1796020792909
+      },
+      {
+       "end": 1796020793001,
+       "outcome": "executed",
+       "path": ":nessie-quarkus-authn:jar",
+       "start": 1796020792995
+      },
+      {
+       "end": 1796020794337,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusGenerateAppModel",
+       "start": 1796020792962
+      },
+      {
+       "end": 1796020796461,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusGenerateCode",
+       "start": 1796020794338
+      },
+      {
+       "end": 1796020796539,
+       "outcome": "from-cache",
+       "path": ":nessie-server-admin-tool:compileJava",
+       "start": 1796020796463
+      },
+      {
+       "end": 1796020796540,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:classes",
+       "start": 1796020796540
+      },
+      {
+       "end": 1796020796703,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusBuildAppModel",
+       "start": 1796020796553
+      },
+      {
+       "end": 1796020796754,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:jandex",
+       "start": 1796020796542
+      },
+      {
+       "end": 1796020796766,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:jar",
+       "start": 1796020796755
+      },
+      {
+       "end": 1796020802932,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:generatedMarkdownDocs",
+       "start": 1796020793001
+      },
+      {
+       "end": 1796020806082,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusAppPartsBuild",
+       "start": 1796020796768
+      },
+      {
+       "end": 1796020806619,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusDependenciesBuild",
+       "start": 1796020806084
+      },
+      {
+       "end": 1796020807669,
+       "outcome": "executed",
+       "path": ":nessie-server-admin-tool:quarkusBuild",
+       "start": 1796020806619
+      },
+      {
+       "end": 1796020809494,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help",
+       "start": 1796020807670
+      },
+      {
+       "end": 1796020811319,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-info",
+       "start": 1796020809495
+      },
+      {
+       "end": 1796020813170,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-check-content",
+       "start": 1796020811319
+      },
+      {
+       "end": 1796020815033,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-delete-catalog-tasks",
+       "start": 1796020813170
+      },
+      {
+       "end": 1796020816874,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-cleanup-repository",
+       "start": 1796020815034
+      },
+      {
+       "end": 1796020818685,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-erase-repository",
+       "start": 1796020816875
+      },
+      {
+       "end": 1796020820510,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-export",
+       "start": 1796020818685
+      },
+      {
+       "end": 1796020822293,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-import",
+       "start": 1796020820510
+      },
+      {
+       "end": 1796020824132,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdmin-help-show-licenses",
+       "start": 1796020822294
+      },
+      {
+       "end": 1796020824136,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:serverAdminHelp",
+       "start": 1796020824132
+      },
+      {
+       "end": 1796020824156,
+       "outcome": "executed",
+       "path": ":nessie-doc-generator:generateDocs",
+       "start": 1796020824136
+      }
+     ]
+    }
+   ],
+   "job": {
+    "cacheOutputs": {
+     "base-cache-restore-status": "fallback-lineage-hit",
+     "cache-family-key": "mammoth-s1-gradle-5c40a2c1a1d97f065902b32bbfe1fbbeb9d1497072f79884a03bb728d967d35b",
+     "cache-lineage-prefix": "mammoth-s1-gradle-5c40a2c1a1d97f065902b32bbfe1fbbeb9d1497072f79884a03bb728d967d35b-r-9bf1078c89ea5c850c4d7cc3ff3724031493c71cbfaa45a7ce47a0270e56153c-g-",
+     "dependency-gc-due": "false",
+     "dependent-delta-artifact-count": "0",
+     "dependent-delta-status": "not-configured",
+     "gradle-ro-dep-cache": "",
+     "gradle-versions": "9.7.1",
+     "job-mode": "standalone",
+     "read-only": "true",
+     "restored-cache-key": "mammoth-s1-gradle-5c40a2c1a1d97f065902b32bbfe1fbbeb9d1497072f79884a03bb728d967d35b-r-4a031c6fd1f125f218bbd1f465cc349ed8f67495ca55594b6b0af030aa26600c-g-c9e340430e9d014272050e7ee40da46d2394a0df285ffb22a22a7f1cfd2f3596-d-85efa7124312fd038f46fa36c989bd404046c10d9a3723e2940052892718a8a5",
+     "wrapper-count": "1",
+     "wrapper-downloaded-count": "1",
+     "wrapper-reused-count": "0"
+    },
+    "event": "pull_request",
+    "imageVersion": "20261122.23.1",
+    "job": "site",
+    "runAttempt": "3",
+    "runId": "46362496154",
+    "runnerArch": "X64",
+    "runnerOs": "Linux",
+    "schema": 1,
+    "sha": "3e1fe0fc0d0bd54e89fdce094cc569f39cf99d7a"
+   }
+  }
+ },
+ "upstream": "5f96e26fdea14ff54061a318b922b719dbaa1019",
+ "variant": "mammoth"
+}
