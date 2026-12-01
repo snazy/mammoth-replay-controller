@@ -536,11 +536,14 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure")
 
     def test_tool_download_verification_is_infrastructure(self):
-        # Docker and Helm checks: chart-testing's cosign key (reference run 46635815290) and the
-        # helm-unittest checksum (prototype run 46528933144, attempt 1) came back malformed
+        # Docker and Helm checks: chart-testing's cosign key or signature (reference run
+        # 46635815290, attempts 1 and 2) and the helm-unittest checksum (prototype run
+        # 46528933144, attempt 1) came back malformed
         profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
         patterns = profile["controller"]["failure_patterns"]
         for line in ("Error: error during PEM decoding",
+                     "Error: searching log query: [POST /api/v1/log/entries/retrieve][400] searchLogQueryBadRequest "
+                     '{"code":400,"message":"verifying signature: ecdsa: Invalid IEEE_P1363 encoded bytes"}',
                      "sha256sum: 'standard input': no properly formatted checksum lines found"):
             log = f"2026-12-01T11:28:21.7779827Z {line}\n2026-12-01T11:28:21.7814633Z ##[error]Process completed with exit code 1.\n"
             self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure", line)

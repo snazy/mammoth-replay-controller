@@ -7,13 +7,17 @@ to be confirmed by evidence. Smoke-campaign observations don't count towards the
 ## Helm tool downloads fail their verification, on both sides (observed, 2026-11-30/12-01)
 
 `Docker and Helm checks` installs chart-testing and the helm-unittest plugin from GitHub
-downloads at job time. Neither variant caches them. Twice, a verification file came back
+downloads at job time. Neither variant caches them. Repeatedly, a verification file came back
 malformed, and the install step failed within a second:
 
 - `Error: error during PEM decoding`: chart-testing's install script (`ct.sh`) verifies the
   download with cosign, and the key or signature wasn't valid PEM. Seen in prototype run
   46528933144, attempts 2–4 (manual reruns 06:32–06:37Z), and in reference run 46635815290,
   attempt 1 (11:28Z).
+- `searching log query: [POST /api/v1/log/entries/retrieve][400] searchLogQueryBadRequest`
+  with "verifying signature: ecdsa: Invalid IEEE_P1363 encoded bytes": the same cosign check,
+  this time with a signature Rekor rejected as malformed. Reference run 46635815290, attempt 2
+  (12:05Z, a manual rerun). The prototype's run of the same event passed this step at 11:24Z.
 - `sha256sum: 'standard input': no properly formatted checksum lines found`: the helm-unittest
   checksum file didn't parse; the 29 MB plugin archive itself downloaded fine. Seen in prototype
   run 46528933144, attempt 1 (22:51Z), which then failed with `plugin install hook for "unittest"
@@ -23,8 +27,10 @@ Most likely an error page or truncated response from the download host instead o
 logs don't show the response. Prototype run 46528933144 succeeded in attempt 5.
 
 Effect on the experiment: neither message was a known pattern, so the controller paused both
-times, overnight for the prototype run, until a manual rerun. Since 755d5ac both are
-infrastructure patterns and reruns happen automatically. They don't count as dependency
+times, overnight for the prototype run, until a manual rerun. All three messages are
+infrastructure patterns now (the first two since 755d5ac, `searchLogQueryBadRequest` a commit
+later), so reruns happen automatically. A genuinely bad signature would also match; it would fail every
+rerun and pause the controller after the last one, as before. They don't count as dependency
 downloads: the tools aren't cached by either variant, so these reruns go to cause "other" in the
 rerun metrics. Reruns before 755d5ac count as manual.
 
