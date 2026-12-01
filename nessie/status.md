@@ -1,10 +1,11 @@
 # Replay status (nessie)
 
-As of 2026-12-01T19:22:25Z.
+As of 2026-12-01T19:32:35Z.
 Applied in all variants: 25 of 47 CI events. Current: `scored/main-18`.
 Next mutation not before 2026-12-01T19:27:47Z.
-Estimated end: 2026-12-05T07:57:47Z (without further reruns or pauses).
+Estimated end: 2026-12-05T08:02:35Z (without further reruns or pauses).
 
-## Waiting
+## This tick
 
-- scored/main-18: not before 2026-12-01T19:27:47Z
+- update_ref reference scored/main-18 done
+- update_ref mammoth scored/main-18 done
