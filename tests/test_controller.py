@@ -535,6 +535,16 @@ class TestClassify(unittest.TestCase):
         patterns = profile["controller"]["failure_patterns"]
         self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure")
 
+    def test_tool_download_verification_is_infrastructure(self):
+        # Docker and Helm checks: chart-testing's cosign key (reference run 46635815290) and the
+        # helm-unittest checksum (prototype run 46528933144, attempt 1) came back malformed
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        for line in ("Error: error during PEM decoding",
+                     "sha256sum: 'standard input': no properly formatted checksum lines found"):
+            log = f"2026-12-01T11:28:21.7779827Z {line}\n2026-12-01T11:28:21.7814633Z ##[error]Process completed with exit code 1.\n"
+            self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure", line)
+
     def test_gradle_repository_timeout_is_infrastructure(self):
         # the plugin portal timed out in most jobs of reference run 46228871850, attempt 1
         log = (
