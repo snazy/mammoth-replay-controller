@@ -1,18 +1,56 @@
 {
  "applied_events": 22,
- "at": "2026-12-01T07:07:16Z",
+ "at": "2026-12-01T07:22:18Z",
  "current": "scored/pr-16",
- "eta": "2026-12-05T07:43:52Z",
+ "eta": "2026-12-05T07:52:18Z",
  "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": "2026-12-01T07:13:52Z",
- "notes": [],
+ "notes": [
+  "create_ref mammoth scored/pr-16 done",
+  "create_pr mammoth scored/pr-16 done",
+  "create_ref reference scored/pr-16 done",
+  "create_pr reference scored/pr-16 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/pr-16",
+   "ref": "heads/replay/scored/pr-16",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "sha": "add7ef239c4849eeda95bb2a6eaf2d52e13611cb",
+   "type": "create_ref",
+   "variant": "mammoth"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-16",
+   "head": "replay/scored/pr-16",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "title": "Update dependency software.amazon.awssdk:bom to v2.55.11 (PR 13124)",
+   "type": "create_pr",
+   "variant": "mammoth"
+  },
+  {
+   "event": "scored/pr-16",
+   "ref": "heads/replay/scored/pr-16",
+   "repo": "snazy/nessie-mammoth-reference",
+   "sha": "e5d26080f10de4fca3affb27244aa8f9363ce294",
+   "type": "create_ref",
+   "variant": "reference"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-16",
+   "head": "replay/scored/pr-16",
+   "repo": "snazy/nessie-mammoth-reference",
+   "title": "Update dependency software.amazon.awssdk:bom to v2.55.11 (PR 13124)",
+   "type": "create_pr",
+   "variant": "reference"
+  }
+ ],
  "profile": "nessie",
  "total_events": 47,
- "waiting": [
-  "scored/pr-16: not before 2026-12-01T07:13:52Z"
- ]
+ "waiting": []
 }
