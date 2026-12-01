@@ -4,6 +4,32 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Maven Central throttling can also look like a missing dependency (observed, 2026-12-01)
+
+Prototype run 46727537984 (main-18, the bump of `snappy-java` to 1.1.10.11), attempt 1:
+
+- `CI Test` (19:35Z): `Could not HEAD '…/com.gradleup.nmcp.settings.gradle.plugin-1.6.2.jar'.
+  Received status code 429 from server: Too Many Requests`. Classified as before.
+- `Docker and Helm checks` (19:41Z): `Could not find org.xerial.snappy:snappy-java:1.1.10.11.`
+  Gradle searched Maven Central, the plugin portal and Confluent's repository and got "not
+  found" from each. Maven Central serves that pom (HTTP 200 at 20:57Z; the artifact's metadata
+  was last updated in October), so the 404 came during the same throttling window, not from an
+  unpublished version.
+
+The reference's run of the same event failed on the Develocity plugin (see the incumbent entry
+below), in `intTest Quarkus Events` and `Website`.
+
+- Gradle reports this as "Could not find", without an HTTP status, so it didn't match the 429
+  or infrastructure patterns. The controller paused on it. Since this entry's commit,
+  `Could not find <group>:<artifact>:<version>.` is an infrastructure pattern that counts as a
+  dependency download. This attempt's cause is set by `failure_cause_overrides`, because its
+  evidence was collected as unknown.
+- A genuinely missing dependency would also match; it would fail every rerun and pause the
+  controller after the last one.
+- The `HEAD` on the nmcp plugin jar is the same check against the remote for a local candidate
+  that the reference runs for the Develocity jar. Mammoth hit it here too, next to the
+  `opentelemetry-exporter-*` poms listed below.
+
 ## Helm tool downloads fail their verification, on both sides (observed, 2026-11-30/12-01)
 
 `Docker and Helm checks` installs chart-testing and the helm-unittest plugin from GitHub

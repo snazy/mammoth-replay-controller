@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -534,6 +535,26 @@ class TestClassify(unittest.TestCase):
         profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
         patterns = profile["controller"]["failure_patterns"]
         self.assertEqual(classify.classify("failure", classify.extract(log, patterns), patterns), "infrastructure")
+
+    def test_missing_published_dependency_is_a_dependency_download(self):
+        # prototype run 46727537984, Docker and Helm checks: Maven Central answered 404 for a pom
+        # it serves (snappy-java 1.1.10.11), while other jobs of the run got HTTP 429
+        log = (
+            "2026-12-01T19:41:01.5124496Z Could not determine the dependencies of task ':nessie-versioned-storage-common:compileJava'.\n"
+            "2026-12-01T19:41:01.5125344Z > Could not resolve all dependencies for configuration ':nessie-versioned-storage-common:compileClasspath'.\n"
+            "2026-12-01T19:41:01.5126201Z    > Could not find org.xerial.snappy:snappy-java:1.1.10.11.\n"
+            "2026-12-01T19:41:01.5126711Z      Searched in the following locations:\n"
+            "2026-12-01T19:41:01.5127379Z        - https://repo.maven.apache.org/maven2/org/xerial/snappy/snappy-java/1.1.10.11/snappy-java-1.1.10.11.pom\n"
+            "2026-12-01T19:41:02.4681623Z ##[error]Process completed with exit code 1.\n"
+        )
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        extracted = classify.extract(log, patterns)
+        self.assertEqual(classify.classify("failure", extracted, patterns), "infrastructure")
+        dependency = profile["controller"]["dependency_failure_patterns"]
+        self.assertTrue(any(re.search(p, line) for p in dependency for line in extracted["infrastructure_lines"]))
+        # a Gradle method or property that doesn't exist is not a download failure
+        self.assertNotEqual(classify.classify("failure", classify.extract("Could not find method foo() for arguments [x].\n", patterns), patterns), "infrastructure")
 
     def test_tool_download_verification_is_infrastructure(self):
         # Docker and Helm checks: chart-testing's cosign key or signature (reference run
