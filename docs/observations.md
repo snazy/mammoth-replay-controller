@@ -4,6 +4,29 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Flaky tests and site asset timeouts, unrelated to caching (observed, 2026-12-02)
+
+These failures paused the controller and passed on rerun:
+
+- `Website`, prototype run 46922653398 (main-21), attempt 2: mkdocs couldn't retrieve
+  external assets (`unpkg.com` mermaid, `img.shields.io` badge, `Read timed out`) and aborted
+  in strict mode. Attempt 3 hit the GitHub API rate limit of the site's Iceberg version lookup
+  (`Cannot index string with string "tag_name"`, see below).
+- `CI Test`, reference run 46922652300 (main-21): `TestCleanup > mustRestartWithBiggerFilterThrown()`
+  expected a filter sized for one object to overflow and require a restart, which didn't happen.
+- `CI Test`, prototype run 46877973681 (main-20): 1118 of 1121 tests in
+  `nessie-versioned-storage-jdbc` failed with `IllegalStateException at JdbcBackend.java:277`,
+  `The database table refs is missing mandatory columns … Found columns : boo,meep,ref_name,repo`.
+  `AbstractTestJdbcBackendFactory.incompatibleTableSchema()` leaves that deliberately broken
+  table in the shared in-memory database `jdbc:h2:mem:nessie`. Tests that run while another
+  connection keeps the database open fail. This is a test isolation bug in Nessie.
+
+Since this entry's commit, `Couldn't retrieve https://…` and
+`IllegalStateException at JdbcBackend.java:<line>` are infrastructure patterns, and the
+`TestCleanup` test is a flaky test. None of them counts as a dependency download. The JDBC
+pattern would also match a real schema regression; that would fail every rerun and pause the
+controller after the last one.
+
 ## Maven Central outages also hit downloads outside Gradle (observed, 2026-12-01)
 
 Run 46771541363 of the prototype failed in event main-19, attempt 1, around 23:41Z, in

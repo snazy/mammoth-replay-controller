@@ -576,6 +576,35 @@ class TestClassify(unittest.TestCase):
         without_wget = "".join(line for line in log.splitlines(keepends=True) if "wget" not in line)
         self.assertEqual(classify.classify("failure", classify.extract(without_wget, patterns), patterns), "unknown")
 
+    def test_site_asset_timeouts_and_flaky_tests_are_recognised(self):
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        def classified(lines):
+            log = "".join(f"2026-12-02T20:26:40.4763767Z {line}\n" for line in lines)
+            return classify.classify("failure", classify.extract(log, patterns), patterns)
+        # prototype run 46922653398 attempt 2, Website: mkdocs strict mode aborts on asset timeouts
+        self.assertEqual(classified([
+            "WARNING -  Couldn't retrieve https://unpkg.com/mermaid@11/dist/mermaid.min.js: "
+            "HTTPSConnectionPool(host='unpkg.com', port=443): Read timed out. (read timeout=5)",
+            "Aborted with 2 warnings in strict mode!",
+            "##[error]Process completed with exit code 2."]), "infrastructure")
+        # prototype run 46877973681 attempt 1: a leftover H2 'refs' table from another test
+        self.assertEqual(classified([
+            "TestH2Persist > CommitLogicTests > noCommonAncestor() FAILED",
+            "    java.lang.IllegalStateException at JdbcBackend.java:277",
+            "##[error]Process completed with exit code 1."]), "infrastructure")
+        # reference run 46922652300 attempt 1
+        self.assertEqual(classified([
+            "TestCleanup > mustRestartWithBiggerFilterThrown() FAILED",
+            "    org.assertj.core.error.AssertJMultipleFailuresError at ArrayList.java:1596",
+            "> Task :nessie-versioned-storage-cleanup:test FAILED",
+            "##[error]Process completed with exit code 1."]), "flaky-test")
+        # another failed test next to it is not flaky
+        self.assertEqual(classified([
+            "TestCleanup > mustRestartWithBiggerFilterThrown() FAILED",
+            "TestCleanup > againstEmptyRepositoryWithGarbage() FAILED",
+            "##[error]Process completed with exit code 1."]), "unknown")
+
     def test_tool_download_verification_is_infrastructure(self):
         # Docker and Helm checks: chart-testing's cosign key or signature (reference run
         # 46635815290, attempts 1 and 2) and the helm-unittest checksum (prototype run

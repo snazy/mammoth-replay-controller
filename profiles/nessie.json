@@ -62,7 +62,7 @@
     "run_max_duration_minutes": 360,
     "on_unknown_failure": "pause",
     "failure_patterns": {
-      "flaky_tests": [],
+      "flaky_tests": ["TestCleanup > mustRestartWithBiggerFilterThrown\\(\\) FAILED"],
       "infrastructure": [
         "could not resolve plugin artifact",
         "ContainerFetchException",
@@ -72,7 +72,9 @@
         "error during PEM decoding",
         "searchLogQueryBadRequest",
         "no properly formatted checksum lines found",
-        "wget: Failed to fetch https?://"
+        "wget: Failed to fetch https?://",
+        "Couldn't retrieve https?://",
+        "IllegalStateException at JdbcBackend\\.java:\\d+"
       ]
     },
     "dependency_failure_patterns": ["could not resolve plugin artifact", "Could not (?:HEAD|GET) 'https?://", "Could not find [^\\s:]+:[^\\s:]+:[^\\s:]+\\.", "wget: Failed to fetch https?://"],
