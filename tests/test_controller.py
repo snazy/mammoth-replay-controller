@@ -556,6 +556,26 @@ class TestClassify(unittest.TestCase):
         # a Gradle method or property that doesn't exist is not a download failure
         self.assertNotEqual(classify.classify("failure", classify.extract("Could not find method foo() for arguments [x].\n", patterns), patterns), "infrastructure")
 
+    def test_failed_maven_wrapper_download_is_a_dependency_download(self):
+        # prototype run 46771541363, code checks: the Maven wrapper's download of the Maven
+        # distribution failed, while TestPublishedPoms got ArtifactNotFoundException from Maven Central
+        log = (
+            "2026-12-01T23:42:13.9678781Z TestPublishedPoms > checkMainPom(String) > [1] \"nessie-client\" FAILED\n"
+            "2026-12-01T23:42:13.9678782Z         Caused by: org.eclipse.aether.transfer.ArtifactNotFoundException at TestPublishedPoms.java:132\n"
+            "2026-12-01T23:42:14.6654557Z > Task :buildToolIntegrationMaven FAILED\n"
+            "2026-12-01T23:42:14.7000000Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.0/apache-maven-3.10.0-bin.zip\n"
+            "2026-12-01T23:42:15.7000000Z ##[error]Process completed with exit code 1.\n"
+        )
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        extracted = classify.extract(log, patterns)
+        self.assertEqual(classify.classify("failure", extracted, patterns), "infrastructure")
+        dependency = profile["controller"]["dependency_failure_patterns"]
+        self.assertTrue(any(re.search(p, line) for p in dependency for line in extracted["infrastructure_lines"]))
+        # without the failed download, a missing dependency in a published pom stays unknown
+        without_wget = "".join(line for line in log.splitlines(keepends=True) if "wget" not in line)
+        self.assertEqual(classify.classify("failure", classify.extract(without_wget, patterns), patterns), "unknown")
+
     def test_tool_download_verification_is_infrastructure(self):
         # Docker and Helm checks: chart-testing's cosign key or signature (reference run
         # 46635815290, attempts 1 and 2) and the helm-unittest checksum (prototype run
