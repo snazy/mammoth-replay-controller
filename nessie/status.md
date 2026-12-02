@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-12-02T19:22:26Z.
+As of 2026-12-02T19:37:25Z.
 Applied in all variants: 30 of 47 CI events. Current: `scored/main-21`.
 Estimated end: 2026-12-05T12:37:25Z (at the earliest; without further reruns or pauses).
 
