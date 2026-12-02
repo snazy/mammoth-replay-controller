@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-12-02T20:37:19Z.
+As of 2026-12-02T20:52:24Z.
 Applied in all variants: 30 of 47 CI events. Current: `scored/main-21`.
 Estimated end: 2026-12-05T12:37:25Z (at the earliest; without further reruns or pauses).
 
@@ -10,6 +10,4 @@ Estimated end: 2026-12-05T12:37:25Z (at the earliest; without further reruns or 
 
 ## This tick
 
-- collected reference scored/main-21 run 46922652300 attempt 2
-- collected mammoth scored/main-21 run 46922653398 attempt 2
 - exceptions present; no mutations
