@@ -4,6 +4,31 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Maven Central outages also hit downloads outside Gradle (observed, 2026-12-01)
+
+Run 46771541363 of the prototype failed in event main-19, attempt 1, around 23:41Z, in
+`CI Code Checks et al` (`buildToolsIntegrationTest`). Neither failure goes through Gradle's
+dependency resolution or any cache:
+
+- `:buildToolIntegrationGradle`: 29 of 40 `TestPublishedPoms` tests got
+  `ArtifactNotFoundException`. The test uses Maven Resolver directly against
+  `repo1.maven.org` to resolve the dependencies of the Nessie poms it has just published.
+- `:buildToolIntegrationMaven`: the Maven wrapper's download of the Maven distribution failed:
+  `wget: Failed to fetch https://repo.maven.apache.org/…/apache-maven-3.10.0-bin.zip`.
+
+The reference's run of the same event (46771544544, about 23:38Z) failed on the nmcp settings
+plugin in `CI Test` and on the Develocity plugin in `CI intTest integrations`. In both, the
+plugin could not be resolved.
+
+- Neither prototype message matched a pattern, so the controller paused. Since commit 4f2832b,
+  `wget: Failed to fetch https://…` is an infrastructure pattern that counts as a dependency
+  download. This attempt's cause is set by `failure_cause_overrides`.
+- Any infrastructure match in a job's log decides the whole job, so the `ArtifactNotFoundException`
+  half is rerun with it. On its own, without a failed download, a missing dependency in a
+  published pom still pauses the controller. Catching such poms is what that test is for.
+- Variance from this cannot be attributed to the cache: both variants run this download with the
+  same client and settings.
+
 ## Maven Central throttling can also look like a missing dependency (observed, 2026-12-01)
 
 Prototype run 46727537984 (main-18, the bump of `snappy-java` to 1.1.10.11), attempt 1:
