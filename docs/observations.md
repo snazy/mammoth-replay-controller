@@ -4,6 +4,37 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth's timestamp GC keeps the build cache bounded (observed, 2026-11-29 to 12-02)
+
+The prototype runs Mammoth 0.6.0 with shortened GC settings in `.github/mammoth-gradle.yml`, so
+that the replay sees several sweeps: `cache-gc-mode: timestamp`, `cache-gc-older-than-days: 2`,
+`dependency-gc-interval-days: 1`.
+
+Sweeps ran in the `Store Cache` aggregators of main-09 (11-29 18:11Z, 21 s), main-14 (11-30, 4 s)
+and main-18 (12-01, 2.5 s). In all other aggregators the GC phase took about 2 ms, skipped by the
+interval. The `build-cache` partition, as captured by the aggregators, grows by about 0.3 GB per
+event and drops after each sweep:
+
+| Sweep in | `build-cache` before | after |
+| --- | --- | --- |
+| main-09 | 2.14 GB | 1.81 GB |
+| main-14 | 2.97 GB | 2.14 GB |
+| main-18 | 2.52 GB | 1.59 GB |
+
+- The partition stays at about 1.6–3.0 GB instead of growing with every event.
+- The main-09 sweep also cut `dependency-artifacts` from about 7,770 to 3,725 files, but only
+  from 2.22 to 2.15 GB. The other partitions barely changed (`transforms-metadata` 0.5 GB,
+  `kotlin-dsl` 0.2 GB, `dependency-metadata` 0.1 GB).
+- The reports' `purged=` counts stay 0; they cover explicit purge rules, not timestamp GC.
+- The next sweep is due at main-22; worth rechecking then.
+
+Storage on 2026-12-02, both above GitHub's default 10 GB cache limit:
+
+- Prototype: 12.4 GB Actions cache, three base generations of about 4 GB each; 1.4 GB worker
+  delta artifacts (retained 1 day).
+- Reference: 16.2 GB Actions cache, three `gradle-home` entries of 3.7–4.1 GB plus 1.8 GB
+  `gradle-dependencies` entries; 7.9 GB `ci-gradle` delta artifacts.
+
 ## Flaky tests and site asset timeouts, unrelated to caching (observed, 2026-12-02)
 
 These failures paused the controller and passed on rerun:
