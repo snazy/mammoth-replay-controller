@@ -1,19 +1,38 @@
 {
  "applied_events": 40,
- "at": "2026-12-04T10:52:18Z",
+ "at": "2026-12-04T11:07:12Z",
  "current": "scored/main-31",
  "eta": "2026-12-05T15:07:17Z",
  "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": null,
- "notes": [],
+ "notes": [
+  "collected reference scored/main-31 run 47317676104 attempt 1",
+  "collected mammoth scored/main-31 run 47317679437 attempt 1",
+  "rerun_failed reference scored/main-31 done",
+  "rerun_failed mammoth scored/main-31 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "attempt": 1,
+   "event": "scored/main-31",
+   "repo": "snazy/nessie-mammoth-reference",
+   "run_id": 47317676104,
+   "type": "rerun_failed",
+   "variant": "reference"
+  },
+  {
+   "attempt": 1,
+   "event": "scored/main-31",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "run_id": 47317679437,
+   "type": "rerun_failed",
+   "variant": "mammoth"
+  }
+ ],
  "profile": "nessie",
  "total_events": 47,
- "waiting": [
-  "reference: run 47317676104 attempt 1 in_progress",
-  "mammoth: run 47317679437 attempt 1 in_progress"
- ]
+ "waiting": []
 }
