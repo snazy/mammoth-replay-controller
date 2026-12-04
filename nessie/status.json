@@ -1,18 +1,56 @@
 {
  "applied_events": 42,
- "at": "2026-12-04T22:52:21Z",
+ "at": "2026-12-04T23:07:22Z",
  "current": "scored/pr-36",
- "eta": "2026-12-05T15:22:22Z",
+ "eta": "2026-12-05T15:37:22Z",
  "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": "2026-12-04T22:52:22Z",
- "notes": [],
+ "notes": [
+  "create_ref mammoth scored/pr-36 done",
+  "create_pr mammoth scored/pr-36 done",
+  "create_ref reference scored/pr-36 done",
+  "create_pr reference scored/pr-36 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/pr-36",
+   "ref": "heads/replay/scored/pr-36",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "sha": "7f7e8f0e52b183667bb860fac35755c086873b2e",
+   "type": "create_ref",
+   "variant": "mammoth"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-36",
+   "head": "replay/scored/pr-36",
+   "repo": "snazy/nessie-mammoth-prototype",
+   "title": "Update dependency io.netty:netty-bom to v4.2.19.Final (PR 13134)",
+   "type": "create_pr",
+   "variant": "mammoth"
+  },
+  {
+   "event": "scored/pr-36",
+   "ref": "heads/replay/scored/pr-36",
+   "repo": "snazy/nessie-mammoth-reference",
+   "sha": "e4044d08d7cc113059b3a2e11533f680406d89fc",
+   "type": "create_ref",
+   "variant": "reference"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-36",
+   "head": "replay/scored/pr-36",
+   "repo": "snazy/nessie-mammoth-reference",
+   "title": "Update dependency io.netty:netty-bom to v4.2.19.Final (PR 13134)",
+   "type": "create_pr",
+   "variant": "reference"
+  }
+ ],
  "profile": "nessie",
  "total_events": 47,
- "waiting": [
-  "scored/pr-36: not before 2026-12-04T22:52:22Z"
- ]
+ "waiting": []
 }
