@@ -1,11 +1,10 @@
 # Replay status (nessie)
 
-As of 2026-12-05T18:25:44Z.
-Applied in all variants: 48 of 55 CI events. Current: `probe-084/main-02`.
-Next mutation not before 2026-12-05T18:25:11Z.
+As of 2026-12-05T18:37:16Z.
+Applied in all variants: 49 of 55 CI events. Current: `probe-084/main-02`.
 Estimated end: 2026-12-05T23:25:44Z (without further reruns or pauses).
 
-## This tick
+## Waiting
 
-- update_ref reference probe-084/main-02 done
-- update_ref mammoth probe-084/main-02 done
+- reference: run 47553667651 attempt 1 in_progress
+- mammoth: run 47553669459 attempt 1 in_progress
