@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-12-05T06:22:18Z.
+As of 2026-12-05T06:37:23Z.
 Applied in all variants: 44 of 47 CI events. Current: `scored/main-37`.
 Next mutation not before 2026-12-05T07:07:23Z.
 Estimated end: 2026-12-05T15:37:23Z (without further reruns or pauses).
