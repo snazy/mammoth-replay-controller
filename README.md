@@ -3,7 +3,8 @@
 Replays a stretch of upstream Nessie history into two public repositories and compares their CI:
 
 - `snazy/nessie-mammoth-reference` keeps Nessie's incumbent distributed Gradle caching.
-- `snazy/nessie-mammoth-prototype` replaces it with the Mammoth cache action (v0.6.0).
+- `snazy/nessie-mammoth-prototype` replaces it with the Mammoth cache action (v0.6.0; v0.8.4 in the
+  `probe-084` campaign).
 
 Both get identical telemetry. A scheduled workflow in this repository is the only driver; no local
 machine is needed once the experiment runs. Launch steps and their approval scope are in
@@ -21,6 +22,8 @@ What the experiment showed so far is collected in [docs/observations.md](docs/ob
   Each replay history starts at a shared root commit without workflows; `main` starts there, and
   the controller fast-forwards it to the seed (GitHub starts no push run when `main` is force-pushed
   to an unrelated root commit).
+  A campaign can add overlay layers for a variant (`overlay_layers` in the campaign); its commits
+  then use that `.github/`, e.g. `probe-084` switches Mammoth to v0.8.4. Earlier commits stay the same.
 - [`.github/workflows/replay.yml`](.github/workflows/replay.yml) runs `python3 -m replay tick` every
   15 minutes. A tick reads both repos, collects evidence of finished CI attempts, decides, makes at
   most a few changes (move `main`, create a branch, open/close a PR, rerun failed jobs) and commits
@@ -97,6 +100,22 @@ Controller fixes are fine; collected evidence is immutable. Don't change `plans/
 the overlays or the profile while a campaign runs: the replay commits are already pushed and the
 two variants must stay comparable. Regenerating the overlay patches:
 `python3 -m tools.generate_nessie_overlays <nessie-checkout>`.
+
+## The `probe-084` campaign
+
+After the scored campaign, `probe-084` replays the next 8 upstream commits with Mammoth v0.8.4 in the
+prototype and unchanged caching in the reference. It measures what the scored campaign can't:
+Mammoth 0.8.4's phase timings and cache-step time on the same project, workflow and runners, paired
+with the incumbent in the same time window. Mammoth 0.8 changed its cache schema, so the prototype
+starts cold; the first 2 events are warm-up (`warmup_events` in the campaign's settings). The report
+shows its medians as `probe-084 …`, apart from the scored ones, and leaves it out of the rerun totals.
+
+It starts only after its gate is released. In this order, after the scored campaign has finished:
+
+1. Right after a tick, move each replay repo's `replay-staging/main` tag to the plan's
+   `staging_refs` (a fast-forward; tags start no CI), then push the controller's `main` with the
+   new plan. A tick in between fails, because tags and plan differ, and changes nothing.
+2. Release the gate: add `probe-084/start` to `REPLAY_RELEASED_GATES`.
 
 ## Tests
 

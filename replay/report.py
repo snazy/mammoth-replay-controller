@@ -208,7 +208,7 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
     settings = plan["settings"]
     aggregator = plan["jobs"].get("aggregator")
     needs = {jid: j["needs"] for jid, j in plan["workflow"]["jobs"].items()}
-    warmup = settings.get("warmup_events", 3)
+    campaign_settings = plan.get("campaign_settings", {})
     dependency_patterns = settings.get("dependency_failure_patterns", [])
     cause_overrides = settings.get("failure_cause_overrides", {})
     by_controller = controller_reruns(data_dir)
@@ -217,29 +217,30 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
         by_attempt.setdefault((rec["variant"], rec["event"]), {})[rec["attempt"]] = rec
 
     job_rows, run_rows = [], []
-    scored_main_seen = 0
+    main_seen = Counter()
     for e in plan["events"]:
         if e["type"] == "gate":
             continue
         key = event_key(e)
+        campaign = e["campaign"]
         flags = []
-        if e["campaign"] == "smoke":
+        if campaign == "smoke":
             flags.append("smoke")
         elif e["type"] in ("seed", "main"):
-            if scored_main_seen < warmup:
+            if main_seen[campaign] < campaign_settings.get(campaign, {}).get("warmup_events", settings.get("warmup_events", 3)):
                 flags.append("warm-up")
-            scored_main_seen += 1
+            main_seen[campaign] += 1
         for v in plan["variants"]:
             attempts = by_attempt.get((v, key), {})
             if not attempts:
-                run_rows.append({"event": key, "event_type": e["type"], "variant": v, "missing": "not collected", "flags": flags})
+                run_rows.append({"event": key, "campaign": campaign, "event_type": e["type"], "variant": v, "missing": "not collected", "flags": flags})
                 continue
             first = attempts[min(attempts)]
             final = attempts[max(attempts)]
             metrics = [job_metrics(j, v, first.get("telemetry", {}), settings, aggregator) for j in first["jobs"] if j["conclusion"] != "skipped"]
             rerun_jobs = sorted({m["job"] for m in metrics if m["conclusion"] != "success"})
             if phase_rows is not None:
-                phase_rows += phase_rows_of(first, data_dir, aggregator, {"event": key, "variant": v, "run_id": first["run_id"], "flags": list(flags)})
+                phase_rows += phase_rows_of(first, data_dir, aggregator, {"event": key, "campaign": campaign, "variant": v, "run_id": first["run_id"], "flags": list(flags)})
             for m in metrics:
                 job_rows.append({"event": key, "event_type": e["type"], "variant": v, "run_id": first["run_id"], "attempt": first["attempt"], **m})
             ok = {m["job"]: m["net_s"] for m in metrics if m["conclusion"] == "success" and m["net_s"] is not None}
@@ -247,6 +248,7 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
             gc_due = sum(1 for m in metrics if str(m.get("gc_due")) == "true")
             run_rows.append({
                 "event": key,
+                "campaign": campaign,
                 "event_type": e["type"],
                 "variant": v,
                 "run_id": first["run_id"],
@@ -283,12 +285,20 @@ def _sum_opt(values) -> int | None:
     return sum(vals) if vals else None
 
 
+SCORED = "scored"
+
+
+def campaign_label(campaign: str, label: str) -> str:
+    """Results of campaigns after the scored one (e.g. a probe of another Mammoth release) are shown apart."""
+    return label if campaign == SCORED else f"{campaign} {label}"
+
+
 def summarize_phases(phase_rows: list[dict]) -> list[dict]:
     """Median phase time per (mode, phase, attrs) over unflagged runs; durations in seconds."""
     groups = {}
     for r in phase_rows:
         if not r["flags"]:
-            groups.setdefault((r["variant"], r["mode"], r["phase"], r["attrs"]), []).append(r["s"])
+            groups.setdefault((r["variant"], campaign_label(r["campaign"], r["mode"]), r["phase"], r["attrs"]), []).append(r["s"])
     out = [{"variant": v, "mode": m, "phase": ph, "attrs": a, "n": len(x), "median_s": statistics.median(x), "max_s": max(x)} for (v, m, ph, a), x in groups.items()]
     return sorted(out, key=lambda r: (r["variant"], r["mode"], -r["median_s"]))
 
@@ -296,12 +306,16 @@ def summarize_phases(phase_rows: list[dict]) -> list[dict]:
 def summarize(plan: dict, run_rows: list[dict]) -> dict:
     variants = list(plan["variants"])
     groups = {}
-    for group in ("main", "pr"):
-        types = ("seed", "main") if group == "main" else ("pr",)
-        for metric in ("total_exec_s", "critical_path_s", "cache_s"):
-            for v in variants:
-                vals = [r[metric] for r in run_rows if r["variant"] == v and r["event_type"] in types and not r["flags"] and r.get(metric) is not None]
-                groups.setdefault(group, {}).setdefault(metric, {})[v] = {"n": len(vals), "median": statistics.median(vals) if vals else None}
+    campaigns = [c for c in dict.fromkeys(r["campaign"] for r in run_rows) if c != "smoke"]
+    for campaign in campaigns:
+        for group in ("main", "pr"):
+            types = ("seed", "main") if group == "main" else ("pr",)
+            if campaign != SCORED and not any(r["campaign"] == campaign and r["event_type"] in types for r in run_rows):
+                continue
+            for metric in ("total_exec_s", "critical_path_s", "cache_s"):
+                for v in variants:
+                    vals = [r[metric] for r in run_rows if r["campaign"] == campaign and r["variant"] == v and r["event_type"] in types and not r["flags"] and r.get(metric) is not None]
+                    groups.setdefault(campaign_label(campaign, group), {}).setdefault(metric, {})[v] = {"n": len(vals), "median": statistics.median(vals) if vals else None}
     return {"groups": groups, "reruns": summarize_reruns(variants, run_rows), "variants": variants}
 
 
@@ -309,7 +323,7 @@ def summarize_reruns(variants: list[str], run_rows: list[dict]) -> dict:
     """Extra work per variant over all collected scored runs, warm-up and flagged ones included."""
     out = {}
     for v in variants:
-        rows = [r for r in run_rows if r["variant"] == v and "missing" not in r and "smoke" not in r["flags"]]
+        rows = [r for r in run_rows if r["variant"] == v and "missing" not in r and r["campaign"] == SCORED]
         by_cause, failed_by_cause = Counter(), Counter()
         for r in rows:
             by_cause.update(r["reruns_by_cause"])
@@ -363,7 +377,7 @@ def _fmt(v) -> str:
 def render_html(plan: dict, run_rows: list[dict], summary: dict, data_dir: Path) -> str:
     variants = summary["variants"]
     rep = set(plan["settings"].get("representative_events", []))
-    first_sweep = next((r["event"] for r in run_rows if r.get("gc_due_jobs") and "smoke" not in r.get("flags", [])), None)
+    first_sweep = next((r["event"] for r in run_rows if r.get("gc_due_jobs") and r["campaign"] == SCORED), None)
     if first_sweep:
         rep.add(first_sweep)
     rows = []

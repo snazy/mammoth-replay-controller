@@ -55,6 +55,24 @@ MAMMOTH_PATCH = """--- a/.github/workflows/ci.yml
 -      - run: build
 +      - run: build-with-mammoth
 """
+MAMMOTH_NEXT_PATCH = """--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -2,4 +2,4 @@
+ jobs:
+   build:
+     steps:
+-      - run: build-with-mammoth
++      - run: build-with-mammoth-next
+"""
+RENAME_JOB_PATCH = """--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -2,4 +2,4 @@
+ jobs:
+-  build:
++  other:
+     steps:
+       - run: build-with-mammoth
+"""
 
 
 class BuildFixture(unittest.TestCase):
@@ -200,6 +218,32 @@ class TestBuildPlan(BuildFixture):
         build.write_staging_refs(plan, repos)
         for v, repo in repos.items():
             self.assertEqual(gitops.rev_parse(repo, "refs/tags/replay-staging/main"), plan["staging_refs"][v]["refs/tags/replay-staging/main"])
+
+    def test_campaign_overlay_layers(self):
+        nxt = self.up.commit("Update dependency baz (#106)", {"gradle/libs.versions.toml": "foo=2\nbar=1\nbaz=1"})
+        write_layer(self.overlays, "t/mammoth-next", patches={"01-next.patch": MAMMOTH_NEXT_PATCH})
+        before, _ = self.plan("before")
+        self.profile["campaigns"].append({"id": "probe", "overlay_layers": {"mammoth": ["t/mammoth-next"]}, "events": [
+            {"id": "start", "type": "gate"},
+            {"type": "range", "after": self.c["last"], "to": nxt},
+        ]})
+        plan, repos = self.plan()
+        ev = {f"{e['campaign']}/{e['id']}": e for e in plan["events"]}
+        # earlier campaigns keep their commits
+        self.assertEqual(before["events"], plan["events"][: len(before["events"])])
+        self.assertEqual(plan["variants"]["reference"], before["variants"]["reference"])
+        self.assertEqual(list(plan["variants"]["mammoth"]["campaign_overlay_trees"]), ["probe"])
+        probe = ev["probe/main-01"]
+        for v, repo in repos.items():
+            self.assertEqual(git(repo, "rev-parse", f"{probe['sha'][v]}^").strip(), ev["scored/main-05"]["sha"][v])
+        self.assertIn("run: build\n", git(repos["reference"], "show", f"{probe['sha']['reference']}:.github/workflows/ci.yml"))
+        self.assertIn("run: build-with-mammoth-next\n", git(repos["mammoth"], "show", f"{probe['sha']['mammoth']}:.github/workflows/ci.yml"))
+
+    def test_campaign_overlay_must_keep_jobs(self):
+        write_layer(self.overlays, "t/mammoth-next", patches={"01-rename.patch": RENAME_JOB_PATCH})
+        self.profile["campaigns"][1]["overlay_layers"] = {"mammoth": ["t/mammoth-next"]}
+        with self.assertRaisesRegex(build.BuildError, "mammoth in campaign scored: workflow job names"):
+            self.plan()
 
     def test_pr_must_match_main_push(self):
         # a PR whose main push gets dropped (docs-only) is rejected

@@ -101,6 +101,27 @@ class TestReport(unittest.TestCase):
         self.assertTrue((out / "runs.csv").read_text().startswith("event,"))
         self.assertTrue(json.loads((out / "summary.json").read_text())["groups"])
 
+    def test_later_campaign_kept_apart(self):
+        # a probe after the scored campaign has its own warm-up and medians, and doesn't count as scored
+        self.plan["events"] += [
+            {"campaign": "probe", "id": "start", "type": "gate"},
+            {"campaign": "probe", "id": "main-01", "type": "main"},
+            {"campaign": "probe", "id": "main-02", "type": "main"},
+        ]
+        self.plan["campaign_settings"] = {"probe": {"warmup_events": 1}}
+        for event, base in (("probe/main-01", 5000), ("probe/main-02", 6000)):
+            for v, end in (("reference", 400), ("mammoth", 300)):
+                collect.write_atomic(collect.run_path(self.data, v, base, 1), attempt_record(v, event, base, 1, [job("build", "CI Build", 0, end, [])]))
+        _, runs = report.build_rows(self.plan, self.data)
+        r = {(x["event"], x["variant"]): x for x in runs}
+        self.assertEqual(r[("probe/main-01", "mammoth")]["flags"], ["warm-up"])
+        self.assertEqual(r[("probe/main-02", "mammoth")]["flags"], [])
+        summary = report.summarize(self.plan, runs)
+        self.assertEqual(summary["groups"]["main"]["total_exec_s"]["mammoth"], {"n": 1, "median": 560})
+        self.assertEqual(summary["groups"]["probe main"]["total_exec_s"], {"reference": {"n": 1, "median": 400}, "mammoth": {"n": 1, "median": 300}})
+        self.assertNotIn("probe pr", summary["groups"])
+        self.assertEqual(summary["reruns"]["mammoth"]["runs"], 3)  # scored runs only
+
     def test_reruns(self):
         def run(at, conclusion="success", started=None):
             return {"conclusion": conclusion, "run_started_at": ts(started if started is not None else at), "updated_at": ts(at)}

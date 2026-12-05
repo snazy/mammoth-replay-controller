@@ -120,6 +120,15 @@
           ]
         }
       ]
+    },
+    {
+      "id": "probe-084",
+      "settings": {"max_reruns": 5, "rerun_backoff_minutes": 15, "min_event_spacing_minutes": 30, "warmup_events": 2},
+      "overlay_layers": {"mammoth": ["nessie/mammoth-0.8.4"]},
+      "events": [
+        {"id": "start", "type": "gate"},
+        {"type": "range", "after": "4acc20c1d8", "to": "75cabe5817"}
+      ]
     }
   ]
 }

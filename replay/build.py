@@ -317,6 +317,7 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
     plan_events = [{k: v for k, v in e.items()} | {"sha": {}} for e in events]
     dropped: dict[str, dict] = {}
     overlay_trees = {}
+    campaign_trees: dict[str, dict[str, str]] = {}
     tips = {}
     roots = {}
     root_date = gitops.commit_meta(upstream, seed_sha)["committer_date"]
@@ -325,17 +326,22 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
     for variant, vcfg in profile["variants"].items():
         repo = repos[variant]
         git(repo, "fetch", "--no-tags", "--quiet", str(upstream), f"+{profile['upstream']['branch']}:refs/upstream/{profile['upstream']['branch']}")
-        with tempfile.TemporaryDirectory() as tmp:
-            layers = [overlay_base / name for name in [*ov.get("common_layers", []), *vcfg["overlay_layers"]]]
-            materialize_overlay(upstream, seed_sha, ov["keep"], layers, Path(tmp))
-            ovl = overlay_tree(repo, Path(tmp))
-            wf = Path(tmp) / OVERLAY_ROOT / "workflows" / profile["workflow"]["file"]
-            jobs = parse_workflow_jobs(wf.read_text()) if wf.exists() else {}
+        base_layers = [*ov.get("common_layers", []), *vcfg["overlay_layers"]]
+        # A campaign can add layers for a variant, e.g. a newer Mammoth release; its events use that overlay.
+        variant_trees = {}
+        for cid, extra in [(None, [])] + [(c["id"], c["overlay_layers"][variant]) for c in profile["campaigns"] if variant in c.get("overlay_layers", {})]:
+            with tempfile.TemporaryDirectory() as tmp:
+                materialize_overlay(upstream, seed_sha, ov["keep"], [overlay_base / name for name in [*base_layers, *extra]], Path(tmp))
+                variant_trees[cid] = overlay_tree(repo, Path(tmp))
+                wf = Path(tmp) / OVERLAY_ROOT / "workflows" / profile["workflow"]["file"]
+                jobs = parse_workflow_jobs(wf.read_text()) if wf.exists() else {}
+            if workflow_jobs is None:
+                workflow_jobs = jobs
+            elif jobs != workflow_jobs:
+                raise BuildError(f"{variant}{f' in campaign {cid}' if cid else ''}: workflow job names or needs differ from the other overlays")
+        ovl = variant_trees.pop(None)
         overlay_trees[variant] = ovl
-        if workflow_jobs is None:
-            workflow_jobs = jobs
-        elif jobs != workflow_jobs:
-            raise BuildError(f"{variant}: workflow job names or needs differ from the other variant")
+        campaign_trees[variant] = variant_trees
 
         roots[variant] = root_commit(repo, profile, root_date)
         tip: str | None = roots[variant]
@@ -346,7 +352,7 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
             if pe["type"] == "gate":
                 continue
             meta = gitops.commit_meta(upstream, pe["upstream"])
-            tree = replay_tree(repo, patched_tree(repo, meta["tree"], source_patches), ovl)
+            tree = replay_tree(repo, patched_tree(repo, meta["tree"], source_patches), variant_trees.get(pe["campaign"], ovl))
             changed = changed_paths(repo, tip_tree, tree) if tip_tree else ["<root>"]
             if pe["type"] in ("seed", "main"):
                 if not changed or (tip_tree and not triggers_push(changed, paths_ignore)):
@@ -398,7 +404,10 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
         "profile": profile["name"],
         "upstream": {"repo": profile["upstream"]["repo"], "seed": seed_sha},
         "root": next(iter(roots.values())),
-        "variants": {v: {"repo": c["repo"], "overlay_tree": overlay_trees[v]} for v, c in profile["variants"].items()},
+        "variants": {
+            v: {"repo": c["repo"], "overlay_tree": overlay_trees[v]} | ({"campaign_overlay_trees": campaign_trees[v]} if campaign_trees[v] else {})
+            for v, c in profile["variants"].items()
+        },
         "source_patches": [{"path": name, "sha256": hashlib.sha256((overlay_base / name).read_bytes()).hexdigest()} for name in ov.get("source_patches", [])],
         "settings": profile["controller"],
         "campaign_settings": {c["id"]: c["settings"] for c in profile["campaigns"] if c.get("settings")},

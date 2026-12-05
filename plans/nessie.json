@@ -13,7 +13,10 @@
     },
     "mammoth": {
       "repo": "snazy/nessie-mammoth-prototype",
-      "overlay_tree": "f12949915c27a6f6a7006d7c0dee44292844a364"
+      "overlay_tree": "f12949915c27a6f6a7006d7c0dee44292844a364",
+      "campaign_overlay_trees": {
+        "probe-084": "b91bf4827fde33e09e08dc3f23d28d330eca2165"
+      }
     }
   },
   "source_patches": [
@@ -90,6 +93,12 @@
     "scored": {
       "max_reruns": 5,
       "rerun_backoff_minutes": 15
+    },
+    "probe-084": {
+      "max_reruns": 5,
+      "rerun_backoff_minutes": 15,
+      "min_event_spacing_minutes": 30,
+      "warmup_events": 2
     }
   },
   "workflow": {
@@ -698,6 +707,92 @@
         "reference": "21c352b5b9363223f743cad5880e8168e55fe508",
         "mammoth": "c8c95eda4d14e23416882155afd1291d5437e638"
       }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "start",
+      "type": "gate",
+      "sha": {}
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-01",
+      "type": "main",
+      "upstream": "98c3dbeef7559480f3ca846af146f8e9ef83071b",
+      "sha": {
+        "reference": "45892ad6b9dd881ef66538bde556fab96162ff58",
+        "mammoth": "d7c3ac9535f0d7a08a659604bf44e639e0f4ff76"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-02",
+      "type": "main",
+      "upstream": "deefa895b11c90ccdee65714c2e3f88ab6a5a0de",
+      "sha": {
+        "reference": "81b1077858ff35cbbdcedd280addd67a1132faf9",
+        "mammoth": "3b64fe9d77470a434eb95934aecb25a6bb104cfa"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-03",
+      "type": "main",
+      "upstream": "1ac841c869da6a0c4f183229d94ee7de89d3980c",
+      "sha": {
+        "reference": "e550e8728ea413900902b99dfd6378ece763bcbe",
+        "mammoth": "0b96e48f530ee99ebfbc7d97339f5971b66288d9"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-04",
+      "type": "main",
+      "upstream": "c41c5afb07e253744aa565cb2c8d61266b8a74b5",
+      "sha": {
+        "reference": "6c4c5010f71e5ce311e2f6429501e307a489cb73",
+        "mammoth": "5b232cfbbfcb61854287d2c84fe4cefecfc376cc"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-05",
+      "type": "main",
+      "upstream": "25a5e1ea888ae911e1b9f72809c962dcc30a849c",
+      "sha": {
+        "reference": "dc47a57c46f2dbc5cc4bc070f8c80918a2c593da",
+        "mammoth": "285a3d6d2d178e9ab83b82f4e266e6be84a8848d"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-07",
+      "type": "main",
+      "upstream": "108c11f6357468dcaa894de1bbdb9260199bbf5c",
+      "sha": {
+        "reference": "ad4c94e078982713ddcc3216003ef69a1e6e28f3",
+        "mammoth": "92c9e9a4838ad972989416118da1000f0abe18f6"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-08",
+      "type": "main",
+      "upstream": "4716986bc11b48e55eda967568b5929bfe6ae24f",
+      "sha": {
+        "reference": "853c88ca71755f7b6f9599efb00503dc4b266428",
+        "mammoth": "a61ee05f6a8b91b141a168d4d1bcbb9ee601de42"
+      }
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-09",
+      "type": "main",
+      "upstream": "75cabe5817754e8dd0ff393f8444c72971eb1650",
+      "sha": {
+        "reference": "9bb9bd08720a2bc474a4112565da5628aea12121",
+        "mammoth": "dc2018d64f34f919c796a54de697982178624bb9"
+      }
     }
   ],
   "dropped": [
@@ -718,15 +813,21 @@
       "id": "main-38",
       "upstream": "e38994e014a0901f50ce14bbd51cb0c6273a3918",
       "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "probe-084",
+      "id": "main-06",
+      "upstream": "f8a1152c4ac24bcc5d8337dc9251436911e44fe0",
+      "reason": "no change outside .github/"
     }
   ],
   "staging_refs": {
     "reference": {
-      "refs/tags/replay-staging/main": "21c352b5b9363223f743cad5880e8168e55fe508",
+      "refs/tags/replay-staging/main": "9bb9bd08720a2bc474a4112565da5628aea12121",
       "refs/tags/replay-staging/smoke-pr-02": "2a2cba30094dc26c9d76a386873ffb8d15b60bf1"
     },
     "mammoth": {
-      "refs/tags/replay-staging/main": "c8c95eda4d14e23416882155afd1291d5437e638",
+      "refs/tags/replay-staging/main": "dc2018d64f34f919c796a54de697982178624bb9",
       "refs/tags/replay-staging/smoke-pr-02": "ee2a7435a01c9cfd47d4feff75b0a0d3a4cbf20b"
     }
   }
