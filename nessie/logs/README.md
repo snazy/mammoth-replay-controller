@@ -8,4 +8,4 @@ deletes them. Collected manually, not by the controller.
   per-partition sizes (`<partition>: captured=… files/… logical bytes`) and its GC sweeps are
   only in these logs.
 
-Archived on 2026-12-05 up to scored/main-37, 112 jobs. Later attempts follow after the campaign.
+Archived on 2026-12-05: every scored attempt up to scored/main-40, the end of the campaign, 120 jobs.
