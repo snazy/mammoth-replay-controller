@@ -15,8 +15,8 @@ a worker whose daemons can't be stopped skips its upload. So the seed's cache mi
 workers' additions, including the dependency metadata that `build-checks` writes. The 0.8.4 smoke
 runs don't show the warning.
 
-The controller was paused after the seed. The scored campaign restarts with the Mammoth patch
-release; both variants get new scored commits (the overlay layer `polaris/scored-restart` adds a
+The controller was paused after the seed. The scored campaign restarts with Mammoth 0.8.6
+(62bcb8f3a5), which waits for unclassified Java processes to exit instead of skipping at once; both variants get new scored commits (the overlay layer `polaris/scored-restart` adds a
 marker comment), and the gate clears both caches again.
 
 ## Incumbent: jcstress results missing from the build cache after the seed (observed, 2026-12-06)

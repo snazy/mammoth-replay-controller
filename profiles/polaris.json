@@ -85,7 +85,7 @@
     {
       "id": "scored",
       "settings": {"max_reruns": 5, "rerun_backoff_minutes": 15},
-      "overlay_layers": {"mammoth": ["polaris/mammoth-0.8.5"]},
+      "overlay_layers": {"reference": ["polaris/scored-restart"], "mammoth": ["polaris/mammoth-0.8.6", "polaris/scored-restart"]},
       "events": [
         {"id": "clear-caches", "type": "gate", "action": "delete-caches-and-artifacts"},
         {"id": "seed", "type": "seed", "upstream": "dc60aa6606"},
