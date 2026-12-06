@@ -1,6 +1,6 @@
 # Launch plan: Polaris
 
-The second project of the experiment: Mammoth 0.8.4 against the incumbent's delta caches, on a
+The second project of the experiment: Mammoth 0.8.5 against the incumbent's delta caches, on a
 replay of recent `apache/polaris` history. Same controller, same procedure as
 [Nessie](../nessie/launch-plan.md); what Nessie taught is in
 [polaris-carry-over.md](../polaris-carry-over.md); what the replay showed so far is in
@@ -66,9 +66,11 @@ Variants, as overlay layers on top of that workflow (`overlays/polaris/`):
 
 - **reference**: the workflow as is, with Polaris's own `ci-incr-build-cache-prepare` and
   `-save` actions.
-- **mammoth**: Mammoth v0.8.4 (5c0dee59a9) instead of those actions: distributed workers in the
-  producers, the aggregator in `store-gradle-cache`, read-only in PR runs. `github-needs` set as
-  0.8.3 recommends. Shortened GC as in Nessie: `cache-gc-older-than-days: 2`,
+- **mammoth**: Mammoth instead of those actions: distributed workers in the producers, the
+  aggregator in `store-gradle-cache`, read-only in PR runs. `github-needs` set as 0.8.3
+  recommends. The smoke campaign runs v0.8.4 (5c0dee59a9); the scored campaign's layer
+  `polaris/mammoth-0.8.5` pins v0.8.5 (b82aef3caf), which stops the Gradle daemons before a
+  worker saves (see [observations.md](observations.md)). Shortened GC as in Nessie: `cache-gc-older-than-days: 2`,
   `dependency-gc-interval-days: 1`.
 - **both**: replay telemetry steps, 120-minute timeouts for the producer jobs (upstream sets none;
   its slowest jobs take up to about 36 minutes warm, longer cold), and

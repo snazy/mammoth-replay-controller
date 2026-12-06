@@ -9,7 +9,8 @@ CI. One project (profile) at a time:
   [docs/nessie/launch-plan.md](docs/nessie/launch-plan.md), results in
   [docs/nessie/observations.md](docs/nessie/observations.md).
 - Polaris: `snazy/polaris-mammoth-reference` and `snazy/polaris-mammoth-prototype` (Mammoth
-  v0.8.4), with a workflow frozen in its current state. Launch steps in
+  v0.8.4 in the smoke campaign, v0.8.5 in the scored one), with a workflow frozen in its current
+  state. Launch steps in
   [docs/polaris/launch-plan.md](docs/polaris/launch-plan.md).
 
 Both variants get identical telemetry. A scheduled workflow in this repository is the only driver;
