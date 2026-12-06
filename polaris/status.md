@@ -1,10 +1,10 @@
 # Replay status (polaris)
 
-As of 2026-12-06T09:07:22Z.
-**Paused** (REPLAY_PAUSED is set); evidence collection continues.
+As of 2026-12-06T09:12:07Z.
 Applied in all variants: 0 of 70 CI events. Current: `smoke/seed`.
 Estimated end: after gate `scored/clear-caches` is released.
 
 ## This tick
 
-- paused; 2 action(s) not executed
+- update_ref reference smoke/seed done
+- update_ref mammoth smoke/seed done
