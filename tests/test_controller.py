@@ -158,6 +158,18 @@ class TestHappyPath(Harness):
         status = json.loads((self.data / "status.json").read_text())
         self.assertEqual(status["current"], "smoke/main-01")
 
+    def test_spacing_ignores_moves_to_replaced_commits(self):
+        # a restart with a rebuilt plan: the event was applied before, with other commits
+        earlier = self.now - timedelta(hours=10)
+        for v in VARIANTS:
+            controller.log_action(self.data, earlier, {"variant": v, "event": "smoke/seed", "type": "update_ref", "sha": "f" * 40}, "done")
+        started = self.now
+        self.tick()
+        self.advance(30)
+        self.finish_all()
+        d, _ = self.tick()
+        self.assertEqual(d.not_before, started + timedelta(minutes=SPACING))
+
     def test_campaign_spacing_override(self):
         self.plan["campaign_settings"] = {"smoke": {"min_event_spacing_minutes": 15}}
         self.tick()

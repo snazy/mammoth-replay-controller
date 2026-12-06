@@ -258,11 +258,15 @@ def event_not_before(plan: dict, e: dict, prev_started_at: datetime | None, prev
     return max(prev_started_at + spacing, prev_done_at + gap)
 
 
-def event_started_at(ctx: _Ctx, key: str) -> datetime | None:
-    """When the controller first applied the event in any variant (moved main or opened its PR)."""
+def event_started_at(ctx: _Ctx, e: dict) -> datetime | None:
+    """When the controller first applied the event in any variant (moved main or opened its PR).
+
+    Ref moves to other commits are from before a restart with a rebuilt plan and don't count."""
+    key = event_key(e)
     times = [
         parse_ts(r["at"]) for r in ctx.log
         if r.get("event") == key and r.get("phase") == "done" and r.get("type") in ("update_ref", "create_ref", "create_pr")
+        and ("sha" not in r or r["sha"] == e.get("sha", {}).get(r.get("variant")))
     ]
     return min(times) if times else None
 
@@ -316,7 +320,7 @@ def decide(plan: dict, snap: dict, evidence: dict, log: list[dict], env: Env) ->
             results = [ci_status(ctx, v, e, sub) for v in ctx.variants]
             if all(s == "done" for s, _ in results):
                 last_done_at = max(t for _, t in results)
-                last_started_at = event_started_at(ctx, event_key(e))
+                last_started_at = event_started_at(ctx, e)
                 current = furthest + 1
             else:
                 current = furthest
@@ -356,7 +360,7 @@ def decide(plan: dict, snap: dict, evidence: dict, log: list[dict], env: Env) ->
         for v in order:
             d.actions.extend(apply_actions(ctx, v, e))
     else:
-        d.started_at = event_started_at(ctx, key)
+        d.started_at = event_started_at(ctx, e)
         for v in ctx.variants:
             if not flags[v]:
                 d.actions.extend(apply_actions(ctx, v, e))
