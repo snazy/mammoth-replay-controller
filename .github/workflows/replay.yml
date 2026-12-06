@@ -4,6 +4,7 @@
 #   secrets.REPLAY_TOKEN           fine-grained token for the two replay repos
 #   vars.REPLAY_PAUSED             'true' stops all mutations (evidence collection continues)
 #   vars.REPLAY_RELEASED_GATES     comma-separated gate keys, e.g. 'scored/clear-caches'
+#   vars.REPLAY_PROFILE            the replayed project: plans/<profile>.json, evidence in <profile>/ (default nessie)
 #
 # Evidence, status and the report are committed to the 'data' branch with this workflow's
 # GITHUB_TOKEN; such pushes don't trigger workflows.
@@ -32,6 +33,8 @@ jobs:
   tick:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      PROFILE: ${{ vars.REPLAY_PROFILE || 'nessie' }}
     steps:
       - name: Checkout controller
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,19 +58,19 @@ jobs:
           REPLAY_COMMAND: ${{ inputs.command }}
         run: |
           if [[ "${REPLAY_COMMAND}" == "preflight" ]]; then
-            python3 -m replay preflight --plan plans/nessie.json
+            python3 -m replay preflight --plan plans/${PROFILE}.json
           else
-            python3 -m replay tick --plan plans/nessie.json --data ../data/nessie
+            python3 -m replay tick --plan plans/${PROFILE}.json --data ../data/${PROFILE}
           fi
 
       - name: Report
         if: always() && inputs.command != 'preflight'
         working-directory: controller
-        run: python3 -m replay report --plan plans/nessie.json --data ../data/nessie --out ../data/nessie/report > /dev/null
+        run: python3 -m replay report --plan plans/${PROFILE}.json --data ../data/${PROFILE} --out ../data/${PROFILE}/report > /dev/null
 
       - name: Job summary
         if: always()
-        run: cat data/nessie/status.md >> "${GITHUB_STEP_SUMMARY}" || true
+        run: cat "data/${PROFILE}/status.md" >> "${GITHUB_STEP_SUMMARY}" || true
 
       - name: Commit evidence
         if: always() && inputs.command != 'preflight'

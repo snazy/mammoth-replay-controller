@@ -257,6 +257,14 @@ def expand_events(profile: dict, upstream: Path) -> list[dict]:
                 missing = pr_set - set(shas)
                 if missing:
                     raise BuildError(f"{cid}: PR commits not in range: {sorted(missing)}")
+                # Skipped commits (e.g. ones that don't build) aren't replayed on their own; their changes
+                # arrive with the next replayed commit.
+                skip = {gitops.rev_parse(upstream, p) for p in spec.get("skip", [])}
+                if skip - set(shas[:-1]):
+                    raise BuildError(f"{cid}: skipped commits not in range or last in it: {sorted(skip - set(shas[:-1]))}")
+                if skip & pr_set:
+                    raise BuildError(f"{cid}: skipped commits replayed as PRs: {sorted(skip & pr_set)}")
+                shas = [sha for sha in shas if sha not in skip]
                 width = max(2, len(str(len(shas))))
                 for n, sha in enumerate(shas, 1):
                     num = str(n).zfill(width)
@@ -321,6 +329,8 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
     tips = {}
     roots = {}
     root_date = gitops.commit_meta(upstream, seed_sha)["committer_date"]
+    # The kept .github/ paths come from the seed, or from a fixed upstream commit for a workflow frozen in its current state.
+    keep_from = git(upstream, "rev-parse", "--verify", f"{ov.get('keep_from', seed_sha)}^{{commit}}").strip()
     workflow_jobs: dict | None = None
 
     for variant, vcfg in profile["variants"].items():
@@ -331,7 +341,7 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
         variant_trees = {}
         for cid, extra in [(None, [])] + [(c["id"], c["overlay_layers"][variant]) for c in profile["campaigns"] if variant in c.get("overlay_layers", {})]:
             with tempfile.TemporaryDirectory() as tmp:
-                materialize_overlay(upstream, seed_sha, ov["keep"], [overlay_base / name for name in [*base_layers, *extra]], Path(tmp))
+                materialize_overlay(upstream, keep_from, ov["keep"], [overlay_base / name for name in [*base_layers, *extra]], Path(tmp))
                 variant_trees[cid] = overlay_tree(repo, Path(tmp))
                 wf = Path(tmp) / OVERLAY_ROOT / "workflows" / profile["workflow"]["file"]
                 jobs = parse_workflow_jobs(wf.read_text()) if wf.exists() else {}
@@ -402,7 +412,7 @@ def build_plan(profile: dict, upstream: Path, overlay_base: Path, repos: dict[st
     return {
         "schema": PLAN_SCHEMA,
         "profile": profile["name"],
-        "upstream": {"repo": profile["upstream"]["repo"], "seed": seed_sha},
+        "upstream": {"repo": profile["upstream"]["repo"], "seed": seed_sha, **({"keep_from": keep_from} if keep_from != seed_sha else {})},
         "root": next(iter(roots.values())),
         "variants": {
             v: {"repo": c["repo"], "overlay_tree": overlay_trees[v]} | ({"campaign_overlay_trees": campaign_trees[v]} if campaign_trees[v] else {})

@@ -251,6 +251,33 @@ class TestBuildPlan(BuildFixture):
         with self.assertRaisesRegex(build.BuildError, "differs from its main push"):
             self.plan()
 
+    def test_skipped_commits_arrive_with_the_next(self):
+        self.profile["campaigns"][1]["events"][2]["skip"] = [self.c["dep"]]
+        plan, repos = self.plan()
+        scored = [e for e in plan["events"] if e["campaign"] == "scored" and e["type"] == "main"]
+        self.assertNotIn(self.c["dep"], [e["upstream"] for e in scored])
+        # numbering follows the replayed commits; main-01 (.github/ only upstream) now carries the skipped change
+        self.assertEqual([e["id"] for e in scored], ["main-01", "main-02", "main-04"])
+        first = scored[0]
+        self.assertEqual(first["upstream"], self.c["gh"])
+        self.assertEqual(git(repos["reference"], "show", f"{first['sha']['reference']}:gradle/libs.versions.toml"), "foo=2")
+        self.profile["campaigns"][1]["events"][2]["skip"] = [self.c["last"]]
+        with self.assertRaisesRegex(build.BuildError, "skipped commits not in range or last"):
+            self.plan("b")
+        self.profile["campaigns"][1]["events"][2]["skip"] = [self.c["feat"]]
+        with self.assertRaisesRegex(build.BuildError, "skipped commits replayed as PRs"):
+            self.plan("c")
+
+    def test_workflow_kept_from_a_later_commit(self):
+        self.assertNotIn("keep_from", self.plan("a")[0]["upstream"])
+        self.profile["overlay"]["keep_from"] = self.c["gh"]
+        # the fixture's Mammoth patch is written against the seed's ci.yml
+        self.profile["variants"]["mammoth"]["overlay_layers"] = ["t/reference"]
+        plan, repos = self.plan("b")
+        seed = plan["events"][0]
+        self.assertIn("# bump", git(repos["reference"], "show", f"{seed['sha']['reference']}:.github/workflows/ci.yml"))
+        self.assertEqual(plan["upstream"]["keep_from"], self.c["gh"])
+
     def test_pr_not_in_range(self):
         self.profile["campaigns"][1]["events"][2]["pr"] = [self.c["seed"]]
         with self.assertRaisesRegex(build.BuildError, "not in range"):
