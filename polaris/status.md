@@ -1,6 +1,6 @@
 # Replay status (polaris)
 
-As of 2026-12-06T13:37:18Z.
+As of 2026-12-06T13:52:23Z.
 **Paused** (REPLAY_PAUSED is set); evidence collection continues.
 Applied in all variants: 4 of 70 CI events. Current: `scored/main-01`.
 Next mutation not before 2026-12-06T15:35:34Z.
