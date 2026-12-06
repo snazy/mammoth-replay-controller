@@ -1,6 +1,6 @@
 # Replay status (polaris)
 
-As of 2026-12-06T09:52:16Z.
+As of 2026-12-06T10:07:23Z.
 **Paused** (REPLAY_PAUSED is set); evidence collection continues.
 Applied in all variants: 1 of 70 CI events. Current: `smoke/seed`.
 Estimated end: after gate `scored/clear-caches` is released.
@@ -15,5 +15,4 @@ Estimated end: after gate `scored/clear-caches` is released.
 
 ## This tick
 
-- collected reference smoke/seed run 47631847099 attempt 1
 - exceptions present; no mutations
