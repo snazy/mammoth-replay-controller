@@ -4,6 +4,21 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth 0.8.5 workers skip their uploads (observed, 2026-12-06)
+
+In the first `scored/seed` (prototype
+[run 47650151262](https://github.com/snazy/polaris-mammoth-prototype/actions/runs/47650151262)),
+3 of 6 workers logged `Warning: Worker upload skipped: Ambiguous Java main-class arguments.`:
+`Gradle Build Checks`, `Admin Tool Tests` and `Other Integration Tests`. The daemon-stop logic
+new in 0.8.5 (see the post-step hang below) couldn't identify the Gradle daemons, and since 0.8.5
+a worker whose daemons can't be stopped skips its upload. So the seed's cache missed half of the
+workers' additions, including the dependency metadata that `build-checks` writes. The 0.8.4 smoke
+runs don't show the warning.
+
+The controller was paused after the seed. The scored campaign restarts with the Mammoth patch
+release; both variants get new scored commits (the overlay layer `polaris/scored-restart` adds a
+marker comment), and the gate clears both caches again.
+
 ## Incumbent: jcstress results missing from the build cache after the seed (observed, 2026-12-06)
 
 `build-checks` runs two expensive, cacheable jcstress tasks. Their outcomes in the smoke campaign:
