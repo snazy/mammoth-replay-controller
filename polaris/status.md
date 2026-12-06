@@ -1,6 +1,6 @@
 # Replay status (polaris)
 
-As of 2026-12-06T12:07:17Z.
+As of 2026-12-06T12:22:20Z.
 Applied in all variants: 3 of 70 CI events. Current: `smoke/pr-02`.
 Estimated end: after gate `scored/clear-caches` is released.
 
