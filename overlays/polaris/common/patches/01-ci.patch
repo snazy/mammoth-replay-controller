@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
-index 1eb7384..051f881 100644
+index 1eb7384..640a877 100644
 --- a/.github/workflows/ci.yml
 +++ b/.github/workflows/ci.yml
 @@ -20,11 +20,12 @@
@@ -24,7 +24,7 @@ index 1eb7384..051f881 100644
      name: Quick Checks
      needs: changes
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:
@@ -56,7 +56,7 @@ index 1eb7384..051f881 100644
      needs: changes
      if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.spark == 'true'
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:
@@ -111,7 +111,7 @@ index 1eb7384..051f881 100644
      needs: changes
      if: needs.changes.outputs.backend == 'true'
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:
@@ -139,7 +139,7 @@ index 1eb7384..051f881 100644
      needs: changes
      if: needs.changes.outputs.backend == 'true'
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:
@@ -167,7 +167,7 @@ index 1eb7384..051f881 100644
      needs: changes
      if: needs.changes.outputs.backend == 'true'
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:
@@ -195,7 +195,7 @@ index 1eb7384..051f881 100644
      needs: changes
      if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.spark == 'true'
      runs-on: ubuntu-26.04
-+    timeout-minutes: 45
++    timeout-minutes: 120
      permissions:
        contents: read
      steps:

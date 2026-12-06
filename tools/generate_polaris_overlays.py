@@ -31,7 +31,7 @@ AGGREGATOR = PROFILE["jobs"]["aggregator"]
 # non-Gradle steps of build-checks that download tools at job time or check the ASF repository setup
 REMOVED_STEPS = ["Verify Copilot instructions", "Set up Node 26", "Renovate Configuration Validation",
                  "Verify bundled OpenAPI spec is up to date"]
-PRODUCER_TIMEOUT = 45
+PRODUCER_TIMEOUT = 120
 MAMMOTH = "buildish-tooling/buildish-mammoth-cache/actions/github/gradle@5c0dee59a9c967b022c674b2f442f181511c8df7 # v0.8.4"
 
 

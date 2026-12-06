@@ -69,7 +69,8 @@ Variants, as overlay layers on top of that workflow (`overlays/polaris/`):
   producers, the aggregator in `store-gradle-cache`, read-only in PR runs. `github-needs` set as
   0.8.3 recommends. Shortened GC as in Nessie: `cache-gc-older-than-days: 2`,
   `dependency-gc-interval-days: 1`.
-- **both**: replay telemetry steps, 45-minute job timeouts (upstream jobs take 4–8 minutes), and
+- **both**: replay telemetry steps, 120-minute timeouts for the producer jobs (upstream sets none;
+  its slowest jobs take up to about 36 minutes warm, longer cold), and
   the same `DEVELOCITY_*` setup: without the ASF secret, builds publish to `scans.gradle.com` only
   when the repository variable `GRADLE_TOS_ACCEPTED` is `true`.
 

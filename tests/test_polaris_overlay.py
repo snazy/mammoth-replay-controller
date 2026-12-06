@@ -95,7 +95,7 @@ class TestPolarisOverlay(unittest.TestCase):
     def test_timeouts(self):
         for v in PROFILE["variants"]:
             for name in PROFILE["jobs"]["producers"]:
-                self.assertEqual(self.jobs(v)[name]["timeout-minutes"], 45, f"{v}/{name}")
+                self.assertEqual(self.jobs(v)[name]["timeout-minutes"], 120, f"{v}/{name}")
             self.assertEqual(self.jobs(v)[PROFILE["jobs"]["aggregator"]]["timeout-minutes"], 30, v)
 
     def test_telemetry_around_cache_steps(self):
