@@ -118,6 +118,16 @@ class TestReport(unittest.TestCase):
         self.assertEqual(pairs["net_s"], {"reference": 570 + 570 + 140, "mammoth": 490 + 500 + 70, "ratio": (490 + 500 + 70) / (570 + 570 + 140)})
         self.assertEqual(pairs["cache_s"]["mammoth"], 40 + 0 + 70)
 
+    def test_runs_of_other_plan_commits_ignored(self):
+        # a run of the same event from before the replay restarted with a rebuilt plan
+        e = next(e for e in self.plan["events"] if f"{e['campaign']}/{e['id']}" == "scored/main-01")
+        e["sha"] = {"reference": "a" * 40, "mammoth": "b" * 40}
+        stale = attempt_record("mammoth", "scored/main-01", 9000, 1, [job("build", "CI Build", 0, 9999, [])])
+        collect.write_atomic(collect.run_path(self.data, "mammoth", 9000, 1), {**stale, "sha": "c" * 40})
+        _, runs = report.build_rows(self.plan, self.data)
+        r = {(x["event"], x["variant"]): x for x in runs}
+        self.assertEqual(r[("scored/main-01", "mammoth")]["success_total_exec_s"], 560)
+
     def test_later_campaign_kept_apart(self):
         # a probe after the scored campaign has its own warm-up and medians, and doesn't count as scored
         self.plan["events"] += [

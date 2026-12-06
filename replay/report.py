@@ -217,7 +217,11 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
     cause_overrides = settings.get("failure_cause_overrides", {})
     by_controller = controller_reruns(data_dir)
     by_attempt = {}
+    plan_sha = {(v, event_key(e)): sha for e in plan["events"] for v, sha in e.get("sha", {}).items()}
     for rec in load_runs(data_dir):
+        # runs of a replay restarted with a rebuilt plan don't count
+        if rec.get("sha") and rec["sha"] != plan_sha.get((rec["variant"], rec["event"]), rec["sha"]):
+            continue
         by_attempt.setdefault((rec["variant"], rec["event"]), {})[rec["attempt"]] = rec
 
     job_rows, run_rows = [], []

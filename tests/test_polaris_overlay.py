@@ -29,6 +29,15 @@ def is_cache_step(step: dict) -> bool:
     return uses.startswith(MAMMOTH) or uses in INCUMBENT
 
 
+class TestPolarisOverlayFiles(unittest.TestCase):
+    def test_license_headers(self):
+        # Polaris's quick-checks run Apache RAT over the whole tree, .github/ included
+        files = [p for p in (ROOT / "overlays" / "polaris").glob("*/files/**/*") if p.is_file()]
+        self.assertTrue(files)
+        for p in files:
+            self.assertIn("Licensed under the Apache License, Version 2.0", p.read_text(), p)
+
+
 @unittest.skipUnless(yaml is not None and (POLARIS / ".git").exists(), "needs PyYAML and a Polaris checkout")
 class TestPolarisOverlay(unittest.TestCase):
     @classmethod
