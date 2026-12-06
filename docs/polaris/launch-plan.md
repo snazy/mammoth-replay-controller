@@ -186,6 +186,11 @@ campaign from a cold seed.
 ## Restarting a variant, stop and rollback
 
 As for Nessie: never force-push `main` to a different root commit; to restart a variant, pause,
-force-push `main` back to the plan's root commit and unpause. Pause with
+force-push `main` back to the plan's root commit and unpause. Move `main` back to the root, not
+to an earlier replay commit: moving it to a commit with workflows starts a push run, which the
+controller counts as another run of that event (seen when the scored campaign restarted from
+`smoke/main-01`: two extra smoke runs, and the gate waited for their collection). This works for
+the scored campaign because the controller takes its position from the furthest applied event,
+here the closed `smoke/pr-02`; if that were a `main` event, it would be pushed again. Pause with
 `REPLAY_PAUSED=true`, stop the schedule with `gh workflow disable replay.yml`; running CI is never
 cancelled, nothing is deleted by a rollback. Revoke the token when the experiment ends.
