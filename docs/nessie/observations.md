@@ -4,6 +4,22 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Incumbent: full re-download in scored main-10, likely after a cache eviction (observed, 2026-11-29)
+
+In `scored/main-10` (reference run started 2026-11-29T21:52Z), the reference added 41,176 files
+to the dependency cache, about as many as its cold seed (39,336): its restored Gradle home was
+effectively empty. Mammoth added 73 files in the same event; its cleanup sweeps (main-04, -09,
+-14, -18) caused no such spike either.
+
+- From 2026-11-29T07:40Z the reference's Actions cache was above GitHub's 10 GB limit
+  (10.3–13.0 GB), and it shrank twice: 12.21 → 9.62 GB at 07:52Z, and 12.37 → 10.56 GB at 18:07Z,
+  right when `main-09` saved.
+- Likely cause: GitHub evicted the incumbent's Gradle-home entry, which holds the whole cache.
+  Mammoth stores many partition entries, so an eviction costs it one partition, not everything.
+  Not confirmed: the usage snapshots have totals only, no list of entries.
+- Effect: one cold-like event for the incumbent in the middle of the campaign. Nessie's own CI
+  runs against the same limit.
+
 ## Mammoth 0.8.4 caches faster and restores dependency metadata (observed, 2026-12-05/06)
 
 The `probe-084` campaign replayed the 8 Nessie commits after the scored range (`4acc20c1d8`..

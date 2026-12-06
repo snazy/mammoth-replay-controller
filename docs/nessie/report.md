@@ -130,4 +130,6 @@ against 875 s (medians).
 - Mammoth 0.6.0 didn't cache Gradle 9's version-catalog accessors (fixed in 0.7.0), a small bias
   against it in the 0.6.0 numbers.
 - Both variants used more than GitHub's default 10 GB Actions cache; the incumbent also kept up to
-  7.9 GB of delta artifacts (1 day retention).
+  7.9 GB of delta artifacts (1 day retention). In one event (main-10) the incumbent re-downloaded
+  its whole dependency cache, most likely because GitHub evicted its single Gradle-home entry
+  (see [observations.md](observations.md)); that event is part of the incumbent's medians.
