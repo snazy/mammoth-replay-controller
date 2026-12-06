@@ -1,0 +1,11 @@
+# Shared Mammoth settings for every cache job in ci.yml (replay experiment).
+# build-checks resolves the widest set of dependencies (check, distributions, publishing), so it
+# writes the dependency metadata. Non-default GC values shorten the sweep cycle so that a ~10-day
+# replay sees several sweeps.
+cache-partitions:
+  - id: dependency-metadata
+    writer: build-checks
+worker-artifact-retention-days: 1
+cache-gc-mode: timestamp
+cache-gc-older-than-days: 2
+dependency-gc-interval-days: 1

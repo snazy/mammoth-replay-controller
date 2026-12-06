@@ -1,0 +1,115 @@
+{
+  "name": "polaris",
+  "upstream": {
+    "repo": "apache/polaris",
+    "branch": "main"
+  },
+  "identity": {
+    "name": "Mammoth Replay",
+    "email": "mammoth-replay@invalid"
+  },
+  "variants": {
+    "reference": {
+      "repo": "snazy/polaris-mammoth-reference",
+      "overlay_layers": ["polaris/reference"]
+    },
+    "mammoth": {
+      "repo": "snazy/polaris-mammoth-prototype",
+      "overlay_layers": ["polaris/mammoth"]
+    }
+  },
+  "overlay": {
+    "keep": [".github/workflows/ci.yml", ".github/actions"],
+    "keep_from": "68d4d06173",
+    "common_layers": ["polaris/common"]
+  },
+  "workflow": {
+    "file": "ci.yml",
+    "name": "CI",
+    "push_paths_ignore": []
+  },
+  "jobs": {
+    "producers": [
+      "quick-checks",
+      "build-checks",
+      "runtime-service-tests",
+      "runtime-service-int-tests",
+      "admin-tool-tests",
+      "integration-tests"
+    ],
+    "aggregator": "store-gradle-cache",
+    "other_measured": ["changes"],
+    "conditional": ["store-gradle-cache"],
+    "excluded": []
+  },
+  "controller": {
+    "max_reruns": 2,
+    "min_event_spacing_minutes": 180,
+    "run_visibility_timeout_minutes": 30,
+    "run_max_duration_minutes": 360,
+    "on_unknown_failure": "pause",
+    "failure_patterns": {
+      "flaky_tests": [],
+      "infrastructure": [
+        "could not resolve plugin artifact",
+        "ContainerFetchException",
+        "Cannot index string with string \"tag_name\"",
+        "Could not (?:HEAD|GET) 'https?://",
+        "Could not find [^\\s:]+:[^\\s:]+:[^\\s:]+\\.",
+        "error during PEM decoding",
+        "searchLogQueryBadRequest",
+        "no properly formatted checksum lines found",
+        "wget: Failed to fetch https?://",
+        "Couldn't retrieve https?://"
+      ]
+    },
+    "dependency_failure_patterns": ["could not resolve plugin artifact", "Could not (?:HEAD|GET) 'https?://", "Could not find [^\\s:]+:[^\\s:]+:[^\\s:]+\\.", "wget: Failed to fetch https?://"],
+    "failure_cause_overrides": {},
+    "cache_steps": {
+      "reference": ["Prepare Gradle build cache", "Collect partial Gradle build caches", "Save partial Gradle build cache"],
+      "mammoth": ["Mammoth Gradle cache (distributed worker)", "Mammoth Gradle cache (aggregator)"]
+    },
+    "warmup_events": 3,
+    "representative_events": ["scored/seed"]
+  },
+  "campaigns": [
+    {
+      "id": "smoke",
+      "settings": {"min_event_spacing_minutes": 15},
+      "events": [
+        {"id": "seed", "type": "seed", "upstream": "dc60aa6606"},
+        {"id": "main-01", "type": "main", "upstream": "f0379a093b", "rerun_job": "quick-checks"},
+        {"id": "pr-02", "type": "pr", "upstream": "02c07ff061", "push_after": false}
+      ]
+    },
+    {
+      "id": "scored",
+      "settings": {"max_reruns": 5, "rerun_backoff_minutes": 15},
+      "events": [
+        {"id": "clear-caches", "type": "gate", "action": "delete-caches-and-artifacts"},
+        {"id": "seed", "type": "seed", "upstream": "dc60aa6606"},
+        {
+          "type": "range",
+          "after": "dc60aa6606",
+          "to": "68d4d06173",
+          "pr": [
+            "8d35e15a5b",
+            "3f4f041f03",
+            "abb436d505",
+            "0c7b706641",
+            "b27ed8b7dc",
+            "c02a609984"
+          ],
+          "skip": [
+            "5b785c0e80",
+            "1daab138d1",
+            "93fbed0bd3",
+            "2d9c0f88a7",
+            "55b5d3b4ec",
+            "04b65c4d40"
+          ]
+        }
+      ]
+    }
+  ]
+}

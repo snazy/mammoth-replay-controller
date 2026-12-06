@@ -1,0 +1,947 @@
+{
+  "schema": 1,
+  "profile": "polaris",
+  "upstream": {
+    "repo": "apache/polaris",
+    "seed": "dc60aa6606b420401ab0191c1a96cc76ec08f798",
+    "keep_from": "68d4d0617355ae2978379f06271496b48abb00cb"
+  },
+  "root": "34cd814233b3a615e9b8a849d606af3ecc30265c",
+  "variants": {
+    "reference": {
+      "repo": "snazy/polaris-mammoth-reference",
+      "overlay_tree": "615fa5cfa96d89849edc83f6e035c57946290736"
+    },
+    "mammoth": {
+      "repo": "snazy/polaris-mammoth-prototype",
+      "overlay_tree": "eb613b54fdca4aef546c8ed3276400d51a5ea6ed"
+    }
+  },
+  "source_patches": [],
+  "settings": {
+    "max_reruns": 2,
+    "min_event_spacing_minutes": 180,
+    "run_visibility_timeout_minutes": 30,
+    "run_max_duration_minutes": 360,
+    "on_unknown_failure": "pause",
+    "failure_patterns": {
+      "flaky_tests": [],
+      "infrastructure": [
+        "could not resolve plugin artifact",
+        "ContainerFetchException",
+        "Cannot index string with string \"tag_name\"",
+        "Could not (?:HEAD|GET) 'https?://",
+        "Could not find [^\\s:]+:[^\\s:]+:[^\\s:]+\\.",
+        "error during PEM decoding",
+        "searchLogQueryBadRequest",
+        "no properly formatted checksum lines found",
+        "wget: Failed to fetch https?://",
+        "Couldn't retrieve https?://"
+      ]
+    },
+    "dependency_failure_patterns": [
+      "could not resolve plugin artifact",
+      "Could not (?:HEAD|GET) 'https?://",
+      "Could not find [^\\s:]+:[^\\s:]+:[^\\s:]+\\.",
+      "wget: Failed to fetch https?://"
+    ],
+    "failure_cause_overrides": {},
+    "cache_steps": {
+      "reference": [
+        "Prepare Gradle build cache",
+        "Collect partial Gradle build caches",
+        "Save partial Gradle build cache"
+      ],
+      "mammoth": [
+        "Mammoth Gradle cache (distributed worker)",
+        "Mammoth Gradle cache (aggregator)"
+      ]
+    },
+    "warmup_events": 3,
+    "representative_events": [
+      "scored/seed"
+    ]
+  },
+  "campaign_settings": {
+    "smoke": {
+      "min_event_spacing_minutes": 15
+    },
+    "scored": {
+      "max_reruns": 5,
+      "rerun_backoff_minutes": 15
+    }
+  },
+  "workflow": {
+    "file": "ci.yml",
+    "name": "CI",
+    "push_paths_ignore": [],
+    "jobs": {
+      "changes": {
+        "name": "Detect Changes",
+        "needs": []
+      },
+      "quick-checks": {
+        "name": "Quick Checks",
+        "needs": [
+          "changes"
+        ]
+      },
+      "build-checks": {
+        "name": "Gradle Build Checks",
+        "needs": [
+          "changes"
+        ]
+      },
+      "runtime-service-tests": {
+        "name": "Runtime Service Tests",
+        "needs": [
+          "changes"
+        ]
+      },
+      "runtime-service-int-tests": {
+        "name": "Runtime Service Integration Tests",
+        "needs": [
+          "changes"
+        ]
+      },
+      "admin-tool-tests": {
+        "name": "Admin Tool Tests",
+        "needs": [
+          "changes"
+        ]
+      },
+      "integration-tests": {
+        "name": "Other Integration Tests",
+        "needs": [
+          "changes"
+        ]
+      },
+      "store-gradle-cache": {
+        "name": "Store Gradle Cache",
+        "needs": [
+          "quick-checks",
+          "build-checks",
+          "runtime-service-tests",
+          "runtime-service-int-tests",
+          "admin-tool-tests",
+          "integration-tests"
+        ]
+      }
+    }
+  },
+  "jobs": {
+    "producers": [
+      "quick-checks",
+      "build-checks",
+      "runtime-service-tests",
+      "runtime-service-int-tests",
+      "admin-tool-tests",
+      "integration-tests"
+    ],
+    "aggregator": "store-gradle-cache",
+    "other_measured": [
+      "changes"
+    ],
+    "conditional": [
+      "store-gradle-cache"
+    ],
+    "excluded": []
+  },
+  "events": [
+    {
+      "campaign": "smoke",
+      "id": "seed",
+      "type": "seed",
+      "upstream": "dc60aa6606b420401ab0191c1a96cc76ec08f798",
+      "sha": {
+        "reference": "dfd5935ecc39f2f99491bfc602a2c741f3339355",
+        "mammoth": "61d5124369b8e116e4ec49dc975e12f07e4a3bcd"
+      }
+    },
+    {
+      "campaign": "smoke",
+      "id": "main-01",
+      "type": "main",
+      "upstream": "f0379a093bcfabf029e292ea8e8bcf78c7b1d250",
+      "rerun_job": "quick-checks",
+      "sha": {
+        "reference": "c20c685af95ef8add9afc8300a7de6c9583a3726",
+        "mammoth": "f31144b5fba63a8b6b4314b7be7b71ee2488867b"
+      }
+    },
+    {
+      "campaign": "smoke",
+      "id": "pr-02",
+      "type": "pr",
+      "upstream": "02c07ff061dfde2d35d4f272e4c74ecef7b4923e",
+      "push_after": false,
+      "sha": {
+        "reference": "f971a151c913d128edcffe77f25b17022a421f4f",
+        "mammoth": "be03dddc5a52af85d65988da0f78a0486ca8bf1e"
+      },
+      "branch": "replay/smoke/pr-02",
+      "title": "Update docker.io/floci/floci-gcp Docker tag to v0.14.0 (PR 6266)"
+    },
+    {
+      "campaign": "scored",
+      "id": "clear-caches",
+      "type": "gate",
+      "action": "delete-caches-and-artifacts",
+      "sha": {}
+    },
+    {
+      "campaign": "scored",
+      "id": "seed",
+      "type": "seed",
+      "upstream": "dc60aa6606b420401ab0191c1a96cc76ec08f798",
+      "sha": {
+        "reference": "4f99ea93d9e915de0dcfc7163edab2e156459b86",
+        "mammoth": "35e6f0fc4abc00fed92fc9b77657a69d35c2027c"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-01",
+      "type": "main",
+      "upstream": "f0379a093bcfabf029e292ea8e8bcf78c7b1d250",
+      "sha": {
+        "reference": "5a04b248f9913df1738aafb3cad16ac28103973e",
+        "mammoth": "e9de6bf7fec1a6bd443a5a24f570ec7fd6022a80"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-02",
+      "type": "main",
+      "upstream": "02c07ff061dfde2d35d4f272e4c74ecef7b4923e",
+      "sha": {
+        "reference": "e702c8b1c747d613b3b782e9dfab456b2641bdfb",
+        "mammoth": "641b65f85bb8f2740753bacf049907256a4a9036"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-03",
+      "type": "main",
+      "upstream": "1fa3f69e1c01b8e5c5ece6aa41640af36225858a",
+      "sha": {
+        "reference": "a95e770370a01189d0ef3fcff686c15333072184",
+        "mammoth": "56c695fb903608a6b2e32e5b1295fd0a6a643f13"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-04",
+      "type": "main",
+      "upstream": "4a7521105c6767e5a5784cc12bd7aef2d463f065",
+      "sha": {
+        "reference": "2ef2604ad7c125a6b4fb4dd852b9a9596d69c8e6",
+        "mammoth": "eabc8147cce82caa1442fc929c3b96392452b147"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-05",
+      "type": "main",
+      "upstream": "5528683d015eb58df258fd9b6bcb017e27f5b18e",
+      "sha": {
+        "reference": "860db7a2b196e8038f6eade8d649a11475f4847f",
+        "mammoth": "35dd489c68a5d317c26bb6826872619116b7ab61"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-06",
+      "type": "main",
+      "upstream": "ddde6fb9f58712b3e687108c7698c7ee26d0847b",
+      "sha": {
+        "reference": "8214b260af4000d46d34e0219065a479cead4a6b",
+        "mammoth": "a1c50bccd793cfb2b8645d51ac5b54e4f4f62ee5"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-07",
+      "type": "main",
+      "upstream": "1ab3afe2669e152a3a364b257c83bb856d7e5262",
+      "sha": {
+        "reference": "0a19f1ce7babe9d7a3f2ed531cd6dfa91f6d8c49",
+        "mammoth": "ff55b70a2d154a76eb48c621fab44d6ecaf1a849"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-08",
+      "type": "main",
+      "upstream": "07c03dcf8c5a3a0f8eb9ce6f121fa43fc09f3faf",
+      "sha": {
+        "reference": "0d5922d522c7afd83ca2c35a627740be5befffae",
+        "mammoth": "249f74221fee99006e05b4cb944a908ecc5700dc"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-09",
+      "type": "main",
+      "upstream": "321ca641a42efdd5991726a3d58a0397f4106380",
+      "sha": {
+        "reference": "83dfa6619f2853212397f118b07be505b83a5916",
+        "mammoth": "25b8d0a3ccd9f8c1075ebd014c87de8fc7967294"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-10",
+      "type": "main",
+      "upstream": "6622b62366899a12828bd93b6c5b601f25ab40de",
+      "sha": {
+        "reference": "5b2afb8febb84a3d816691108de738e683418cd6",
+        "mammoth": "cc51bbf1dc2e2d36b362f720baa616a7981b5b12"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-11",
+      "type": "main",
+      "upstream": "b0bfee27ddf1d6c7a46f1adb042632f729103a16",
+      "sha": {
+        "reference": "09830067e6bf1dff504c2f1b0276bfa82f2f92d9",
+        "mammoth": "77496d2108d933e2363420496b94de7ad77985a4"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-12",
+      "type": "main",
+      "upstream": "2c874e370c2e447ff7eb3b12c6460c84d0430f5e",
+      "sha": {
+        "reference": "97d04382fcde4beae36568ae69fcc096c0842464",
+        "mammoth": "f1e13552335955c53187c2f495a7e68908d483df"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-14",
+      "type": "pr",
+      "upstream": "8d35e15a5b2b8b0cd40d945e1ab0d5b2a648f510",
+      "push_after": true,
+      "sha": {
+        "reference": "b88e7a10b7ae1d52891eaf91d87280c6af339324",
+        "mammoth": "12e4ddcb771ff383851211d912917607f8c6df0a"
+      },
+      "branch": "replay/scored/pr-14",
+      "title": "Bind Polaris-issued tokens to the realm they were issued for (PR 6166)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-14",
+      "type": "main",
+      "upstream": "8d35e15a5b2b8b0cd40d945e1ab0d5b2a648f510",
+      "sha": {
+        "reference": "b88e7a10b7ae1d52891eaf91d87280c6af339324",
+        "mammoth": "12e4ddcb771ff383851211d912917607f8c6df0a"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-15",
+      "type": "main",
+      "upstream": "d10eaeebc68b6810549446bdba4bba858d59cc43",
+      "sha": {
+        "reference": "f07f75f15244db72ddbfd15416bd1577e5cb860d",
+        "mammoth": "26aefc21a839250aae138a804ec805af1bb093ef"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-16",
+      "type": "main",
+      "upstream": "9cf185fa73589da41ad2bf3f7b8ce94a047a7668",
+      "sha": {
+        "reference": "6ae90b2ff00422e0860813a1e6c969d391df084c",
+        "mammoth": "b0989ea544753188f1f86420e639fe4d2bc0a05d"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-17",
+      "type": "main",
+      "upstream": "1de704dc29059877054446db7a2e666e54856152",
+      "sha": {
+        "reference": "01abdf1a269a385b0d3bef5ce2b06dd36742bcef",
+        "mammoth": "6ed1cee0faaf887aeab70d2f7db22106741f5df1"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-18",
+      "type": "main",
+      "upstream": "a0c629ea626c670707172839387c9349e54825bb",
+      "sha": {
+        "reference": "e3a2c52a6b16f2e76258cd57d4ae754030c8bce4",
+        "mammoth": "8854e2750fd80000a091d5776cdc08f41de5ef99"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-19",
+      "type": "main",
+      "upstream": "16864dfae436555f8218bef1a2a2b0a0e4f7605a",
+      "sha": {
+        "reference": "47747536a02588b27e4d96f9ca9601ae8a1ec626",
+        "mammoth": "c19ef2a4516f07154cc0526e534e5ab5e2519e61"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-20",
+      "type": "main",
+      "upstream": "bda14d805d0d53f0e419431de56e72e3187b51aa",
+      "sha": {
+        "reference": "2864b9c5b8cf8cd02c27940a760d72d63a598a7e",
+        "mammoth": "518f39fbffc04b584d45bfffa628027742844f02"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-21",
+      "type": "main",
+      "upstream": "f724a7e4eaf2fbcb8279bdc1a4f1ab460596627b",
+      "sha": {
+        "reference": "53459687197d53b685f7c27c8571baefd966ef65",
+        "mammoth": "7bddbb7ab522692d3649a34a2e6eacfbc6cd2a57"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-22",
+      "type": "pr",
+      "upstream": "3f4f041f03a9347534db0ea90a0e28e4677d49d8",
+      "push_after": true,
+      "sha": {
+        "reference": "17b3720da640ba4d22aeeaface0a4e0f26c039f4",
+        "mammoth": "09a5e32a615bf07e0f9c26031a60a0565073d5b7"
+      },
+      "branch": "replay/scored/pr-22",
+      "title": "Update dependency io.quarkus.platform:quarkus-bom to v3.40.2 (PR 6291)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-22",
+      "type": "main",
+      "upstream": "3f4f041f03a9347534db0ea90a0e28e4677d49d8",
+      "sha": {
+        "reference": "17b3720da640ba4d22aeeaface0a4e0f26c039f4",
+        "mammoth": "09a5e32a615bf07e0f9c26031a60a0565073d5b7"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-23",
+      "type": "pr",
+      "upstream": "abb436d5052eb04def06fd35f45d2de5630f64a1",
+      "push_after": true,
+      "sha": {
+        "reference": "987b7bb313632c9b99f854084af10139ccd836bd",
+        "mammoth": "c40cae34d14023a79d03c7c113fa927eabd1afae"
+      },
+      "branch": "replay/scored/pr-23",
+      "title": "Persistence: DynamoDB (atomic) grant records (PR 6210)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-23",
+      "type": "main",
+      "upstream": "abb436d5052eb04def06fd35f45d2de5630f64a1",
+      "sha": {
+        "reference": "987b7bb313632c9b99f854084af10139ccd836bd",
+        "mammoth": "c40cae34d14023a79d03c7c113fa927eabd1afae"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-24",
+      "type": "main",
+      "upstream": "d16f396011aa40268b7c4008d02f6b9e72fd1477",
+      "sha": {
+        "reference": "6d3f413e0cfa2c15ae6c43eaaaf264b604b48e3c",
+        "mammoth": "0b65a78255a463190f7dbb33c0cd33027295cb71"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-25",
+      "type": "main",
+      "upstream": "48361088ea5b8250485bc2a5fed5cb6cf7dc0296",
+      "sha": {
+        "reference": "4d878cee857cedf1263fa53316288cdba68997e0",
+        "mammoth": "5b27503596a26e3e079fd5ff5c017d9a64f7c188"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-26",
+      "type": "main",
+      "upstream": "c07a04ce78de6412fafcc075bf9a54f1ea113108",
+      "sha": {
+        "reference": "6f8601a4153b54a6378d0dc4d3538b6b361561d1",
+        "mammoth": "557a06e93ae57d6311b6a2a27395b3d6b4ffd0b1"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-27",
+      "type": "main",
+      "upstream": "6929f5e018bff929f80344312b8560ebdff24852",
+      "sha": {
+        "reference": "82116a1d8f74f7b747821716b821e496e3d013db",
+        "mammoth": "1b06f1f0c53ff58d33919261cc885aa66306e1b6"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-28",
+      "type": "main",
+      "upstream": "53b08d76fc87c7b3f6a089bdb5bd0f00742ca8ce",
+      "sha": {
+        "reference": "61a6066995a7c02ca516c0a6a591f15889e1d99c",
+        "mammoth": "91290f8c63e31b5af5c5975cd5947fbc899dfd35"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-29",
+      "type": "main",
+      "upstream": "456b93cd6bfb6b02f67a4dd7e0db9860845be091",
+      "sha": {
+        "reference": "58e9b7555fcdf9321fa128715f38bec5a468bcb5",
+        "mammoth": "d7217c0b4d20746436da69b8e2aaecbdf007bce2"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-30",
+      "type": "main",
+      "upstream": "297bd06ba06c6de388634ce3ff90a8594208ca48",
+      "sha": {
+        "reference": "cb78f1e19d871b713670fdc6680a6613be4ad24e",
+        "mammoth": "8bfa52e4f076c14b562acd31b620e3463b8750e7"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-31",
+      "type": "main",
+      "upstream": "fc2b0a0c071df21f15522aac37ad469db44d9cb7",
+      "sha": {
+        "reference": "3f1ebbd6a91ca646c43524fa46f5d913b8782787",
+        "mammoth": "0d229a4941edf709b730108ed9d826c72498ff21"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-32",
+      "type": "main",
+      "upstream": "2c3d5ef8b8ef11c6152e6208f46c53d5a2ff3eb2",
+      "sha": {
+        "reference": "f58de3b79b8015172947e96455652453b861bada",
+        "mammoth": "db9e9ee09a8de6e897b897d23064822a6db919cc"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-33",
+      "type": "main",
+      "upstream": "16ca5550375de04c242428ad926a93b3069d8796",
+      "sha": {
+        "reference": "f0464c84eb24a7959e5d54a014b92a0b16e94668",
+        "mammoth": "205017c15cde18324f6241b9d4880b02ae308450"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-34",
+      "type": "main",
+      "upstream": "4641bc061a8bd9e110d6cb57ee8c54039d7f06a2",
+      "sha": {
+        "reference": "ac41580e1b1c717eb072a3ccf7f290113a4d50af",
+        "mammoth": "3cfe74bcf31aa48bf272537bf3d9d87f8d4c795c"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-38",
+      "type": "main",
+      "upstream": "9ef62b38d2e21ab9ea1460388e5d5ab657e74fb7",
+      "sha": {
+        "reference": "14a43f33bb98f78ea486b36febc91ce6c0eacfed",
+        "mammoth": "736c7f6c95542b592890c6b7b07b3f80dad1e023"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-39",
+      "type": "main",
+      "upstream": "d7733f233f48f81b89fc146d8010a52e0cf87ceb",
+      "sha": {
+        "reference": "3b71521a9b43688f3c7449ae1caa02f5e7387769",
+        "mammoth": "9adca06c6bd8055283d45792ac9cb5b0357d24d1"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-40",
+      "type": "main",
+      "upstream": "a4b635a60481e56ee97391cb2a12f048dafe0306",
+      "sha": {
+        "reference": "e8da05718dce9d507ba1e028a3b56c680b75fe07",
+        "mammoth": "c1b2ca9a62d01ecd74b4368ccd3267cac55491fb"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-41",
+      "type": "main",
+      "upstream": "836b48246124369518358dea229fcf8089eeec5b",
+      "sha": {
+        "reference": "c866552fc7a232750419f926a20c9fb94e96ec5e",
+        "mammoth": "da4edfb10c5276ec3cb7b98bd22850029e55d03f"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-42",
+      "type": "main",
+      "upstream": "0aa0a722a5b8e6fd5ab97d0e1ed66eb412c87368",
+      "sha": {
+        "reference": "145c75ed3c8e8787ef97601a866d1a58a071a54c",
+        "mammoth": "145dca755b7ab4cb09ad5c806479e791e3ae15a3"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-43",
+      "type": "main",
+      "upstream": "5f393168784bd726079595ec74f0789541f78bc7",
+      "sha": {
+        "reference": "4e2e3cacc98b7330e9e6c987ed51c04aa419c6a0",
+        "mammoth": "77b171ddc47712e49f0ae7edd9bf1eef2afb45a1"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-44",
+      "type": "main",
+      "upstream": "1f466088c1a9239c87864b94a9c4e1962716c96d",
+      "sha": {
+        "reference": "98f66acc54dba8aeef2248d6095e6ccdb0d72638",
+        "mammoth": "3a7e699931c42a9a7ca249516cf4a5daa0c83a2e"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-45",
+      "type": "pr",
+      "upstream": "b27ed8b7dcd9e877ad88a0ef2884435937f6d77a",
+      "push_after": true,
+      "sha": {
+        "reference": "423e43bfd9c1261bc15650fabdabdb71b94e7739",
+        "mammoth": "362f374a93111ced649af8146415c57ff140c129"
+      },
+      "branch": "replay/scored/pr-45",
+      "title": "List all SBOM components at the top level (PR 6300)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-45",
+      "type": "main",
+      "upstream": "b27ed8b7dcd9e877ad88a0ef2884435937f6d77a",
+      "sha": {
+        "reference": "423e43bfd9c1261bc15650fabdabdb71b94e7739",
+        "mammoth": "362f374a93111ced649af8146415c57ff140c129"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-46",
+      "type": "main",
+      "upstream": "c6395824dca36900234951a4942d3c4eaefc242e",
+      "sha": {
+        "reference": "c52b957b0e1a52aa722c724ede7c76d0f8b2b40b",
+        "mammoth": "4ad629a585674cf5e72a1dafb5931845d886531a"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-47",
+      "type": "pr",
+      "upstream": "0c7b70664127bed9c20a6c494e70ccb8e69d0a06",
+      "push_after": true,
+      "sha": {
+        "reference": "3d90983be467fb9cb005c3881b237e0a6a784bf0",
+        "mammoth": "dd437cb3d9ff83979cb89a860774ea090fa6f66c"
+      },
+      "branch": "replay/scored/pr-47",
+      "title": "NoSQL: Move the index-key scratch buffer pool out of IndexImpl (PR 6316)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-47",
+      "type": "main",
+      "upstream": "0c7b70664127bed9c20a6c494e70ccb8e69d0a06",
+      "sha": {
+        "reference": "3d90983be467fb9cb005c3881b237e0a6a784bf0",
+        "mammoth": "dd437cb3d9ff83979cb89a860774ea090fa6f66c"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-48",
+      "type": "main",
+      "upstream": "9ff213a6054d44d0bf79ff23643d5600341e8cd9",
+      "sha": {
+        "reference": "eb71ee10c6b1d12b78af99358ea7ffdfbcc84a5a",
+        "mammoth": "a81df250f2149f18ccd0fa2b58f9c366d8c4698a"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-49",
+      "type": "main",
+      "upstream": "b6fdd16d04b80523cb56e751087a40ce78614a12",
+      "sha": {
+        "reference": "7fbed566e6b87a51c6331bc117b77cf0f395ada9",
+        "mammoth": "684bef076cbc3542bc48ef3254fe6bcc40819414"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-50",
+      "type": "main",
+      "upstream": "033b9ab4e9f3b266ffe4430f7b80e96ac0a06d32",
+      "sha": {
+        "reference": "45311ba5cee44713de90c59a3f639f38d03df97d",
+        "mammoth": "38f444dc44cb3fd8d2632ed3d6d008da71c7214a"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-51",
+      "type": "main",
+      "upstream": "91d0f0024274cd1ae923a8a8964357f95eb3394d",
+      "sha": {
+        "reference": "6aa79a44a41412d806f0bef1faa9260bccc5884e",
+        "mammoth": "e6107e1e4a2e9c6f3056745df5fe7865b8a45e22"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-52",
+      "type": "main",
+      "upstream": "4a4f36e5d267eb01be14dd9f09d4b918a12f5388",
+      "sha": {
+        "reference": "31e730657106a25e0656cb208515d1704c019d6c",
+        "mammoth": "486a6feb4b828205f1eede1dedc18fa2a78533fc"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-53",
+      "type": "main",
+      "upstream": "f66494e05b7dca7573a07bb6a1de231a657f3a92",
+      "sha": {
+        "reference": "81b6334e0a37a8b792ed82355712fd014a222b75",
+        "mammoth": "dc57236ac8cc09144aec1b7816bc34bd99a59cb9"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-54",
+      "type": "main",
+      "upstream": "c8ac20b063411464e5b3f5e9e31c25f2b3cbf2fa",
+      "sha": {
+        "reference": "01361b5d35b40366149d8b32469f9718e7be4e60",
+        "mammoth": "555483100eb5fff8444c0e04ef584259b78605b9"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-55",
+      "type": "main",
+      "upstream": "86bc8187015baddf95fb9dc2bc10be6ec3a372b9",
+      "sha": {
+        "reference": "2d5b173e280174c843e09d0ab1c18f190e0f0d12",
+        "mammoth": "2bb0e61a305f8b5c6a3ccbdf04ad63335cc243af"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-56",
+      "type": "main",
+      "upstream": "2b4f08715890eb019515d94c4a33441bd0bfcb60",
+      "sha": {
+        "reference": "b445821abfda89b767434070114b1816ed24c6b1",
+        "mammoth": "aa16976c978df5455546e410c658594d60e60b94"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-57",
+      "type": "main",
+      "upstream": "60c755261ace2f25ab356dc4b50282b5e93dac82",
+      "sha": {
+        "reference": "0ad248536d60fb13e0a6bd1d94d2f9bbdc117435",
+        "mammoth": "9f124bfd37a3d75951490be16c091730d12edcea"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-58",
+      "type": "main",
+      "upstream": "256e48f265b2e3df48b3af7de816643aea5c5639",
+      "sha": {
+        "reference": "374ef9646daee59f6530fda58df49caf6126c64e",
+        "mammoth": "e0ceb78c5ee83c8cd94153edb44e939b79d44106"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-59",
+      "type": "main",
+      "upstream": "8a638bc032c09848a501bd135651fc9cd30130b4",
+      "sha": {
+        "reference": "094ea3b45932b86d7e73822e1476247eccf5dc37",
+        "mammoth": "43da3a9d9af8b4da9e2d6c101dad3e8b1d5f7d45"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "pr-60",
+      "type": "pr",
+      "upstream": "c02a609984bea8bfac07c8887ca12235f9cbb4fb",
+      "push_after": true,
+      "sha": {
+        "reference": "01e26bb40df62616d6d0b539497523e817f87b50",
+        "mammoth": "06965d86837b987cd729fe489671ed4b9801619f"
+      },
+      "branch": "replay/scored/pr-60",
+      "title": "Fix S3 credential vending denying bucket listing for bucket-root locations (PR 6330)"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-60",
+      "type": "main",
+      "upstream": "c02a609984bea8bfac07c8887ca12235f9cbb4fb",
+      "sha": {
+        "reference": "01e26bb40df62616d6d0b539497523e817f87b50",
+        "mammoth": "06965d86837b987cd729fe489671ed4b9801619f"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-61",
+      "type": "main",
+      "upstream": "0ff2b9a2d9501724b083adf8b20d6c1923957479",
+      "sha": {
+        "reference": "3487b3da2ff046ada7dab60888ba56cfbe99ace9",
+        "mammoth": "f22344664a3712d7336458f51588f3e2e3162681"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-62",
+      "type": "main",
+      "upstream": "4fc5585d4750248e180a13b59be8dfbc132381bc",
+      "sha": {
+        "reference": "f2595d1075b4c8d5aaa76fe00eadde27446e0159",
+        "mammoth": "d8df80db79de912382d759b47402c34e30ab9be0"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-63",
+      "type": "main",
+      "upstream": "0d2789d1c28f9e8ea94b393ab19c8043fd74795c",
+      "sha": {
+        "reference": "4b6bb09dbb76b3cab32cdc76fef037142e5c5620",
+        "mammoth": "9f0caccc665692b5b2e25a4749eb9581aaa28abb"
+      }
+    },
+    {
+      "campaign": "scored",
+      "id": "main-69",
+      "type": "main",
+      "upstream": "68d4d0617355ae2978379f06271496b48abb00cb",
+      "sha": {
+        "reference": "2c8fda1c49d07ea78a1a0d7f464ea0655a108dbf",
+        "mammoth": "aacf977fe82b25a87d8da0ced4cf26fe883ac494"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "campaign": "scored",
+      "id": "main-13",
+      "upstream": "b8e469de7cd41e366ed593f6f69161ce517832f1",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-35",
+      "upstream": "7c10a354d0384ae636244e224b0433a8f1c944f5",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-36",
+      "upstream": "1dd10e6d95d998a7ee38eb95586781f3f26fc40a",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-37",
+      "upstream": "12585bf45b2bc3c6c8940f7b609df97da2292ebf",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-64",
+      "upstream": "b75020bbb76bc293337995785a290fb5e13be158",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-65",
+      "upstream": "cec8dc197b426040636e4cfb941beee947fd917d",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-66",
+      "upstream": "e9727baf7a5c4d1a1f667c3d1d60339625d9d583",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-67",
+      "upstream": "f2016e7a13df9ab55bd62fc0af6184cdd71f7a3f",
+      "reason": "no change outside .github/"
+    },
+    {
+      "campaign": "scored",
+      "id": "main-68",
+      "upstream": "0f32ea03d7028bb1f426602c817c00029a01c255",
+      "reason": "no change outside .github/"
+    }
+  ],
+  "staging_refs": {
+    "reference": {
+      "refs/tags/replay-staging/main": "2c8fda1c49d07ea78a1a0d7f464ea0655a108dbf",
+      "refs/tags/replay-staging/smoke-pr-02": "f971a151c913d128edcffe77f25b17022a421f4f"
+    },
+    "mammoth": {
+      "refs/tags/replay-staging/main": "aacf977fe82b25a87d8da0ced4cf26fe883ac494",
+      "refs/tags/replay-staging/smoke-pr-02": "be03dddc5a52af85d65988da0f78a0486ca8bf1e"
+    }
+  }
+}

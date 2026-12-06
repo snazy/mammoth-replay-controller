@@ -1,20 +1,24 @@
 # Mammoth replay controller
 
-Replays a stretch of upstream Nessie history into two public repositories and compares their CI:
+Replays a stretch of a project's upstream history into two public repositories and compares their
+CI. One project (profile) at a time:
 
-- `snazy/nessie-mammoth-reference` keeps Nessie's incumbent distributed Gradle caching.
-- `snazy/nessie-mammoth-prototype` replaces it with the Mammoth cache action (v0.6.0; v0.8.4 in the
-  `probe-084` campaign).
+- Nessie (finished): `snazy/nessie-mammoth-reference` keeps Nessie's incumbent distributed Gradle
+  caching; `snazy/nessie-mammoth-prototype` replaces it with the Mammoth cache action (v0.6.0;
+  v0.8.4 in the `probe-084` campaign). Launch steps in
+  [docs/nessie/launch-plan.md](docs/nessie/launch-plan.md), results in
+  [docs/nessie/observations.md](docs/nessie/observations.md).
+- Polaris: `snazy/polaris-mammoth-reference` and `snazy/polaris-mammoth-prototype` (Mammoth
+  v0.8.4), with a workflow frozen in its current state. Launch steps in
+  [docs/polaris/launch-plan.md](docs/polaris/launch-plan.md).
 
-Both get identical telemetry. A scheduled workflow in this repository is the only driver; no local
-machine is needed once the experiment runs. Launch steps and their approval scope are in
-[docs/nessie/launch-plan.md](docs/nessie/launch-plan.md).
-What the experiment showed so far is collected in [docs/nessie/observations.md](docs/nessie/observations.md).
+Both variants get identical telemetry. A scheduled workflow in this repository is the only driver;
+no local machine is needed once the experiment runs.
 
 ## How it works
 
 - `python3 -m replay build-plan` builds every replay commit locally and writes the frozen plan
-  `plans/nessie.json`: upstream tree plus the variant's frozen `.github/`, fixed identity and dates,
+  `plans/<profile>.json`: upstream tree plus the variant's frozen `.github/`, fixed identity and dates,
   so SHAs are deterministic. Commit messages carry no upstream body, issue references or mentions.
   All commits are pushed once under `replay-staging/*` tags, which trigger no CI.
   Source patches (`overlay.source_patches` in the profile, outside `.github/`) are applied to every
@@ -22,6 +26,10 @@ What the experiment showed so far is collected in [docs/nessie/observations.md](
   Each replay history starts at a shared root commit without workflows; `main` starts there, and
   the controller fast-forwards it to the seed (GitHub starts no push run when `main` is force-pushed
   to an unrelated root commit).
+  The frozen `.github/` starts from the seed's `overlay.keep` paths, or from those of a fixed upstream
+  commit (`overlay.keep_from`), for a workflow in its current state on older commits.
+  A range can `skip` upstream commits, e.g. ones that don't build; their changes arrive with the next
+  replayed commit.
   A campaign can add overlay layers for a variant (`overlay_layers` in the campaign); its commits
   then use that `.github/`, e.g. `probe-084` switches Mammoth to v0.8.4. Earlier commits stay the same.
 - [`.github/workflows/replay.yml`](.github/workflows/replay.yml) runs `python3 -m replay tick` every
@@ -31,9 +39,9 @@ What the experiment showed so far is collected in [docs/nessie/observations.md](
 - The controller holds no state of its own: progress is derived from `main`, the replay PRs and the
   CI runs. Each change is logged as an intent first; lost responses are reconciled on the next tick.
 - Each event goes to both repos together. The next event starts only when both variants finished
-  the current one, at least `min_event_spacing_minutes` after the current one started (4 h in the
-  scored campaign, 15 min in the smoke campaign; a campaign's `settings` override the default),
-  and at least `min_event_gap_minutes` (15 min) after it finished. So a pause or rerun delays the
+  the current one, at least `min_event_spacing_minutes` after the current one started (4 h in
+  Nessie's scored campaign, 3 h in Polaris's, 15 min in the smoke campaigns; a campaign's
+  `settings` override the default), and at least `min_event_gap_minutes` (15 min) after it finished. So a pause or rerun delays the
   campaign only by its own length.
 
 ## Operating it
@@ -45,6 +53,7 @@ Repository settings of this controller repo:
 | secret `REPLAY_TOKEN` | Fine-grained token for the two replay repos: Contents, Workflows, Pull requests, Actions read/write. |
 | variable `REPLAY_PAUSED` | `true` stops all mutations; evidence collection continues. |
 | variable `REPLAY_RELEASED_GATES` | Comma-separated gates to release, e.g. `scored/clear-caches`. |
+| variable `REPLAY_PROFILE` | The replayed project: plan `plans/<profile>.json`, evidence under `<profile>/` on the `data` branch. Default `nessie`. |
 
 Current state: `status.md` on the `data` branch, or the job summary of the latest "Replay tick" run.
 It includes an estimated end: the remaining events at their spacing, plus the last event's CI
@@ -101,10 +110,11 @@ per phase.
 
 ## Changing things during the experiment
 
-Controller fixes are fine; collected evidence is immutable. Don't change `plans/nessie.json`,
+Controller fixes are fine; collected evidence is immutable. Don't change the active plan,
 the overlays or the profile while a campaign runs: the replay commits are already pushed and the
 two variants must stay comparable. Regenerating the overlay patches:
-`python3 -m tools.generate_nessie_overlays <nessie-checkout>`.
+`python3 -m tools.generate_nessie_overlays <nessie-checkout>` and
+`python3 -m tools.generate_polaris_overlays <polaris-checkout>`.
 
 ## The `probe-084` campaign
 
@@ -129,4 +139,5 @@ python3 -m unittest discover -s tests -t .
 ```
 
 The structural overlay tests need PyYAML and a Nessie checkout (`NESSIE_CHECKOUT`, default
-`../../nessie`); they are skipped otherwise.
+`../../nessie`) or a Polaris checkout (`POLARIS_CHECKOUT`, default `/home/snazy/devel/polaris/polaris`);
+they are skipped otherwise.

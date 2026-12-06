@@ -1,0 +1,808 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 1eb7384..051f881 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -20,11 +20,12 @@
+ name: CI
+ 
+ on:
+-  workflow_call:
+-    # Called from ci-main.yml and ci-pr.yml, which define different concurrency groups.
+-    secrets:
+-      DEVELOCITY_ACCESS_KEY:
+-        required: false
++  push:
++    branches: [ main ]
++  pull_request:
++
++permissions:
++  contents: read
+ 
+ jobs:
+   changes:
+@@ -151,6 +152,7 @@ jobs:
+     name: Quick Checks
+     needs: changes
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -166,7 +168,10 @@ jobs:
+       - name: Setup test environment
+         uses: $/.github/actions/setup-test-env
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run RAT license check
+         env: &gradle_env_vars
+           GRADLE_TOS_ACCEPTED: ${{ vars.GRADLE_TOS_ACCEPTED }}
+@@ -184,6 +189,12 @@ jobs:
+         if: ${{ !cancelled() && needs.changes.outputs.build_logic == 'true' }}
+         env: *gradle_env_vars
+         run: ./gradlew :polaris-build-logic:check :polaris-build-logic:integrationTest :polaris-license-check-plugin:check --continue
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: quick-checks
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -200,6 +211,7 @@ jobs:
+     needs: changes
+     if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.spark == 'true'
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -213,7 +225,10 @@ jobs:
+       - name: Setup test environment
+         uses: $/.github/actions/setup-test-env
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run Checks
+         env: *gradle_env_vars
+         run: |
+@@ -226,6 +241,12 @@ jobs:
+             --continue
+       - name: Verify configuration reference is up to date
+         run: make config-doc-verify
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: build-checks
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -234,29 +255,13 @@ jobs:
+         with:
+           name: upload-${{ github.job }}-artifacts
+           path: *test-archive-path
+-      #
+-      # The following are not strictly "Gradle build checks", but run quite fast.
+-      #
+-      # Adding separate jobs for these requires a new GH runner instance, which requires even more resources.
+-      #
+-      - name: Verify Copilot instructions
+-        run: .github/scripts/check-copilot-instructions.sh
+-      - name: Set up Node 26
+-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+-        with:
+-          node-version: '26'
+-      - name: Renovate Configuration Validation
+-        run: npx --yes --package renovate renovate-config-validator --strict --no-global .github/renovate.json5
+-      - name: Verify bundled OpenAPI spec is up to date
+-        run: make spec-bundle-verify
+-      # Intentionally unpinned to always use the latest allowlist from the ASF.
+-      - uses: apache/infrastructure-actions/allowlist-check@main # zizmor: ignore[unpinned-uses]
+ 
+   runtime-service-tests:
+     name: Runtime Service Tests
+     needs: changes
+     if: needs.changes.outputs.backend == 'true'
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -270,10 +275,19 @@ jobs:
+       - name: Setup test environment
+         uses: $/.github/actions/setup-test-env
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run Quarkus runtime tests
+         env: *gradle_env_vars
+         run: ./gradlew :polaris-runtime-service:test --continue
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: runtime-service-tests
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -288,6 +302,7 @@ jobs:
+     needs: changes
+     if: needs.changes.outputs.backend == 'true'
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -299,10 +314,19 @@ jobs:
+         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with: *setup-java-vars
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run Quarkus runtime tests
+         env: *gradle_env_vars
+         run: ./gradlew :polaris-runtime-service:intTest --continue
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: runtime-service-int-tests
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -317,6 +341,7 @@ jobs:
+     needs: changes
+     if: needs.changes.outputs.backend == 'true'
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -328,10 +353,19 @@ jobs:
+         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with: *setup-java-vars
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run Quarkus admin tests
+         env: *gradle_env_vars
+         run: ./gradlew :polaris-admin:test --continue
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: admin-tool-tests
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -346,6 +380,7 @@ jobs:
+     needs: changes
+     if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.spark == 'true'
+     runs-on: ubuntu-26.04
++    timeout-minutes: 45
+     permissions:
+       contents: read
+     steps:
+@@ -359,7 +394,10 @@ jobs:
+       - name: Setup test environment
+         uses: $/.github/actions/setup-test-env
+       - name: Prepare Gradle build cache
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
+       - name: Run integration tests
+         env: *gradle_env_vars
+         run: |
+@@ -367,6 +405,12 @@ jobs:
+             intTest \
+             -x :polaris-runtime-service:intTest \
+             --continue
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: integration-tests
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
+       - name: Save partial Gradle build cache
+         uses: $/.github/actions/ci-incr-build-cache-save
+       - name: Archive test results
+@@ -376,528 +420,6 @@ jobs:
+           name: upload-${{ github.job }}-artifacts
+           path: *test-archive-path
+ 
+-  docker-image-build:
+-    name: Polaris Docker Image Build
+-    needs: changes
+-    if: |
+-      needs.changes.outputs.backend == 'true' ||
+-      needs.changes.outputs.spark == 'true' ||
+-      needs.changes.outputs.helm == 'true' ||
+-      needs.changes.outputs.regtests == 'true' ||
+-      needs.changes.outputs.python_client == 'true'
+-    runs-on: ubuntu-26.04
+-    timeout-minutes: 30
+-    permissions:
+-      contents: read
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          fetch-depth: 0
+-          persist-credentials: false
+-      - name: Set up JDK 21
+-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+-        with: *setup-java-vars
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Prepare Gradle build cache
+-        uses: $/.github/actions/ci-incr-build-cache-prepare
+-      - name: Image build
+-        env: *gradle_env_vars
+-        run: |
+-          ./gradlew \
+-            :polaris-server:assemble \
+-            -Dquarkus.container-image.build=true
+-      - name: Save image to tar
+-        run: |
+-          docker save apache/polaris:latest | zstd -T0 > polaris-image.tar.zst
+-      - name: Upload image artifact
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: polaris-image
+-          path: polaris-image.tar.zst
+-          retention-days: 1
+-      - name: Upload server app artifact
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: polaris-server-app
+-          path: runtime/server/build/quarkus-app
+-          retention-days: 1
+-
+-  docker-image-scan:
+-    name: Polaris Docker Image Scan
+-    if: github.repository == 'apache/polaris'
+-    runs-on: ubuntu-26.04
+-    needs:
+-      - docker-image-build
+-    timeout-minutes: 20
+-    permissions:
+-      contents: read
+-      security-events: write
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Download image artifact
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+-        with:
+-          name: polaris-image
+-      - name: Load image
+-        run: zstd -d -c polaris-image.tar.zst | docker load
+-      - name: Cache Trivy vulnerability DB
+-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+-        with:
+-          path: ${{ github.workspace }}/.cache/trivy
+-          key: trivy-db-${{ runner.os }}
+-      # lhotari/sandboxed-trivy-action is the ASF-approved fork of
+-      # aquasecurity/trivy-action; it runs Trivy inside a hardened container.
+-      - name: Run Trivy scan (table, logged)
+-        uses: lhotari/sandboxed-trivy-action@f01374b6cc3bf7264ab238293e94f6db7ada6dd0 # v1.0.2
+-        with:
+-          scan-type: image
+-          scan-ref: apache/polaris:latest
+-          format: table
+-          severity: HIGH,CRITICAL
+-          ignore-unfixed: 'true'
+-          exit-code: '0'
+-      - name: Run Trivy scan (SARIF)
+-        uses: lhotari/sandboxed-trivy-action@f01374b6cc3bf7264ab238293e94f6db7ada6dd0 # v1.0.2
+-        with:
+-          scan-type: image
+-          scan-ref: apache/polaris:latest
+-          format: sarif
+-          output: trivy-results.sarif
+-          severity: HIGH,CRITICAL
+-          ignore-unfixed: 'true'
+-          exit-code: '0'
+-      - name: Upload SARIF to GitHub Code Scanning
+-        if: ${{ startsWith(github.ref, 'refs/heads/') }}
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+-        with:
+-          sarif_file: trivy-results.sarif
+-          category: trivy-image
+-      - name: Upload SARIF as workflow artifact
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: trivy-results-sarif
+-          path: trivy-results.sarif
+-          retention-days: 7
+-
+-  helm-tests:
+-    name: Helm Tests
+-    runs-on: ubuntu-26.04
+-    needs:
+-      - changes
+-      - docker-image-build
+-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.helm == 'true'
+-    timeout-minutes: 60
+-    permissions:
+-      contents: read
+-    env:
+-      # Helm versions that the chart is linted and installed with, one after the other, in this job. A
+-      # matrix would need a runner per version, which mostly spends its time on setup.
+-      # Pushes and PRs that touch the Helm chart test all versions, other PRs only the latest version.
+-      HELM_VERSIONS: >-
+-        ${{ needs.changes.outputs.helm == 'true'
+-        && 'v3.22.1 v4.3.2'
+-        || 'v4.3.2' }}
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          fetch-depth: 0
+-          persist-credentials: false
+-      # The schema, documentation and unit test checks do not depend on the Helm CLI version (the
+-      # unittest and schema plugins embed their own Helm libraries), so they run once, with the
+-      # latest Helm version from HELM_VERSIONS.
+-      - name: Set up Helm
+-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+-        with:
+-          version: 'v4.3.2'
+-      - name: Set up chart-testing
+-        run: |
+-          CT_VERSION=3.14.0
+-          ARCH=$(uname -m)
+-          case "$ARCH" in
+-            x86_64|amd64) ARCH=amd64 ;;
+-            aarch64|arm64) ARCH=arm64 ;;
+-          esac
+-          curl -fsSL --retry 3 --retry-all-errors -o ct.tar.gz "https://github.com/helm/chart-testing/releases/download/v${CT_VERSION}/chart-testing_${CT_VERSION}_linux_${ARCH}.tar.gz"
+-          sudo tar -xzf ct.tar.gz -C /usr/local/bin ct
+-          mkdir -p .ct
+-          tar -xzf ct.tar.gz --strip-components=1 -C .ct etc
+-          rm ct.tar.gz
+-          pip install yamllint yamale
+-      - name: Set up helm-docs
+-        run: |
+-          HELM_DOCS_VERSION=1.14.2
+-          ARCH=$(uname -m)
+-          case "$ARCH" in
+-            x86_64|amd64)
+-              ARCH=x86_64
+-              SHA256=a8cf72ada34fad93285ba2a452b38bdc5bd52cc9a571236244ec31022928d6cc
+-              ;;
+-            aarch64|arm64)
+-              ARCH=arm64
+-              SHA256=c3787212332386dcd122debef7848feb165aa701467ae3e3442df7638f3ac4e4
+-              ;;
+-            *)
+-              echo "Unsupported architecture: $ARCH" >&2
+-              exit 1
+-              ;;
+-          esac
+-          curl -fsSL --retry 3 --retry-all-errors -o helm-docs.tar.gz "https://github.com/norwoodj/helm-docs/releases/download/v${HELM_DOCS_VERSION}/helm-docs_${HELM_DOCS_VERSION}_Linux_${ARCH}.tar.gz"
+-          echo "${SHA256}  helm-docs.tar.gz" | sha256sum -c -
+-          sudo tar -xzf helm-docs.tar.gz -C /usr/local/bin helm-docs
+-          rm helm-docs.tar.gz
+-      - name: Install Helm plugins
+-        run: make helm-install-plugins
+-      - name: Verify Helm schema is up to date
+-        run: make helm-schema-verify
+-      - name: Verify Helm documentation is up to date
+-        run: make helm-doc-verify
+-      - name: Run Helm unit tests
+-        run: make helm-unittest
+-      - name: Set up Minikube
+-        uses: medyagh/setup-minikube@e9e035a86bbc3caea26a450bd4dbf9d0c453682e # v0.0.21
+-        with:
+-          # The chart only uses Kubernetes resources that have been stable for years, so it is tested
+-          # with the latest Kubernetes version only.
+-          kubernetes-version: 'v1.37.3'
+-      - name: Download image artifact
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+-        with:
+-          name: polaris-image
+-      - name: Load image into Minikube
+-        run: |
+-          zstd -d -c polaris-image.tar.zst | minikube image load -
+-          APP_VERSION=$(grep '^appVersion:' helm/polaris/Chart.yaml | awk '{print $2}')
+-          minikube image tag apache/polaris:latest apache/polaris:${APP_VERSION}
+-          echo "Available images:"
+-          minikube image ls
+-      - name: Install fixtures
+-        run: |
+-          kubectl create namespace polaris-ns
+-          kubectl apply --namespace polaris-ns -f helm/polaris/ci/fixtures
+-          kubectl wait --namespace polaris-ns --for=condition=ready pod \
+-            --selector=app.kubernetes.io/name=postgres --timeout=120s
+-          kubectl wait --namespace polaris-ns --for=condition=ready pod \
+-            --selector=app.kubernetes.io/name=mongodb --timeout=120s
+-      - name: Run 'helm template' validation and chart-testing (lint, install)
+-        env:
+-          DEFAULT_BRANCH: ${{ github.base_ref || github.event.repository.default_branch }}
+-        run: |
+-          FAILED_VERSIONS=()
+-          for HELM_VERSION in ${HELM_VERSIONS}; do
+-            # Each Helm version runs in a subshell that stops at the first error, and the loop continues
+-            # with the next version, like the former matrix with `fail-fast: false`.
+-            # `set -e` in the subshell would be ignored if the subshell were part of an `if` or `||`.
+-            set +e
+-            (
+-              set -e
+-              echo "::group::Set up Helm ${HELM_VERSION}"
+-              HELM_TARBALL="helm-${HELM_VERSION}-linux-amd64.tar.gz"
+-              HELM_DIR="${RUNNER_TEMP}/helm-${HELM_VERSION}"
+-              mkdir -p "${HELM_DIR}"
+-              curl -fsSL --retry 3 --retry-all-errors -o "${RUNNER_TEMP}/${HELM_TARBALL}" "https://get.helm.sh/${HELM_TARBALL}"
+-              curl -fsSL --retry 3 --retry-all-errors -o "${RUNNER_TEMP}/${HELM_TARBALL}.sha256sum" "https://get.helm.sh/${HELM_TARBALL}.sha256sum"
+-              (cd "${RUNNER_TEMP}" && sha256sum -c "${HELM_TARBALL}.sha256sum")
+-              tar -xzf "${RUNNER_TEMP}/${HELM_TARBALL}" -C "${HELM_DIR}" --strip-components=1 linux-amd64/helm
+-              export PATH="${HELM_DIR}:${PATH}"
+-              # The plugins installed above are not needed below, and might not load with other Helm versions.
+-              export HELM_PLUGINS="${HELM_DIR}/plugins"
+-              helm version
+-              echo "::endgroup::"
+-
+-              for f in helm/polaris/values.yaml helm/polaris/ci/*.yaml; do
+-                echo "::group::Helm ${HELM_VERSION}: helm template $f"
+-                helm template --debug --namespace polaris-ns --values "$f" helm/polaris
+-                echo "::endgroup::"
+-              done
+-
+-              echo "::group::Helm ${HELM_VERSION}: chart-testing (lint)"
+-              ct lint --target-branch "${DEFAULT_BRANCH}" --debug --charts ./helm/polaris --validate-maintainers=false
+-              echo "::endgroup::"
+-
+-              echo "::group::Helm ${HELM_VERSION}: chart-testing (install)"
+-              ct install --target-branch "${DEFAULT_BRANCH}" \
+-                --namespace polaris-ns \
+-                --debug --charts ./helm/polaris
+-              echo "::endgroup::"
+-            )
+-            RC=$?
+-            set -e
+-            if [[ ${RC} -ne 0 ]]; then
+-              echo "::endgroup::"
+-              echo "::error::Helm tests failed with Helm ${HELM_VERSION}"
+-              FAILED_VERSIONS+=("${HELM_VERSION}")
+-            fi
+-          done
+-          if [[ ${#FAILED_VERSIONS[@]} -gt 0 ]]; then
+-            echo "Helm tests failed with Helm versions: ${FAILED_VERSIONS[*]}"
+-            exit 1
+-          fi
+-
+-  python-client:
+-    name: Polaris Python Client Tests
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read
+-    needs:
+-      - changes
+-      - docker-image-build
+-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.python_client == 'true'
+-    env:
+-      # Python versions that the client tests run with, one after the other, in this job. A matrix
+-      # would need a runner per version, which mostly spends its time on setup.
+-      # The last version is the default 'python3', used for the version-independent checks.
+-      PYTHON_VERSIONS: |
+-        3.11
+-        3.12
+-        3.13
+-        3.14
+-        3.15
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Download server-app artifact
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+-        with:
+-          name: polaris-server-app
+-      - name: Set up Python
+-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-        with:
+-          python-version: ${{ env.PYTHON_VERSIONS }}
+-      - name: Lint
+-        run: make client-lint
+-      - name: License Compliance Check
+-        run: make client-license-check
+-      - name: Run Polaris Client help manual
+-        run: .venv/bin/polaris --help
+-      - name: Generated Client Tests and Integration Tests
+-        env:
+-          TEST_ALL_PYTHON_VERSIONS: ${{ needs.changes.outputs.python_client }}
+-        run: |
+-          # Pushes and PRs that touch the Python client test all versions, other PRs only the latest
+-          # version.
+-          VERSIONS=(${PYTHON_VERSIONS})
+-          if [[ "${TEST_ALL_PYTHON_VERSIONS}" != "true" ]]; then
+-            VERSIONS=("${VERSIONS[-1]}")
+-          fi
+-          for version in "${VERSIONS[@]}"; do
+-            echo "::group::Python ${version}"
+-            rm -rf .venv
+-            make PYTHON="python${version}" client-unit-test run-client-integration-test
+-            echo "::endgroup::"
+-          done
+-
+-  regtest:
+-    name: Regression Tests (${{ matrix.s3-backend }})
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read
+-    needs:
+-      - changes
+-      - docker-image-build
+-    # The regtest image also bundles client/python (regtests/Dockerfile) and runs its
+-    # test suite by default (regtests/run.sh), so a python_client-only change needs this too.
+-    if: |
+-      needs.changes.outputs.backend == 'true' ||
+-      needs.changes.outputs.regtests == 'true' ||
+-      needs.changes.outputs.python_client == 'true'
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        # Matrix job for future extensibility
+-        s3-backend: ["rustfs"]
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Free disk space
+-        uses: $/.github/actions/free-disk-space
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Fix permissions
+-        run: mkdir -p regtests/output && chmod 777 regtests/output && chmod 777 regtests/t_*/ref/*
+-      - name: Download image artifact
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+-        with:
+-          name: polaris-image
+-      - name: Load image
+-        run: zstd -d -c polaris-image.tar.zst | docker load
+-      - name: Regression Test
+-        env:
+-          AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}} # zizmor: ignore[secrets-outside-env]
+-          AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}} # zizmor: ignore[secrets-outside-env]
+-          S3_TEST_BACKEND: ${{ matrix.s3-backend }}
+-        run: docker compose --profile ${{ matrix.s3-backend }} -f regtests/docker-compose.yml up --build --exit-code-from regtest
+-
+-  spark-regtest:
+-    name: Spark Plugin Regression Tests
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read
+-    needs:
+-      - changes
+-      - docker-image-build
+-    # The regtest runs against the Polaris server image built by docker-image-build.
+-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.spark == 'true'
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Free disk space
+-        uses: $/.github/actions/free-disk-space
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Download image artifact
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+-        with:
+-          name: polaris-image
+-      - name: Load image
+-        run: zstd -d -c polaris-image.tar.zst | docker load
+-      - name: Set up JDK 21
+-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+-        with: *setup-java-vars
+-      - name: Prepare Gradle build cache
+-        uses: $/.github/actions/ci-incr-build-cache-prepare
+-      - name: Build Spark plugin artifacts
+-        env: *gradle_env_vars
+-        run: |
+-          ./gradlew \
+-            :publishToMavenLocal \
+-            :polaris-core:publishToMavenLocal \
+-            :polaris-spark-3.5_2.12:publishToMavenLocal \
+-            :polaris-spark-3.5_2.12:createPolarisSparkJar
+-      - name: Spark Plugin Regression Test
+-        # NOTE: the regression test runs with spark 3.5.6 and scala 2.12 in Java 17. We also have integration
+-        # tests runs with the existing gradle.yml, which only runs on Java 21. Since spark Java compatibility
+-        # for 3.5 is 8, 11, and 17, we should run spark client with those compatible java versions.
+-        # TODO: add separate spark client CI and run with Java 8, 11 and 17.
+-        run: docker compose -f plugins/spark/v3.5/regtests/docker-compose.yml up --build --exit-code-from regtest
+-
+-  markdown-link-check:
+-    name: "Markdown Link Check"
+-    needs: changes
+-    if: |
+-      github.repository == 'apache/polaris' &&
+-      (needs.changes.outputs.backend == 'true' || needs.changes.outputs.docs == 'true')
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Markdown link check
+-        uses: tcort/github-action-markdown-link-check@e047c5b37f24ab722bbef1a27b6fab7f96bc4068 # v1.1.3
+-        with:
+-          use-quiet-mode: 'yes'
+-          config-file: '.github/workflows/check-md-link-config.json'
+-          folder-path: 'regtests, .github, build-logic, polaris-core, runtime, persistence, spec, getting-started, helm'
+-          file-path: 'CHAT_BYLAWS.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, README.md, SECURITY.md'
+-
+-  site:
+-    name: "Site Generation"
+-    needs: changes
+-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.docs == 'true'
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Checkout Versioned Docs
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          ref: "versioned-docs"
+-          path: site/content/releases
+-          persist-credentials: false
+-        # Do not let this step fail when the versioned-docs branch does not exist, as on most forks
+-        continue-on-error: true
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-      - name: Install docker-compose
+-        run: |
+-          sudo curl --fail-with-body -SL \
+-            https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-x86_64 \
+-            -o /usr/local/bin/docker-compose
+-          sudo chmod 755 /usr/local/bin/docker-compose
+-          sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+-      - name: Verify release-doc link policy
+-        run: site/bin/check-release-doc-links.sh
+-      - name: Build Apache Site
+-        run: site/bin/create-static-site.sh
+-
+-  test-site-guides:
+-    needs: changes
+-    if: needs.changes.outputs.guides == 'true'
+-    runs-on: ubuntu-26.04
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - name: Set up JDK 21
+-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+-        with:
+-          java-version: '21'
+-          distribution: 'temurin'
+-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-        with:
+-          python-version: '3.15'
+-      - name: Setup test environment
+-        uses: $/.github/actions/setup-test-env
+-
+-      - name: Test site testing
+-        working-directory: site/it
+-        run: |
+-          echo "::group::Setup"
+-          python3 -m pip install --upgrade pip
+-          python3 -m venv .venv
+-          . .venv/bin/activate
+-          UV_VERSION="$(cat pyproject.toml | grep -A1 tool.uv | grep -v tool.uv | grep required-version | sed 's/required-version *= *"\([^"]*\)".*/\1/')"
+-          pip install "uv$UV_VERSION"
+-          uv sync --all-packages
+-          echo "::endgroup::"
+-          echo "::group::pytest"
+-          pytest
+-          echo "::endgroup::"
+-
+-      - name: Free disk space
+-        uses: $/.github/actions/free-disk-space
+-      - name: Prepare Gradle build cache
+-        uses: $/.github/actions/ci-incr-build-cache-prepare
+-      # The Spark distribution (~380 MB) is otherwise downloaded from an ASF mirror on every run,
+-      # which can take up to 25 minutes. The key changes with the Spark tarball URL in spark.py.
+-      - name: Cache Spark distribution
+-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+-        with:
+-          path: site/it/build/spark
+-          key: site-guides-spark-${{ hashFiles('site/it/site_checks/spark.py') }}
+-      - name: Guide testing
+-        working-directory: site
+-        run: it/markdown-testing.py
+-      - name: Archive test results
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        if: always()
+-        with:
+-          name: upload-guides-test-artifacts
+-          path: |
+-            site/it/build/tests/**
+-
+   store-gradle-cache:
+     name: Store Gradle Cache
+     runs-on: ubuntu-26.04
+@@ -921,44 +443,15 @@ jobs:
+         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with: *setup-java-vars
+       - name: Collect partial Gradle build caches
++        id: gradle-cache
+         uses: $/.github/actions/ci-incr-build-cache-prepare
+         with:
+           cache-read-only: false
+-
+-  required-checks:
+-    # Do not rename this job, this is referenced in .asf.yaml!
+-    name: "Required Checks"
+-    needs:
+-      - changes
+-      - quick-checks
+-      - build-checks
+-      - runtime-service-tests
+-      - runtime-service-int-tests
+-      - admin-tool-tests
+-      - integration-tests
+-      - docker-image-build
+-      - docker-image-scan
+-      - helm-tests
+-      - python-client
+-      - regtest
+-      - spark-regtest
+-      - markdown-link-check
+-      - site
+-      - test-site-guides
+-    # Always run this job, even if a "needed" job fails. Without this one, GitHub will not run
+-    # this job and that yields "Success" to the branch protection rule, which is wrong.
+-    # Potential results for each "needed" job are: `success`, `failure`, `cancelled`, `skipped`.
+-    # We consider `success` and `skipped` as "ok", `failure` and `cancelled` as "not ok".
+-    if: ${{ always() }}
+-    runs-on: ubuntu-26.04
+-    permissions: {}
+-    steps:
+-      - env:
+-          NEEDS_RESULTS: ${{ join(needs.*.result, ',') }}
+-        run: |
+-          if [[ "${NEEDS_RESULTS}" =~ .*(failure|cancelled).* ]]; then
+-            echo "At least one check failed"
+-            exit 1
+-          else
+-            echo "All checks passed"
+-          fi
++      - name: Replay telemetry / begin
++        uses: ./.github/actions/replay-telemetry-begin
++      - name: Replay telemetry / end
++        if: always()
++        uses: ./.github/actions/replay-telemetry-end
++        with:
++          job: store-gradle-cache
++          cache-outputs: ${{ toJSON(steps.gradle-cache.outputs) }}
