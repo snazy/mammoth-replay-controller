@@ -1,18 +1,10 @@
 # Replay status (polaris)
 
-As of 2026-12-06T10:07:23Z.
-**Paused** (REPLAY_PAUSED is set); evidence collection continues.
-Applied in all variants: 1 of 70 CI events. Current: `smoke/seed`.
+As of 2026-12-06T10:17:38Z.
+Applied in all variants: 0 of 70 CI events. Current: `smoke/seed`.
 Estimated end: after gate `scored/clear-caches` is released.
-
-## Exceptions (mutations stopped)
-
-- reference: run https://github.com/snazy/polaris-mammoth-reference/actions/runs/47631847099 attempt 1 has unclassified failures in quick-checks. Inspect it; rerun the failed jobs manually to continue, or adjust failure patterns.
-
-## Waiting
-
-- mammoth: run 47631848763 attempt 1 in_progress
 
 ## This tick
 
-- exceptions present; no mutations
+- update_ref reference smoke/seed done
+- update_ref mammoth smoke/seed done
