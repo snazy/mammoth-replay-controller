@@ -1,6 +1,6 @@
 {
  "applied_events": 3,
- "at": "2026-12-06T14:22:12Z",
+ "at": "2026-12-06T14:37:17Z",
  "current": "scored/clear-caches",
  "eta": null,
  "eta_after_gate": "scored/clear-caches",
@@ -8,13 +8,26 @@
  "finished": false,
  "not_before": null,
  "notes": [
-  "collected reference smoke/main-01 run 47658621365 attempt 1"
+  "collected mammoth smoke/main-01 run 47658624220 attempt 1",
+  "delete_caches_and_artifacts reference scored/clear-caches done",
+  "delete_caches_and_artifacts mammoth scored/clear-caches done"
  ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/clear-caches",
+   "repo": "snazy/polaris-mammoth-reference",
+   "type": "delete_caches_and_artifacts",
+   "variant": "reference"
+  },
+  {
+   "event": "scored/clear-caches",
+   "repo": "snazy/polaris-mammoth-prototype",
+   "type": "delete_caches_and_artifacts",
+   "variant": "mammoth"
+  }
+ ],
  "profile": "polaris",
  "total_events": 70,
- "waiting": [
-  "scored/clear-caches: waiting for collection of mammoth run 47658624220 attempt 1"
- ]
+ "waiting": []
 }

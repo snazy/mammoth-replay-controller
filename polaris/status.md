@@ -1,13 +1,11 @@
 # Replay status (polaris)
 
-As of 2026-12-06T14:22:12Z.
+As of 2026-12-06T14:37:17Z.
 Applied in all variants: 3 of 70 CI events. Current: `scored/clear-caches`.
 Estimated end: after gate `scored/clear-caches` is released.
 
-## Waiting
-
-- scored/clear-caches: waiting for collection of mammoth run 47658624220 attempt 1
-
 ## This tick
 
-- collected reference smoke/main-01 run 47658621365 attempt 1
+- collected mammoth smoke/main-01 run 47658624220 attempt 1
+- delete_caches_and_artifacts reference scored/clear-caches done
+- delete_caches_and_artifacts mammoth scored/clear-caches done
