@@ -5,6 +5,7 @@ a failed or timed-out write is reported, and the next tick reconciles from remot
 Downloads follow redirects without forwarding the token to the redirect target.
 """
 
+import base64
 import io
 import json
 import time
@@ -123,6 +124,15 @@ class GitHubApi:
             if e.status in (404, 422):
                 return False
             raise
+
+    def file_at(self, repo: str, sha: str, path: str) -> str | None:
+        try:
+            content = self._request("GET", f"/repos/{repo}/contents/{path}", params={"ref": sha})
+        except GitHubError as e:
+            if e.status == 404:
+                return None
+            raise
+        return base64.b64decode(content["content"]).decode()
 
     # --- refs --------------------------------------------------------------------------------
 

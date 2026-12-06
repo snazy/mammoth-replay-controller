@@ -688,11 +688,31 @@ class TestClassify(unittest.TestCase):
 
 class TestPreflight(Harness):
     def test_preflight(self):
+        from replay.preflight import overlay_commits as preflight_overlay_commits
         from replay.preflight import preflight
 
+        uses = "uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@{} # vX\n"
+        path = f".github/workflows/{self.plan['workflow']['file']}"
+        for v, cfg in self.plan["variants"].items():
+            for commit in preflight_overlay_commits(self.plan, v).values():
+                self.gh.repo(cfg["repo"]).files[(commit, path)] = uses.format("a" * 40) if v == "mammoth" else "uses: ./x\n"
         results = preflight(self.plan, self.gh)
         self.assertFalse([m for lvl, m in results if lvl == "FAIL"], results)
         self.assertTrue(any("main at the root commit" in m for lvl, m in results if lvl == "OK"))
+        self.assertIn(("OK", f"Mammoth action commit {'a' * 10} in buildish-tooling/buildish-mammoth-cache"), results)
+        # the commit comes from the pushed workflow, not from a constant
+        for key in list(self.gh.repo("me/mam").files):
+            self.gh.repo("me/mam").files[key] = uses.format("b" * 40)
+        self.gh.commit_exists = lambda repo, sha: sha != "b" * 40
+        self.assertIn(("FAIL", f"Mammoth action commit {'b' * 10} in buildish-tooling/buildish-mammoth-cache"), preflight(self.plan, self.gh))
+        del self.gh.commit_exists
+        self.gh.repo("me/mam").files.clear()
+        fails = [m for lvl, m in preflight(self.plan, self.gh) if lvl == "FAIL"]
+        self.assertTrue(any("not readable" in m for m in fails), fails)
+        self.assertTrue(any("no buildish-tooling/buildish-mammoth-cache action" in m for m in fails), fails)
+        for v, cfg in self.plan["variants"].items():
+            for commit in preflight_overlay_commits(self.plan, v).values():
+                self.gh.repo(cfg["repo"]).files[(commit, path)] = uses.format("a" * 40)
         self.gh.repo("me/mam").refs["refs/heads/main"] = "f" * 40
         self.gh.repo("me/ref").refs["refs/heads/other"] = "a" * 40
         del self.gh.repo("me/ref").refs["refs/tags/replay-staging/main"]

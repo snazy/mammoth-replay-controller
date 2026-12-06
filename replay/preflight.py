@@ -1,7 +1,33 @@
 """Read-only launch checks. Prints OK/WARN/FAIL lines; changes nothing."""
 
+import re
+
 MAMMOTH_REPO = "buildish-tooling/buildish-mammoth-cache"
-MAMMOTH_COMMIT = "5befea0047cb7f46d468765ffd8061475941c3dc"
+MAMMOTH_USES = re.compile(rf"{re.escape(MAMMOTH_REPO)}/[^@\s]+@([0-9a-f]{{40}})")
+
+
+def overlay_commits(plan: dict, variant: str) -> dict[str, str]:
+    """One plan commit per overlay of the variant: the base one and each campaign's own."""
+    own = set(plan["variants"][variant].get("campaign_overlay_trees", {}))
+    out = {}
+    for e in plan["events"]:
+        if e["type"] in ("seed", "main"):
+            out.setdefault(e["campaign"] if e["campaign"] in own else "base", e["sha"][variant])
+    return out
+
+
+def mammoth_commits(plan: dict, api, out: list) -> set[str]:
+    """The Mammoth action commits the pushed workflows use, read from the replay repos."""
+    shas = set()
+    path = f".github/workflows/{plan['workflow']['file']}"
+    for v, cfg in plan["variants"].items():
+        for overlay, commit in overlay_commits(plan, v).items():
+            text = api.file_at(cfg["repo"], commit, path)
+            if text is None:
+                out.append(("FAIL", f"{v}: {path} not readable at {commit[:10]} ({overlay} overlay)"))
+                continue
+            shas |= set(MAMMOTH_USES.findall(text))
+    return shas
 
 
 def preflight(plan: dict, api) -> list[tuple[str, str]]:
@@ -38,5 +64,9 @@ def preflight(plan: dict, api) -> list[tuple[str, str]]:
         extra = [r for r in api.matching_refs(repo, "heads") if r != "refs/heads/main" and not r.startswith("refs/heads/replay/")]
         if extra:
             out.append(("WARN", f"{v}: unexpected branches: {', '.join(extra)}"))
-    out.append(("OK" if api.commit_exists(MAMMOTH_REPO, MAMMOTH_COMMIT) else "FAIL", f"Mammoth action commit {MAMMOTH_COMMIT[:10]} in {MAMMOTH_REPO}"))
+    shas = mammoth_commits(plan, api, out)
+    if not shas:
+        out.append(("FAIL", f"no {MAMMOTH_REPO} action pinned by commit in the pushed workflows"))
+    for sha in sorted(shas):
+        out.append(("OK" if api.commit_exists(MAMMOTH_REPO, sha) else "FAIL", f"Mammoth action commit {sha[:10]} in {MAMMOTH_REPO}"))
     return out

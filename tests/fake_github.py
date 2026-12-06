@@ -19,6 +19,7 @@ class Repo:
         self.runs = []
         self.jobs = {}  # (run_id, attempt) -> [job]
         self.logs = {}  # job_id -> text
+        self.files = {}  # (commit, path) -> text
         self.artifacts = []  # {id, name, run_id, files, expired}
         self.caches = []
 
@@ -183,6 +184,9 @@ class FakeGitHub:
         r = self.repo(repo)
         run_id = next(rid for (rid, _), jobs in r.jobs.items() if any(j["id"] == job_id for j in jobs))
         self._rerun(repo, run_id)
+
+    def file_at(self, repo, sha, path):
+        return self.repo(repo).files.get((sha, path))
 
     def job_log(self, repo, job_id):
         return self.repo(repo).logs.get(job_id, "")
