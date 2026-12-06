@@ -1,38 +1,31 @@
 {
- "applied_events": 1,
- "at": "2026-12-06T11:13:43Z",
+ "applied_events": 2,
+ "at": "2026-12-06T11:22:19Z",
  "current": "smoke/main-01",
  "eta": null,
  "eta_after_gate": "scored/clear-caches",
  "exceptions": [],
  "finished": false,
- "not_before": "2026-12-06T11:13:09Z",
+ "not_before": null,
  "notes": [
-  "update_ref mammoth smoke/main-01 done",
-  "update_ref reference smoke/main-01 done"
+  "collected mammoth smoke/main-01 run 47642680616 attempt 1",
+  "rerun_job mammoth smoke/main-01 done"
  ],
  "paused": false,
  "planned_actions": [
   {
+   "attempt": 1,
    "event": "smoke/main-01",
-   "expected": "e7f7821f26457ec07e7132e6e4ba2e8a5f49b559",
-   "ref": "heads/main",
+   "job": "quick-checks",
    "repo": "snazy/polaris-mammoth-prototype",
-   "sha": "4cdbd6572656aa1cf6b26d7160d43301ea7a3011",
-   "type": "update_ref",
+   "run_id": 47642680616,
+   "type": "rerun_job",
    "variant": "mammoth"
-  },
-  {
-   "event": "smoke/main-01",
-   "expected": "65e48ab427c974c03995186e4b307442e77cc1a5",
-   "ref": "heads/main",
-   "repo": "snazy/polaris-mammoth-reference",
-   "sha": "e0ffc31aaa502cd40a1f469e50bc3c88b2e0994c",
-   "type": "update_ref",
-   "variant": "reference"
   }
  ],
  "profile": "polaris",
  "total_events": 70,
- "waiting": []
+ "waiting": [
+  "reference: run 47642681677 attempt 1 in_progress"
+ ]
 }
