@@ -101,6 +101,23 @@ class TestReport(unittest.TestCase):
         self.assertTrue((out / "runs.csv").read_text().startswith("event,"))
         self.assertTrue(json.loads((out / "summary.json").read_text())["groups"])
 
+    def test_successful_executions(self):
+        # scored/main-02 in mammoth: build failed in attempt 1 and succeeded in attempt 2
+        jobs, runs = report.build_rows(self.plan, self.data)
+        r = {(x["event"], x["variant"]): x for x in runs}
+        rerun = r[("scored/main-02", "mammoth")]
+        self.assertEqual((rerun["total_exec_s"], rerun["success_total_exec_s"], rerun["success_critical_path_s"], rerun["success_cache_s"]), (None, 500, 500, 0))
+        self.assertEqual(r[("scored/main-01", "mammoth")]["success_total_exec_s"], 560)
+        self.assertEqual([j["attempt"] for j in jobs if j["event"] == "scored/main-02" and j["variant"] == "mammoth"], [1, 2])
+        summary = report.summarize(self.plan, runs)
+        self.assertEqual(summary["groups"]["main"]["total_exec_s"]["mammoth"], {"n": 1, "median": 560})
+        self.assertEqual(summary["groups"]["main"]["success_total_exec_s"]["mammoth"], {"n": 2, "median": 530})
+        pairs = report.summarize_job_pairs(self.plan, jobs, runs)["main"]
+        # build of main-01 and main-02, store-cache of main-01; the warm-up seed is excluded
+        self.assertEqual(pairs["pairs"], 3)
+        self.assertEqual(pairs["net_s"], {"reference": 570 + 570 + 140, "mammoth": 490 + 500 + 70, "ratio": (490 + 500 + 70) / (570 + 570 + 140)})
+        self.assertEqual(pairs["cache_s"]["mammoth"], 40 + 0 + 70)
+
     def test_later_campaign_kept_apart(self):
         # a probe after the scored campaign has its own warm-up and medians, and doesn't count as scored
         self.plan["events"] += [

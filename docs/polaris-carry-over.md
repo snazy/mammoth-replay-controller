@@ -2,7 +2,7 @@
 
 What the Nessie campaign taught that the Polaris setup should start with. Final as of
 2026-12-06, after the scored campaign (Mammoth 0.6.0, 44 CI events) and the `probe-084` campaign
-(Mammoth 0.8.4, 8 CI events). Details and evidence are in [observations.md](observations.md).
+(Mammoth 0.8.4, 8 CI events). Details and evidence are in [nessie/observations.md](nessie/observations.md).
 
 ## Reuse as is
 
@@ -45,16 +45,18 @@ What the Nessie campaign taught that the Polaris setup should start with. Final 
   (a cold start for Mammoth, schema 10). Over its 6 warm events, against the scored campaign:
   - the `Store Cache` aggregator took a median of 78 s instead of 252 s (preparation 47 s instead
     of 163 s, base discovery and admission 37 s instead of 64 s, finalization 21 s instead of 66 s);
-  - in jobs that succeeded on the first attempt in both variants, Mammoth's cache steps took
-    0.66× the incumbent's (0.6.0: 1.23×), and the whole jobs 0.72× (0.6.0: 0.84×);
+  - the critical path took a median of 810 s against the incumbent's 1104 s (0.6.0: 1081 s
+    against 1092 s), cache time per run 624 s against 972.5 s (0.6.0: 981 s against 899 s);
+  - in the same jobs, successful in both variants, Mammoth's cache steps took 0.65× the
+    incumbent's (0.6.0: 1.14×), and the whole jobs 0.70× (0.6.0: 0.84×);
   - Mammoth's warm runs downloaded a median of 0 dependency files (4 of 6 runs none at all), the
     incumbent's 116. Per the 0.8.4 release notes, 0.6.0's restored dependency metadata pointed
     to files it didn't restore.
 
-  Not settled: the critical path. In the scored campaign it was 1071 s for Mammoth against
-  1035 s for the incumbent (medians of first-attempt runs, main events). In the probe every
-  warm incumbent run needed a rerun, so the report has no first-attempt runs to compare. Polaris
-  will be the first campaign with 0.8.4 throughout.
+  These take each job's successful execution, from a later attempt if needed (the report's
+  `success_*` medians and job pairs): every warm incumbent run of the probe needed a rerun, so
+  first-attempt medians have no incumbent values. 6 events, so a strong indication rather than a
+  measurement; Polaris will be the first campaign with 0.8.4 throughout.
 - **`expected_event_minutes`**: keep 30. First attempts took a median of 17–18 minutes per
   variant, but an event ends when both variants have finished, and Mammoth's p90 was 26 minutes.
 - **GitHub token for site builds**: if the project's site build calls the GitHub API (Nessie's

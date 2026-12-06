@@ -3,6 +3,10 @@
 Timing rules:
 - job execution time = completed_at - started_at (queue excluded), minus "Replay telemetry /" steps
 - timings come from the first attempt; jobs that needed a rerun are counted separately
+- success_* timings take each job's successful execution, from whichever attempt it succeeded in, so
+  runs that needed reruns count too; jobs of different attempts didn't run together, so their
+  critical path is the one of a run in which every job succeeded the first time
+- job pairs compare the successful executions of the same job of the same event in both variants
 - cache machinery = cache steps (including their post steps) + the aggregator job's net time
 - missing data stays missing; nothing is reported as zero
 
@@ -243,6 +247,18 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
                 phase_rows += phase_rows_of(first, data_dir, aggregator, {"event": key, "campaign": campaign, "variant": v, "run_id": first["run_id"], "flags": list(flags)})
             for m in metrics:
                 job_rows.append({"event": key, "event_type": e["type"], "variant": v, "run_id": first["run_id"], "attempt": first["attempt"], **m})
+            # each job's last successful execution; later attempts' jobs that ran in them are added to the job rows
+            succeeded = {m["job"]: m for m in metrics if m["conclusion"] == "success"}
+            for k in sorted(attempts)[1:]:
+                rec = attempts[k]
+                for j in rec["jobs"]:
+                    if ran_in_attempt(j, rec, False):
+                        m = job_metrics(j, v, rec.get("telemetry", {}), settings, aggregator)
+                        job_rows.append({"event": key, "event_type": e["type"], "variant": v, "run_id": rec["run_id"], "attempt": k, **m})
+                        if m["conclusion"] == "success":
+                            succeeded[m["job"]] = m
+            done = final["run"].get("conclusion") == "success"
+            ok_all = {j: m["net_s"] for j, m in succeeded.items() if m["net_s"] is not None}
             ok = {m["job"]: m["net_s"] for m in metrics if m["conclusion"] == "success" and m["net_s"] is not None}
             row_flags = list(flags) + (["rerun"] if rerun_jobs else [])
             gc_due = sum(1 for m in metrics if str(m.get("gc_due")) == "true")
@@ -257,6 +273,9 @@ def build_rows(plan: dict, data_dir: Path, phase_rows: list[dict] | None = None)
                 "total_exec_s": sum(ok.values()) if not rerun_jobs else None,
                 "critical_path_s": critical_path(ok, needs) if not rerun_jobs else None,
                 "cache_s": sum(m["cache_s"] for m in metrics if m["conclusion"] == "success") if not rerun_jobs else None,
+                "success_total_exec_s": sum(ok_all.values()) if done else None,
+                "success_critical_path_s": critical_path(ok_all, needs) if done else None,
+                "success_cache_s": sum(m["cache_s"] for m in succeeded.values()) if done else None,
                 "measurement_s": sum(m["measurement_s"] for m in metrics),
                 "jobs": len(metrics),
                 "rerun_jobs": rerun_jobs,
@@ -286,6 +305,7 @@ def _sum_opt(values) -> int | None:
 
 
 SCORED = "scored"
+SUMMARY_METRICS = ("total_exec_s", "critical_path_s", "cache_s", "success_total_exec_s", "success_critical_path_s", "success_cache_s")
 
 
 def campaign_label(campaign: str, label: str) -> str:
@@ -312,11 +332,40 @@ def summarize(plan: dict, run_rows: list[dict]) -> dict:
             types = ("seed", "main") if group == "main" else ("pr",)
             if campaign != SCORED and not any(r["campaign"] == campaign and r["event_type"] in types for r in run_rows):
                 continue
-            for metric in ("total_exec_s", "critical_path_s", "cache_s"):
+            for metric in SUMMARY_METRICS:
+                # success_* metrics include runs that needed reruns
+                excluded = {"rerun"} if metric.startswith("success_") else set()
                 for v in variants:
-                    vals = [r[metric] for r in run_rows if r["campaign"] == campaign and r["variant"] == v and r["event_type"] in types and not r["flags"] and r.get(metric) is not None]
+                    vals = [r[metric] for r in run_rows if r["campaign"] == campaign and r["variant"] == v and r["event_type"] in types and not set(r["flags"]) - excluded and r.get(metric) is not None]
                     groups.setdefault(campaign_label(campaign, group), {}).setdefault(metric, {})[v] = {"n": len(vals), "median": statistics.median(vals) if vals else None}
     return {"groups": groups, "reruns": summarize_reruns(variants, run_rows), "variants": variants}
+
+
+def summarize_job_pairs(plan: dict, job_rows: list[dict], run_rows: list[dict]) -> dict:
+    """Per group, the sums of the same jobs' successful executions in both variants, and their ratios."""
+    variants = list(plan["variants"])
+    runs = {(r["event"], r["variant"]): r for r in run_rows if "missing" not in r}
+    succeeded = {}
+    for j in sorted(job_rows, key=lambda j: j["attempt"]):
+        if j["conclusion"] == "success" and j["net_s"] is not None:
+            succeeded[(j["event"], j["job"], j["variant"])] = j
+    out = {}
+    for event, job in dict.fromkeys((e, jb) for e, jb, _ in succeeded):
+        rows = [runs.get((event, v)) for v in variants]
+        pair = [succeeded.get((event, job, v)) for v in variants]
+        if None in rows or None in pair or rows[0]["campaign"] == "smoke" or set(rows[0]["flags"] + rows[1]["flags"]) - {"rerun"}:
+            continue
+        group = "main" if rows[0]["event_type"] in ("seed", "main") else "pr"
+        g = out.setdefault(campaign_label(rows[0]["campaign"], group), {"pairs": 0, **{m: {v: 0.0 for v in variants} for m in ("net_s", "cache_s")}})
+        g["pairs"] += 1
+        for m in ("net_s", "cache_s"):
+            for v, x in zip(variants, pair):
+                g[m][v] += x[m]
+    for g in out.values():
+        for m in ("net_s", "cache_s"):
+            a, b = (g[m][v] for v in variants)
+            g[m]["ratio"] = b / a if a else None
+    return out
 
 
 def summarize_reruns(variants: list[str], run_rows: list[dict]) -> dict:
@@ -345,6 +394,7 @@ def write_report(plan: dict, data_dir: Path, out_dir: Path) -> dict:
     phase_rows = []
     job_rows, run_rows = build_rows(plan, data_dir, phase_rows)
     summary = summarize(plan, run_rows)
+    summary["job_pairs"] = summarize_job_pairs(plan, job_rows, run_rows)
     summary["mammoth_phases"] = summarize_phases(phase_rows)
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_csv(out_dir / "jobs.csv", job_rows)
@@ -372,6 +422,10 @@ def _fmt(v) -> str:
     if isinstance(v, float):
         return f"{v / 60:.1f} min" if v >= 60 else f"{v:.0f} s"
     return html.escape(str(v))
+
+
+def _ratio(v) -> str:
+    return "—" if v is None else f"{v:.2f}"
 
 
 def render_html(plan: dict, run_rows: list[dict], summary: dict, data_dir: Path) -> str:
@@ -405,6 +459,13 @@ def render_html(plan: dict, run_rows: list[dict], summary: dict, data_dir: Path)
     for group, metrics in summary["groups"].items():
         for metric, per in metrics.items():
             med.append(f"<tr><td>{group}</td><td>{metric}</td>" + "".join(f"<td class=n>{_fmt(per[v]['median'])} (n={per[v]['n']})</td>" for v in variants) + "</tr>")
+    pairs = [
+        f"<tr><td>{group}</td><td class=n>{g['pairs']}</td>"
+        + "".join(f"<td class=n>{_fmt(g[m][v])}</td>" for m in ("net_s", "cache_s") for v in variants)
+        + "".join(f"<td class=n>{_ratio(g[m]['ratio'])}</td>" for m in ("net_s", "cache_s"))
+        + "</tr>"
+        for group, g in summary.get("job_pairs", {}).items()
+    ]
     usage = []
     for v in variants:
         p = data_dir / "usage" / f"{v}.jsonl"
@@ -442,6 +503,12 @@ td.n {{ text-align:right; font-variant-numeric:tabular-nums; }} .muted {{ color:
 <p class=muted>Variants: {', '.join(variants)} (Δ = {variants[1]} − {variants[0]}). Execution time excludes queue time and replay telemetry steps.
 Rows with flags are excluded from medians. Tasks column: from-cache/executed. Missing values are shown as —.</p>
 <h2>Medians</h2><table><tr><th>group</th><th>metric</th>{''.join(f'<th>{v}</th>' for v in variants)}</tr>{''.join(med)}</table>
+<p class=muted>success_* medians take each job's successful execution, from a later attempt if it needed a rerun,
+so they include runs flagged "rerun"; the other medians take clean first attempts only.</p>
+<h2>Job pairs</h2>
+<p class=muted>The same job of the same event, successful in both variants (from whichever attempt), warm-up excluded.
+Ratio = {variants[1]} ÷ {variants[0]}.</p>
+<table><tr><th>group</th><th>pairs</th>{''.join(f'<th>{m} {v}</th>' for m in ('exec', 'cache') for v in variants)}<th>exec ratio</th><th>cache ratio</th></tr>{''.join(pairs)}</table>
 <h2>Events</h2><div class=wrap><table><tr><th>event</th>{head}{''.join(f'<th>tasks {v}</th>' for v in variants)}<th>flags</th><th>scans</th></tr>
 {''.join(rows)}</table></div>
 <h2>Reruns and wasted runner time</h2>

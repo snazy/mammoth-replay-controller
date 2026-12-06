@@ -19,23 +19,30 @@ events on 0.6.0:
 | – preparation | 163 s | 47 s |
 | – base discovery and admission | 64 s | 37 s |
 | – finalization | 66 s | 21 s |
-| cache steps, Mammoth ÷ incumbent | 1.23 (338 job pairs) | 0.66 (59 job pairs) |
-| job time, Mammoth ÷ incumbent | 0.84 | 0.72 |
+| critical path, median, Mammoth / incumbent | 1081 s / 1092 s (n=35) | 810 s / 1104 s (n=6) |
+| cache time per run, median, Mammoth / incumbent | 981 s / 899 s | 624 s / 972.5 s |
+| cache steps, Mammoth ÷ incumbent (job pairs) | 1.14 (455 pairs) | 0.65 (78 pairs) |
+| job time, Mammoth ÷ incumbent (job pairs) | 0.84 | 0.70 |
 | dependency files added per run, median, Mammoth / incumbent | 15 / 21 | 0 / 116.5 |
 
-- The ratios compare the same job of the same event where both variants succeeded on the first
-  attempt, from `jobs.csv`; the report doesn't compute them. The phases are the report's
-  `probe-084 aggregator` medians, including the two warm-up events.
+- Critical path and cache time are the report's `success_*` medians: each job's successful
+  execution, from a later attempt if it needed a rerun. The job pairs are the same job of the
+  same event, successful in both variants. Both include runs that needed reruns; the first-attempt
+  medians are below. The phases are the report's `probe-084 aggregator` medians, including the
+  two warm-up events.
 - Mammoth's warm runs added no dependency files in 4 of 6 events (main-03: 340, main-09: 2).
   According to the 0.8.4 release notes, its `module-support` partition includes
   `caches/modules-2/resources-*/**`; in 0.6.0 that include matched nothing, so restored metadata pointed to missing files and Gradle fetched them
   again. Consistent with that, not proven by it: the incumbent's numbers vary with the night's
   throttling, too.
-- Not settled: the critical path. The report's medians take first-attempt runs only, and every
-  warm incumbent run of the probe needed a rerun (7, all dependency downloads; Mammoth 6, 5 of
-  them dependency downloads). So `probe-084 main` has no incumbent values, and Mammoth only 2
-  (main-05, main-08). The scored campaign's final medians for main events: critical path
-  1071 s Mammoth against 1035 s incumbent, cache 941 s against 859 s.
+- With 0.8.4, Mammoth's critical path is about 27% shorter than the incumbent's; with 0.6.0 they
+  were at par. The first-attempt medians can't show this: every warm incumbent run of the probe
+  needed a rerun (7, all dependency downloads; Mammoth 6, 5 of them dependency downloads), so
+  `probe-084 main` has no first-attempt incumbent values. In the scored campaign the
+  first-attempt medians (n=11) were 1071 s Mammoth against 1035 s incumbent.
+- A critical path composed of jobs from different attempts is the one of a run in which every
+  job succeeded the first time. A rerun job restores the same cache as the failed one, but
+  Mammoth's partial saves can make a rerun slightly warmer (see below).
 - Small sample: 6 warm events on one stretch of commits, during a night with many Maven Central
   and plugin-portal failures.
 

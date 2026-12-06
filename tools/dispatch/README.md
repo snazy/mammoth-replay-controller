@@ -1,6 +1,6 @@
 # External tick trigger
 
-GitHub's schedule for `replay.yml` barely fires (see `docs/observations.md`), so an always-on
+GitHub's schedule for `replay.yml` barely fires (see `docs/nessie/observations.md`), so an always-on
 machine starts the ticks instead: every 15 minutes it sends a `workflow_dispatch` of `replay.yml`
 with `command=tick`. Only the trigger moves; ticks still run on GitHub, and `REPLAY_PAUSED` still
 stops their mutations. The cron in `replay.yml` stays as a backup; overlapping triggers are

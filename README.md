@@ -8,8 +8,8 @@ Replays a stretch of upstream Nessie history into two public repositories and co
 
 Both get identical telemetry. A scheduled workflow in this repository is the only driver; no local
 machine is needed once the experiment runs. Launch steps and their approval scope are in
-[docs/launch-plan.md](docs/launch-plan.md).
-What the experiment showed so far is collected in [docs/observations.md](docs/observations.md).
+[docs/nessie/launch-plan.md](docs/nessie/launch-plan.md).
+What the experiment showed so far is collected in [docs/nessie/observations.md](docs/nessie/observations.md).
 
 ## How it works
 
@@ -81,8 +81,13 @@ python3 -m replay report --plan plans/nessie.json --data ../data/nessie --out /t
 python3 -m replay show-plan --plan plans/nessie.json
 ```
 
-The report compares job timings from first attempts. It also adds up the extra work per variant,
-over all scored runs:
+The report compares job timings in two ways:
+- from clean first attempts only (`total_exec_s`, `critical_path_s`, `cache_s`);
+- from each job's successful execution, taken from a later attempt if the job needed a rerun
+  (`success_*` medians, and job pairs: the same job of the same event, successful in both
+  variants). These keep runs that needed reruns, which during outages can be most of them.
+
+It also adds up the extra work per variant, over all scored runs:
 - reruns, split into those the controller started and manual ones;
 - runner time of rerun and of failed jobs;
 - the wait before each rerun and the delay until the run succeeded;
