@@ -1,29 +1,34 @@
 {
  "applied_events": 3,
- "at": "2026-12-06T14:37:17Z",
- "current": "scored/clear-caches",
- "eta": null,
- "eta_after_gate": "scored/clear-caches",
+ "at": "2026-12-06T14:39:11Z",
+ "current": "scored/seed",
+ "eta": "2026-12-14T21:09:11Z",
+ "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": null,
  "notes": [
-  "collected mammoth smoke/main-01 run 47658624220 attempt 1",
-  "delete_caches_and_artifacts reference scored/clear-caches done",
-  "delete_caches_and_artifacts mammoth scored/clear-caches done"
+  "update_ref reference scored/seed done",
+  "update_ref mammoth scored/seed done"
  ],
  "paused": false,
  "planned_actions": [
   {
-   "event": "scored/clear-caches",
+   "event": "scored/seed",
+   "expected": "e0ffc31aaa502cd40a1f469e50bc3c88b2e0994c",
+   "ref": "heads/main",
    "repo": "snazy/polaris-mammoth-reference",
-   "type": "delete_caches_and_artifacts",
+   "sha": "f0f3f160133c41ee6b78ebefc2980b22452d9b33",
+   "type": "update_ref",
    "variant": "reference"
   },
   {
-   "event": "scored/clear-caches",
+   "event": "scored/seed",
+   "expected": "4cdbd6572656aa1cf6b26d7160d43301ea7a3011",
+   "ref": "heads/main",
    "repo": "snazy/polaris-mammoth-prototype",
-   "type": "delete_caches_and_artifacts",
+   "sha": "954171d419a3ed70ec93ff505eb991511b8fb8e5",
+   "type": "update_ref",
    "variant": "mammoth"
   }
  ],
