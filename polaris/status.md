@@ -1,13 +1,16 @@
 # Replay status (polaris)
 
-As of 2026-12-06T13:07:19Z.
-Applied in all variants: 4 of 70 CI events. Current: `scored/seed`.
-Estimated end: 2026-12-14T19:05:34Z (without further reruns or pauses).
+As of 2026-12-06T13:22:19Z.
+**Paused** (REPLAY_PAUSED is set); evidence collection continues.
+Applied in all variants: 4 of 70 CI events. Current: `scored/main-01`.
+Next mutation not before 2026-12-06T15:35:34Z.
+Estimated end: 2026-12-14T19:05:34Z (at the earliest; without further reruns or pauses).
 
 ## Waiting
 
-- mammoth: run 47650151262 attempt 1 in_progress
+- scored/main-01: not before 2026-12-06T15:35:34Z
 
 ## This tick
 
-- collected reference scored/seed run 47650149901 attempt 1
+- collected mammoth scored/seed run 47650151262 attempt 1
+- paused; 0 action(s) not executed
