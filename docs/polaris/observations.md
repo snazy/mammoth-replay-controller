@@ -4,6 +4,32 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Incumbent: jcstress results missing from the build cache after the seed (observed, 2026-12-06)
+
+`build-checks` runs two expensive, cacheable jcstress tasks. Their outcomes in the smoke campaign:
+
+| event | prototype (Mammoth) | reference (incumbent) |
+| --- | --- | --- |
+| `smoke/seed` | from cache (warm, see below) | executed: 105 s and 340 s (cold) |
+| `smoke/main-01` | from cache | executed: 112 s and 267 s |
+| `smoke/pr-02` | from cache | from cache |
+
+(`:polaris-idgen-impl:jcstress` and `:polaris-persistence-nosql-impl:jcstress`.) The prototype's
+seed was warm from the aborted first seed, whose aggregator saved despite the failed run.
+
+- The reference executed both tasks again in `main-01`, although its seed had produced them and
+  its Store Gradle Cache job succeeded. The prototype took them from its cache, which was built
+  from the same tree, so `main-01` doesn't change their inputs. After `main-01` the reference had
+  them (`pr-02` from cache). So the incumbent lost them only in the cache saved after the cold
+  seed, which makes up about 380 s of `build-checks`' 550 s against 223 s in `main-01`.
+- **Not explained yet.** Candidates: the incumbent's delta handling for a cold start (one big
+  delta per job, merged in one Gradle home), or cache cleanup when setup-gradle saves.
+- **To check with the scored data:** for every `main` and PR event, the outcome of both jcstress
+  tasks in both variants. The scored seed starts cold in both variants, so `scored/main-01` shows
+  whether the reference loses them again after a cold seed. If the reference executes them
+  repeatedly while Mammoth takes them from its cache, that's another improvement from Mammoth.
+  If it happens only after cold starts, it matters little in steady state.
+
 ## Mammoth's worker post step hangs after a job timeout (observed, 2026-12-06)
 
 In the aborted first smoke seed, the prototype's `Runtime Service Integration Tests`
