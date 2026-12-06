@@ -1,6 +1,6 @@
 # Replay status (nessie)
 
-As of 2026-12-06T01:07:16Z.
+As of 2026-12-06T01:22:18Z.
 Applied in all variants: 55 of 55 CI events. Current: `probe-084/main-09`.
 Estimated end: 2026-12-06T01:07:22Z (without further reruns or pauses).
 
@@ -10,5 +10,4 @@ Estimated end: 2026-12-06T01:07:22Z (without further reruns or pauses).
 
 ## This tick
 
-- collected reference probe-084/main-09 run 47588756748 attempt 1
-- rerun_failed reference probe-084/main-09 done
+- collected reference probe-084/main-09 run 47588756748 attempt 2
