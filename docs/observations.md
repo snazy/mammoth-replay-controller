@@ -4,6 +4,56 @@ What the experiment showed so far, newest first. **Observed** entries are backed
 may stop working when runs are deleted or expire); **expected** entries are design properties still
 to be confirmed by evidence. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth 0.8.4 caches faster and restores dependency metadata (observed, 2026-12-05/06)
+
+The `probe-084` campaign replayed the 8 Nessie commits after the scored range (`4acc20c1d8`..
+`75cabe5817`, without f8a1152c4a, which changes only `.github/`), on top of the scored branches.
+Only the prototype changed: its overlay layer `nessie/mammoth-0.8.4` pins all Mammoth actions to
+v0.8.4 (5c0dee59a9). 0.8.0 raised the cache schema, so main-01 started cold for Mammoth; main-01
+and main-02 are warm-up. Over main-03 to main-09, compared with the scored campaign's warm main
+events on 0.6.0:
+
+| | 0.6.0 (scored) | 0.8.4 (probe) |
+| --- | --- | --- |
+| `Store Cache`, median job time | 252 s (n=34) | 78 s (n=6) |
+| – preparation | 163 s | 47 s |
+| – base discovery and admission | 64 s | 37 s |
+| – finalization | 66 s | 21 s |
+| cache steps, Mammoth ÷ incumbent | 1.23 (338 job pairs) | 0.66 (59 job pairs) |
+| job time, Mammoth ÷ incumbent | 0.84 | 0.72 |
+| dependency files added per run, median, Mammoth / incumbent | 15 / 21 | 0 / 116.5 |
+
+- The ratios compare the same job of the same event where both variants succeeded on the first
+  attempt, from `jobs.csv`; the report doesn't compute them. The phases are the report's
+  `probe-084 aggregator` medians, including the two warm-up events.
+- Mammoth's warm runs added no dependency files in 4 of 6 events (main-03: 340, main-09: 2).
+  According to the 0.8.4 release notes, its `module-support` partition includes
+  `caches/modules-2/resources-*/**`; in 0.6.0 that include matched nothing, so restored metadata pointed to missing files and Gradle fetched them
+  again. Consistent with that, not proven by it: the incumbent's numbers vary with the night's
+  throttling, too.
+- Not settled: the critical path. The report's medians take first-attempt runs only, and every
+  warm incumbent run of the probe needed a rerun (7, all dependency downloads; Mammoth 6, 5 of
+  them dependency downloads). So `probe-084 main` has no incumbent values, and Mammoth only 2
+  (main-05, main-08). The scored campaign's final medians for main events: critical path
+  1071 s Mammoth against 1035 s incumbent, cache 941 s against 859 s.
+- Small sample: 6 warm events on one stretch of commits, during a night with many Maven Central
+  and plugin-portal failures.
+
+### `TestPublishedPoms` hangs on Maven Central errors
+
+Prototype run 47588759044 (probe main-09), attempt 1: in `CI Code Checks et al`, the build tools
+integration tests resolved the published poms against Maven Central. From 00:42Z, each of 21
+resolutions failed with `HttpResponseException at TestPublishedPoms.java:132` after 1 to 8
+minutes, until the job's 60-minute timeout cancelled it at 01:38Z. The step usually takes about
+3 minutes. The log has no URL or status code, so no pattern matched and the controller stopped.
+The reference's run of that event failed on the Develocity plugin in `CI intTest` at the same
+time. Attempt 2 (manual, 07:45Z) passed code checks and failed `CI intTest integrations` on a
+known pattern; attempt 3 succeeded.
+
+Since this entry's commit, `HttpResponseException at TestPublishedPoms.java:<line>` is an
+infrastructure pattern that counts as a dependency download, and `failure_cause_overrides` sets
+the cause of attempt 1. Such a rerun still costs the hour until the timeout.
+
 ## Mammoth's timestamp GC keeps the build cache bounded (observed, 2026-11-29 to 12-02)
 
 The prototype runs Mammoth 0.6.0 with shortened GC settings in `.github/mammoth-gradle.yml`, so

@@ -576,6 +576,23 @@ class TestClassify(unittest.TestCase):
         without_wget = "".join(line for line in log.splitlines(keepends=True) if "wget" not in line)
         self.assertEqual(classify.classify("failure", classify.extract(without_wget, patterns), patterns), "unknown")
 
+    def test_published_pom_http_errors_are_a_dependency_download(self):
+        # prototype run 47588759044 attempt 1, code checks: every TestPublishedPoms resolution got an
+        # HTTP error from Maven Central after minutes, until the job's timeout cancelled it
+        log = (
+            "2026-12-06T01:34:31.1810410Z TestPublishedPoms > checkMainPom(String) > [22] \"nessie-versioned-storage-inmemory\" FAILED\n"
+            "2026-12-06T01:34:31.1811805Z     org.eclipse.aether.resolution.DependencyResolutionException at TestPublishedPoms.java:132\n"
+            "2026-12-06T01:34:31.1814792Z                         Caused by: org.eclipse.aether.transfer.ArtifactTransferException at TestPublishedPoms.java:132\n"
+            "2026-12-06T01:34:31.1815323Z                             Caused by: org.apache.http.client.HttpResponseException at TestPublishedPoms.java:132\n"
+            "2026-12-06T01:38:12.1731728Z ##[error]The operation was canceled.\n"
+        )
+        profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
+        patterns = profile["controller"]["failure_patterns"]
+        extracted = classify.extract(log, patterns)
+        self.assertEqual(classify.classify("cancelled", extracted, patterns), "infrastructure")
+        dependency = profile["controller"]["dependency_failure_patterns"]
+        self.assertTrue(any(re.search(p, line) for p in dependency for line in extracted["infrastructure_lines"]))
+
     def test_site_asset_timeouts_and_flaky_tests_are_recognised(self):
         profile = json.loads((Path(__file__).resolve().parent.parent / "profiles/nessie.json").read_text())
         patterns = profile["controller"]["failure_patterns"]
