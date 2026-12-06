@@ -3,7 +3,8 @@
 The second project of the experiment: Mammoth 0.8.4 against the incumbent's delta caches, on a
 replay of recent `apache/polaris` history. Same controller, same procedure as
 [Nessie](../nessie/launch-plan.md); what Nessie taught is in
-[polaris-carry-over.md](../polaris-carry-over.md).
+[polaris-carry-over.md](../polaris-carry-over.md); what the replay showed so far is in
+[observations.md](observations.md).
 
 Every step below that changes GitHub state needs explicit approval, batch by batch. Nothing here
 touches `apache/polaris` or any other upstream repository.
