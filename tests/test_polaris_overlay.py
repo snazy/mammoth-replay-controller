@@ -152,8 +152,12 @@ class TestPolarisOverlay(unittest.TestCase):
             uses = [s.get("uses") for s in self.jobs("reference")[name]["steps"]]
             self.assertIn(INCUMBENT[0], uses, name)
             self.assertIn(INCUMBENT[1], uses, name)
-        self.assertTrue((self.dirs["reference"] / ".github/actions/ci-incr-build-cache-prepare/action.yml").exists())
-        self.assertFalse((self.dirs["mammoth"] / ".github/actions/ci-incr-build-cache-prepare").exists())
+        # unused in the prototype, but Polaris's LICENSE lists them (checkCopiedCodeMentionsExist)
+        for v in PROFILE["variants"]:
+            for action in INCUMBENT:
+                self.assertTrue((self.dirs[v] / action.removeprefix("$/") / "action.yml").exists(), f"{v}: {action}")
+        mammoth_uses = {s.get("uses") for job in self.jobs("mammoth").values() for s in job["steps"]}
+        self.assertFalse(mammoth_uses & set(INCUMBENT))
 
     def test_cache_step_names_match_profile(self):
         for v, names in PROFILE["controller"]["cache_steps"].items():

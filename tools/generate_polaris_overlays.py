@@ -4,7 +4,9 @@ Usage: python3 -m tools.generate_polaris_overlays <polaris-checkout>
 
 Writes overlays/polaris/common/patches/01-ci.patch (push/PR triggers, only the jobs that use the
 Gradle cache, no non-Gradle network steps in build-checks, telemetry, job timeouts) and
-overlays/polaris/mammoth/patches/01-ci.patch (Mammoth replaces the incumbent cache actions).
+overlays/polaris/mammoth/patches/01-ci.patch (Mammoth replaces the incumbent cache actions in the
+workflow; the unused action files stay, since Polaris's LICENSE lists them and
+checkCopiedCodeMentionsExist fails for listed files that don't exist).
 The patches are the reviewed artifacts; this script documents and reproduces them.
 """
 
@@ -160,10 +162,6 @@ def main(argv: list[str]) -> int:
     upstream_ci = git(upstream, "show", f"{rev}:{ci_path}")
     common_ci = finish(common(upstream_ci))
     mammoth_ci = finish(mammoth(common_ci))
-    incumbent_actions = {}
-    for action in ("ci-incr-build-cache-prepare", "ci-incr-build-cache-save"):
-        rel = f".github/actions/{action}/action.yml"
-        incumbent_actions[rel] = git(upstream, "show", f"{rev}:{rel}")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         git(work, "init", "-q", "-b", "main")
@@ -171,12 +169,7 @@ def main(argv: list[str]) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         git(work, "init", "-q", "-b", "main")
-        write_patch(
-            work,
-            {ci_path: common_ci, **incumbent_actions},
-            {ci_path: mammoth_ci, **{k: None for k in incumbent_actions}},
-            ROOT / "overlays/polaris/mammoth/patches/01-ci.patch",
-        )
+        write_patch(work, {ci_path: common_ci}, {ci_path: mammoth_ci}, ROOT / "overlays/polaris/mammoth/patches/01-ci.patch")
     print("wrote overlays/polaris/{common,mammoth}/patches/01-ci.patch")
     return 0
 
