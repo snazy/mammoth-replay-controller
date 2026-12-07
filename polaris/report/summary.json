@@ -33,8 +33,8 @@
       },
       "success_total_exec_s": {
         "reference": {
-          "n": 6,
-          "median": 1822.5
+          "n": 7,
+          "median": 1841.0
         },
         "mammoth": {
           "n": 7,
@@ -43,8 +43,8 @@
       },
       "success_critical_path_s": {
         "reference": {
-          "n": 6,
-          "median": 688.0
+          "n": 7,
+          "median": 735.0
         },
         "mammoth": {
           "n": 7,
@@ -53,8 +53,8 @@
       },
       "success_cache_s": {
         "reference": {
-          "n": 6,
-          "median": 240.5
+          "n": 7,
+          "median": 242.0
         },
         "mammoth": {
           "n": 7,
@@ -128,19 +128,21 @@
   "reruns": {
     "reference": {
       "runs": 10,
-      "runs_with_reruns": 0,
-      "runs_not_succeeded": 1,
-      "reruns": 0,
-      "reruns_controller": 0,
+      "runs_with_reruns": 1,
+      "runs_not_succeeded": 0,
+      "reruns": 1,
+      "reruns_controller": 1,
       "reruns_manual": 0,
-      "rerun_exec_s": 0.0,
+      "rerun_exec_s": 294.0,
       "failed_exec_s": 67.0,
-      "reruns_by_cause": {},
+      "reruns_by_cause": {
+        "dependency-download": 1
+      },
       "failed_exec_s_by_cause": {
         "dependency-download": 67.0
       },
-      "rerun_wait_s": null,
-      "delay_to_success_s": null
+      "rerun_wait_s": 1414.0,
+      "delay_to_success_s": 2357.0
     },
     "mammoth": {
       "runs": 10,
@@ -163,16 +165,16 @@
   ],
   "job_pairs": {
     "main": {
-      "pairs": 54,
+      "pairs": 56,
       "net_s": {
-        "reference": 18855.0,
-        "mammoth": 15602.0,
-        "ratio": 0.8274728188809335
+        "reference": 19144.0,
+        "mammoth": 15801.0,
+        "ratio": 0.8253760969494358
       },
       "cache_s": {
-        "reference": 1639.0,
-        "mammoth": 2448.0,
-        "ratio": 1.4935936546674802
+        "reference": 1752.0,
+        "mammoth": 2577.0,
+        "ratio": 1.470890410958904
       }
     }
   },
