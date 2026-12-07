@@ -99,8 +99,18 @@ against 875 s (medians).
   copies over each other wouldn't be consistent either. So a later job finds a dependency's file
   without its resolution entry and checks it against the repository (a HEAD request), which can
   fail during throttling: the incumbent's failing jobs typically stopped at the first plugin's
-  check. This is the likely mechanism, not confirmed with a `--info` run. Mammoth restores
-  metadata per directory, together with the files, so it hit such checks less often.
+  check. Mammoth restores metadata per directory, together with the files, so it hit such checks
+  less often.
+- **The build scans confirm it.** In the warm event `probe-084/main-02`, the first build of the
+  Code Checks job (`spotlessCheck compileAll`) made 6,257 requests in the incumbent
+  ([scan](https://scans.gradle.com/s/ewlwlxdxbnh2e/performance/network-activity)): 6,192 HEAD
+  requests for `.pom`, `.jar` and `.module` files plus GETs of their `.sha1` files, no
+  `maven-metadata.xml`. That is Gradle verifying files it already has locally but has no
+  resolution entry for. Mammoth's build
+  ([scan](https://scans.gradle.com/s/n6suhbdxjmnmg/performance/network-activity)) made 3 GET
+  requests, for the dependency the commit had updated (`agrona` 2.7.0). That build took
+  2m 13s against 4m 37s, configuration 41 s against 2m 53s. The Polaris replay shows the same
+  pattern (6,347 against 3 requests).
 - **Mammoth keeps what failed runs downloaded.** Its Store Cache job also runs after failed builds
   and aggregates their deltas, so a rerun or the next event doesn't download the same things again.
   The incumbent saves only after all jobs succeeded.

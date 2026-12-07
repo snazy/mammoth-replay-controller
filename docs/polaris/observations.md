@@ -4,6 +4,35 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Incumbent: warm builds revalidate their dependencies over the network (observed, 2026-12-07)
+
+The build scans of `build-checks` in `scored/main-06` (reference
+[run 47789770411](https://github.com/snazy/polaris-mammoth-reference/actions/runs/47789770411),
+prototype [run 47789774892](https://github.com/snazy/polaris-mammoth-prototype/actions/runs/47789774892)),
+both warm:
+
+| `build-checks` | reference (incumbent) | prototype (Mammoth) |
+| --- | --- | --- |
+| Scan | [nww2wtdhxupda](https://scans.gradle.com/s/nww2wtdhxupda/performance/network-activity) | [dmml25cl3j4yo](https://scans.gradle.com/s/dmml25cl3j4yo/performance/network-activity) |
+| Network requests | 67 GET, 6280 HEAD | 3 GET (the updated `smallrye-common-annotation`) |
+| Dependency resolution | 94.5 s | 17.7 s |
+| Configuration | 136.5 s | 48.9 s |
+| Task execution | 363.1 s | 246.3 s |
+
+- HEAD requests download nothing; Gradle sends them to check files it already has against the
+  repository. The incumbent's restored Gradle home doesn't let Gradle trust its cached
+  dependencies; Mammoth's does, and fetched only what the commit changed.
+- Plugin and buildscript resolution happens during configuration, which explains part of the
+  configuration difference. Part of the task-execution difference is likely resolution during task
+  execution (compare `generateMetadataFileForMavenPublication`, 121–149 s in the reference's
+  `smoke/main-01`); task outcomes in the scans would show whether build-cache hits differ too.
+- **Why:** the HEAD requests go to `.pom`, `.jar` and `.module` files (the GETs are mostly their
+  `.sha1` files), none to `maven-metadata.xml`. So Gradle isn't checking for newer versions; it
+  verifies files it has locally but has no resolution entry (`modules-*/metadata-*`) for. A warm
+  Nessie incumbent build shows the same (6,192 HEAD requests, see the Nessie
+  [report](../nessie/report.md)).
+- One build per variant. **To check with the scored data:** whether every warm event shows this.
+
 ## Mammoth 0.8.5 workers skip their uploads (observed, 2026-12-06)
 
 In the first `scored/seed` (prototype
