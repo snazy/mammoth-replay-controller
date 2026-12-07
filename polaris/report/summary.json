@@ -3,62 +3,62 @@
     "main": {
       "total_exec_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 1467.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 1009.0
         }
       },
       "critical_path_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 431.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 329.0
         }
       },
       "cache_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 242.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 371.0
         }
       },
       "success_total_exec_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 1467.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 1009.0
         }
       },
       "success_critical_path_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 431.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 329.0
         }
       },
       "success_cache_s": {
         "reference": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 242.0
         },
         "mammoth": {
-          "n": 0,
-          "median": null
+          "n": 1,
+          "median": 371.0
         }
       }
     },
@@ -127,7 +127,7 @@
   },
   "reruns": {
     "reference": {
-      "runs": 3,
+      "runs": 4,
       "runs_with_reruns": 0,
       "runs_not_succeeded": 0,
       "reruns": 0,
@@ -141,7 +141,7 @@
       "delay_to_success_s": null
     },
     "mammoth": {
-      "runs": 3,
+      "runs": 4,
       "runs_with_reruns": 0,
       "runs_not_succeeded": 0,
       "reruns": 0,
@@ -159,6 +159,768 @@
     "reference",
     "mammoth"
   ],
-  "job_pairs": {},
-  "mammoth_phases": []
+  "job_pairs": {
+    "main": {
+      "pairs": 8,
+      "net_s": {
+        "reference": 1467.0,
+        "mammoth": 1009.0,
+        "ratio": 0.6877982276755283
+      },
+      "cache_s": {
+        "reference": 242.0,
+        "mammoth": 371.0,
+        "ratio": 1.5330578512396693
+      }
+    }
+  },
+  "mammoth_phases": [
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "preparation",
+      "attrs": "",
+      "n": 1,
+      "median_s": 54.87,
+      "max_s": 54.87
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base discovery and admission",
+      "attrs": "",
+      "n": 1,
+      "median_s": 44.374,
+      "max_s": 44.374
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependency-artifacts",
+      "n": 1,
+      "median_s": 23.175,
+      "max_s": 23.175
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "finalization",
+      "attrs": "",
+      "n": 1,
+      "median_s": 23.127,
+      "max_s": 23.127
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "observation capture and index construction",
+      "attrs": "",
+      "n": 1,
+      "median_s": 10.494,
+      "max_s": 10.494
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base publication",
+      "attrs": "",
+      "n": 1,
+      "median_s": 7.648,
+      "max_s": 7.648
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=wrapper-dists",
+      "n": 1,
+      "median_s": 4.076,
+      "max_s": 4.076
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "shared base validation",
+      "attrs": "",
+      "n": 1,
+      "median_s": 3.958,
+      "max_s": 3.958
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=transforms-metadata",
+      "n": 1,
+      "median_s": 3.775,
+      "max_s": 3.775
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=build-cache",
+      "n": 1,
+      "median_s": 3.468,
+      "max_s": 3.468
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "shared worker validation and merge",
+      "attrs": "",
+      "n": 1,
+      "median_s": 3.22,
+      "max_s": 3.22
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker install",
+      "attrs": "",
+      "n": 1,
+      "median_s": 2.786,
+      "max_s": 2.786
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=build-cache",
+      "n": 1,
+      "median_s": 2.24,
+      "max_s": 2.24
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=kotlin-dsl",
+      "n": 1,
+      "median_s": 2.0,
+      "max_s": 2.0
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependency-metadata",
+      "n": 1,
+      "median_s": 1.934,
+      "max_s": 1.934
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=build-checks",
+      "n": 1,
+      "median_s": 1.726,
+      "max_s": 1.726
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=dependency-metadata",
+      "n": 1,
+      "median_s": 1.546,
+      "max_s": 1.546
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker acceptance",
+      "attrs": "",
+      "n": 1,
+      "median_s": 1.224,
+      "max_s": 1.224
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker selected activity preparation",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.954,
+      "max_s": 0.954
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=groovy-dsl",
+      "n": 1,
+      "median_s": 0.938,
+      "max_s": 0.938
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=admin-tool-tests",
+      "n": 1,
+      "median_s": 0.903,
+      "max_s": 0.903
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=module-support",
+      "n": 1,
+      "median_s": 0.903,
+      "max_s": 0.903
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=quick-checks",
+      "n": 1,
+      "median_s": 0.899,
+      "max_s": 0.899
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=runtime-service-tests",
+      "n": 1,
+      "median_s": 0.899,
+      "max_s": 0.899
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=groovy-dsl",
+      "n": 1,
+      "median_s": 0.896,
+      "max_s": 0.896
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=runtime-service-int-tests",
+      "n": 1,
+      "median_s": 0.894,
+      "max_s": 0.894
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "incoming worker SDK restore",
+      "attrs": "worker=integration-tests",
+      "n": 1,
+      "median_s": 0.873,
+      "max_s": 0.873
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=module-support",
+      "n": 1,
+      "median_s": 0.767,
+      "max_s": 0.767
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "generation SDK restore",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.762,
+      "max_s": 0.762
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependencies-accessors",
+      "n": 1,
+      "median_s": 0.748,
+      "max_s": 0.748
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker snapshot adoption",
+      "attrs": "partition=dependency-metadata",
+      "n": 1,
+      "median_s": 0.743,
+      "max_s": 0.743
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "generation SDK save",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.728,
+      "max_s": 0.728
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base install",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.293,
+      "max_s": 0.293
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker discovery",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.273,
+      "max_s": 0.273
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker native validation and index construction",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.249,
+      "max_s": 0.249
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "required quiescence",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.057,
+      "max_s": 0.057
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "shared base install planning",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.032,
+      "max_s": 0.032
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "shared publication staging planning",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.021,
+      "max_s": 0.021
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "restore preconditions",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.014,
+      "max_s": 0.014
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "generation control admission",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.012,
+      "max_s": 0.012
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "install staging retirement",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.012,
+      "max_s": 0.012
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker staging publication",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.009,
+      "max_s": 0.009
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker merge retirement",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.005,
+      "max_s": 0.005
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "handoff creation",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.005,
+      "max_s": 0.005
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "cleanup and retirement",
+      "attrs": "",
+      "n": 4,
+      "median_s": 0.005,
+      "max_s": 1.203
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=dependency-metadata",
+      "n": 1,
+      "median_s": 0.005,
+      "max_s": 0.005
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "staging cleanup",
+      "attrs": "",
+      "n": 2,
+      "median_s": 0.0045000000000000005,
+      "max_s": 0.007
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "GC",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.003,
+      "max_s": 0.003
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=module-support",
+      "n": 1,
+      "median_s": 0.002,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=module-support",
+      "n": 1,
+      "median_s": 0.002,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=dependency-metadata",
+      "n": 1,
+      "median_s": 0.002,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=groovy-dsl",
+      "n": 1,
+      "median_s": 0.002,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=groovy-dsl",
+      "n": 1,
+      "median_s": 0.002,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=build-cache",
+      "n": 1,
+      "median_s": 0.001,
+      "max_s": 0.001
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=build-cache",
+      "n": 1,
+      "median_s": 0.001,
+      "max_s": 0.001
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition reuse planning",
+      "attrs": "",
+      "n": 1,
+      "median_s": 0.0,
+      "max_s": 0.0
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "preparation",
+      "attrs": "",
+      "n": 6,
+      "median_s": 42.042,
+      "max_s": 49.803
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base discovery and admission",
+      "attrs": "",
+      "n": 6,
+      "median_s": 41.385999999999996,
+      "max_s": 49.007
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependency-artifacts",
+      "n": 6,
+      "median_s": 22.097,
+      "max_s": 26.733
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=wrapper-dists",
+      "n": 6,
+      "median_s": 4.553000000000001,
+      "max_s": 6.653
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=transforms-metadata",
+      "n": 6,
+      "median_s": 4.2185,
+      "max_s": 4.422
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "finalization",
+      "attrs": "",
+      "n": 6,
+      "median_s": 3.1845,
+      "max_s": 12.938
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=build-cache",
+      "n": 6,
+      "median_s": 2.3905,
+      "max_s": 2.573
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=kotlin-dsl",
+      "n": 6,
+      "median_s": 2.209,
+      "max_s": 2.409
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependency-metadata",
+      "n": 6,
+      "median_s": 1.9849999999999999,
+      "max_s": 2.157
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "outgoing worker SDK save",
+      "attrs": "",
+      "n": 6,
+      "median_s": 1.441,
+      "max_s": 2.14
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "shared base validation",
+      "attrs": "",
+      "n": 6,
+      "median_s": 1.0190000000000001,
+      "max_s": 1.376
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=groovy-dsl",
+      "n": 6,
+      "median_s": 0.8985000000000001,
+      "max_s": 0.97
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "consumer quiescence",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.8905000000000001,
+      "max_s": 1.096
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=module-support",
+      "n": 6,
+      "median_s": 0.8805000000000001,
+      "max_s": 1.25
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base SDK restore",
+      "attrs": "partition=dependencies-accessors",
+      "n": 6,
+      "median_s": 0.876,
+      "max_s": 0.894
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "generation SDK restore",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.771,
+      "max_s": 0.814
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "base install",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.194,
+      "max_s": 0.45
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "worker package construction",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.1295,
+      "max_s": 3.542
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "observation capture and index construction",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.0865,
+      "max_s": 1.598
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "shared base install planning",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.022,
+      "max_s": 0.03
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "restore preconditions",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.013000000000000001,
+      "max_s": 0.021
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "generation control admission",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.007,
+      "max_s": 0.01
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "install staging retirement",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.0045000000000000005,
+      "max_s": 0.005
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "handoff creation",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.0035,
+      "max_s": 0.006
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "GC",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.002,
+      "max_s": 0.003
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "cleanup and retirement",
+      "attrs": "",
+      "n": 18,
+      "median_s": 0.0,
+      "max_s": 0.008
+    },
+    {
+      "variant": "mammoth",
+      "mode": "worker",
+      "phase": "worker package retirement",
+      "attrs": "",
+      "n": 6,
+      "median_s": 0.0,
+      "max_s": 0.002
+    }
+  ]
 }
