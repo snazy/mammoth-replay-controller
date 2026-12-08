@@ -4,6 +4,24 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth worker post step fails to unmount the Gradle home (observed, 2026-12-08)
+
+In `scored/main-11`'s first attempt (prototype
+[run 47959837256](https://github.com/snazy/polaris-mammoth-prototype/actions/runs/47959837256)),
+`Quick Checks` and `Admin Tool Tests` failed in Mammoth's worker post step:
+`Command failed: /usr/bin/sudo -n -- /usr/bin/umount -- /home/runner/.gradle` (`target is busy`).
+Both had already uploaded their deltas (`outgoing worker SDK save ... (confirmed)`), and the Store
+Gradle Cache job aggregated them; only the jobs' conclusions were failures. Likely a race with a
+process still using the mount; the next Mammoth release retries the unmount.
+
+- The controller paused (unknown failure); the failed jobs were rerun manually. The umount error
+  is now an infrastructure pattern, so the controller reruns such jobs itself.
+- **Bias:** the report takes a job's successful attempt. A rerun restores the generation the first
+  attempt's aggregator published, which already contains the event's deltas, so the rerun is a
+  little warmer than the first attempt was. Small for these jobs, in Mammoth's favour.
+- A job that fails for another reason and then also fails to unmount is rerun too instead of
+  pausing the controller, up to the rerun limit.
+
 ## Incumbent: warm builds revalidate their dependencies over the network (observed, 2026-12-07)
 
 The build scans of `build-checks` in `scored/main-06` (reference
