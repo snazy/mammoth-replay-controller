@@ -1,6 +1,6 @@
 # Replay status (polaris)
 
-As of 2026-12-08T19:07:27Z.
+As of 2026-12-08T19:22:19Z.
 Applied in all variants: 19 of 70 CI events. Current: `scored/main-16`.
 Next mutation not before 2026-12-08T19:37:22Z.
 Estimated end: 2026-12-15T02:07:22Z (without further reruns or pauses).
