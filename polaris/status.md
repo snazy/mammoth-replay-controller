@@ -1,6 +1,6 @@
 # Replay status (polaris)
 
-As of 2026-12-08T20:07:24Z.
+As of 2026-12-08T20:12:08Z.
 Applied in all variants: 20 of 70 CI events. Current: `scored/main-16`.
 Estimated end: 2026-12-15T02:22:20Z (without further reruns or pauses).
 
