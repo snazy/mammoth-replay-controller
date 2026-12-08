@@ -4,6 +4,32 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Mammoth: needless `groovy-dsl`, `module-support` and `wrapper-dists` changes (observed, 2026-12-08)
+
+Two Mammoth issues make every Gradle job report changes that aren't real; both are fixed after
+0.8.6 (see the "Unreleased" section of Mammoth's `CHANGELOG.md`):
+
+- **Init script differs per job.** The init script Mammoth installs contained the job's
+  invocation id and registration directory, so Gradle compiled it again in every job, and each
+  worker uploaded the new compiled classes. The aggregator published new `groovy-dsl` and
+  `module-support` partitions on every scored `main` event, and both grow by the same amount
+  each time (about 240 and 108 files per event, i.e. 40 and 18 per producer job):
+
+  | aggregator | `groovy-dsl` | `module-support` |
+  | --- | --- | --- |
+  | `scored/main-01` | 512 files, 1.8 MB | 235 files, 1.1 MB |
+  | `scored/main-11` | 2912 files, 10.1 MB | 1315 files, 6.4 MB |
+
+- **Wrapper download lock.** Every wrapper run touched `<distribution>.zip.lck`, so each worker
+  captured it as a changed `wrapper-dists` file (`captured=1 files/0 logical bytes`). The
+  aggregator still reused the partition.
+
+The cost is small: about 0.8 s per partition save in the aggregator, a few hundred KB per worker
+upload (about 230 KB in a quick-checks worker), and the two partitions growing by about 1.4 MB
+per event; the old compiled scripts are never used again, so presumably time-based cleanup
+removes them eventually. It biases the comparison slightly against Mammoth. The first run after upgrading saves
+`wrapper-dists` again because its partition definition changes.
+
 ## Mammoth worker post step fails to unmount the Gradle home (observed, 2026-12-08)
 
 In `scored/main-11`'s first attempt (prototype
