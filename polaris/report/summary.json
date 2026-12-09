@@ -3,62 +3,62 @@
     "main": {
       "total_exec_s": {
         "reference": {
-          "n": 17,
-          "median": 4321.0
+          "n": 18,
+          "median": 4358.0
         },
         "mammoth": {
-          "n": 17,
-          "median": 3341.0
+          "n": 18,
+          "median": 3623.0
         }
       },
       "critical_path_s": {
         "reference": {
-          "n": 17,
-          "median": 1636.0
+          "n": 18,
+          "median": 1650.0
         },
         "mammoth": {
-          "n": 17,
-          "median": 1499.0
+          "n": 18,
+          "median": 1550.5
         }
       },
       "cache_s": {
-        "reference": {
-          "n": 17,
-          "median": 262.0
-        },
-        "mammoth": {
-          "n": 17,
-          "median": 371.0
-        }
-      },
-      "success_total_exec_s": {
-        "reference": {
-          "n": 18,
-          "median": 3501.0
-        },
-        "mammoth": {
-          "n": 18,
-          "median": 2692.0
-        }
-      },
-      "success_critical_path_s": {
-        "reference": {
-          "n": 18,
-          "median": 1497.0
-        },
-        "mammoth": {
-          "n": 18,
-          "median": 1209.0
-        }
-      },
-      "success_cache_s": {
         "reference": {
           "n": 18,
           "median": 263.5
         },
         "mammoth": {
           "n": 18,
-          "median": 368.5
+          "median": 372.5
+        }
+      },
+      "success_total_exec_s": {
+        "reference": {
+          "n": 19,
+          "median": 4321.0
+        },
+        "mammoth": {
+          "n": 19,
+          "median": 3341.0
+        }
+      },
+      "success_critical_path_s": {
+        "reference": {
+          "n": 19,
+          "median": 1636.0
+        },
+        "mammoth": {
+          "n": 19,
+          "median": 1499.0
+        }
+      },
+      "success_cache_s": {
+        "reference": {
+          "n": 19,
+          "median": 265.0
+        },
+        "mammoth": {
+          "n": 19,
+          "median": 371.0
         }
       }
     },
@@ -127,7 +127,7 @@
   },
   "reruns": {
     "reference": {
-      "runs": 23,
+      "runs": 24,
       "runs_with_reruns": 1,
       "runs_not_succeeded": 0,
       "reruns": 1,
@@ -145,7 +145,7 @@
       "delay_to_success_s": 2357.0
     },
     "mammoth": {
-      "runs": 23,
+      "runs": 24,
       "runs_with_reruns": 1,
       "runs_not_succeeded": 0,
       "reruns": 1,
@@ -169,16 +169,16 @@
   ],
   "job_pairs": {
     "main": {
-      "pairs": 144,
+      "pairs": 152,
       "net_s": {
-        "reference": 70597.0,
-        "mammoth": 59094.0,
-        "ratio": 0.8370610649177727
+        "reference": 77663.0,
+        "mammoth": 65869.0,
+        "ratio": 0.8481387533317023
       },
       "cache_s": {
-        "reference": 5275.0,
-        "mammoth": 7284.0,
-        "ratio": 1.3808530805687205
+        "reference": 5752.0,
+        "mammoth": 7696.0,
+        "ratio": 1.3379694019471489
       }
     },
     "pr": {
@@ -201,8 +201,8 @@
       "mode": "aggregator",
       "phase": "preparation",
       "attrs": "",
-      "n": 18,
-      "median_s": 57.105000000000004,
+      "n": 19,
+      "median_s": 56.466,
       "max_s": 214.549
     },
     {
@@ -210,8 +210,8 @@
       "mode": "aggregator",
       "phase": "base discovery and admission",
       "attrs": "",
-      "n": 18,
-      "median_s": 46.808,
+      "n": 19,
+      "median_s": 46.656,
       "max_s": 206.662
     },
     {
@@ -219,8 +219,8 @@
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-artifacts",
-      "n": 18,
-      "median_s": 24.419,
+      "n": 19,
+      "median_s": 24.202,
       "max_s": 53.109
     },
     {
@@ -228,8 +228,8 @@
       "mode": "aggregator",
       "phase": "finalization",
       "attrs": "",
-      "n": 18,
-      "median_s": 20.2595,
+      "n": 19,
+      "median_s": 20.331,
       "max_s": 57.016
     },
     {
@@ -237,8 +237,8 @@
       "mode": "aggregator",
       "phase": "base SDK save",
       "attrs": "partition=dependency-artifacts",
-      "n": 3,
-      "median_s": 12.484,
+      "n": 4,
+      "median_s": 12.1385,
       "max_s": 13.371
     },
     {
@@ -246,8 +246,8 @@
       "mode": "aggregator",
       "phase": "base publication",
       "attrs": "",
-      "n": 18,
-      "median_s": 7.393,
+      "n": 19,
+      "median_s": 7.648,
       "max_s": 29.501
     },
     {
@@ -255,8 +255,8 @@
       "mode": "aggregator",
       "phase": "observation capture and index construction",
       "attrs": "",
-      "n": 18,
-      "median_s": 7.375,
+      "n": 19,
+      "median_s": 7.332,
       "max_s": 12.845
     },
     {
@@ -271,10 +271,19 @@
     {
       "variant": "mammoth",
       "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=transforms-metadata",
+      "n": 3,
+      "median_s": 3.947,
+      "max_s": 7.061
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=wrapper-dists",
-      "n": 18,
-      "median_s": 3.9175,
+      "n": 19,
+      "median_s": 3.91,
       "max_s": 4.94
     },
     {
@@ -282,26 +291,17 @@
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=transforms-metadata",
-      "n": 18,
-      "median_s": 3.7395,
+      "n": 19,
+      "median_s": 3.704,
       "max_s": 9.828
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "base SDK save",
-      "attrs": "partition=transforms-metadata",
-      "n": 2,
-      "median_s": 3.4939999999999998,
-      "max_s": 3.947
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "shared worker validation and merge",
       "attrs": "",
-      "n": 18,
-      "median_s": 3.072,
+      "n": 19,
+      "median_s": 3.083,
       "max_s": 32.211
     },
     {
@@ -309,8 +309,8 @@
       "mode": "aggregator",
       "phase": "shared base validation",
       "attrs": "",
-      "n": 18,
-      "median_s": 3.0655,
+      "n": 19,
+      "median_s": 3.058,
       "max_s": 6.582
     },
     {
@@ -318,26 +318,17 @@
       "mode": "aggregator",
       "phase": "base SDK save",
       "attrs": "partition=build-cache",
-      "n": 18,
-      "median_s": 2.844,
+      "n": 19,
+      "median_s": 2.836,
       "max_s": 4.257
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "base SDK save",
-      "attrs": "partition=kotlin-dsl",
-      "n": 3,
-      "median_s": 2.568,
-      "max_s": 3.008
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "worker install",
       "attrs": "",
-      "n": 18,
-      "median_s": 2.396,
+      "n": 19,
+      "median_s": 2.569,
       "max_s": 48.136
     },
     {
@@ -345,17 +336,26 @@
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=build-cache",
-      "n": 18,
-      "median_s": 2.298,
+      "n": 19,
+      "median_s": 2.284,
       "max_s": 5.396
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "base SDK save",
+      "attrs": "partition=kotlin-dsl",
+      "n": 4,
+      "median_s": 2.0315000000000003,
+      "max_s": 3.008
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=kotlin-dsl",
-      "n": 18,
-      "median_s": 1.972,
+      "n": 19,
+      "median_s": 1.944,
       "max_s": 175.618
     },
     {
@@ -363,8 +363,8 @@
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
-      "median_s": 1.9,
+      "n": 19,
+      "median_s": 1.866,
       "max_s": 2.414
     },
     {
@@ -372,8 +372,8 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=build-checks",
-      "n": 18,
-      "median_s": 1.745,
+      "n": 19,
+      "median_s": 1.764,
       "max_s": 10.099
     },
     {
@@ -381,8 +381,8 @@
       "mode": "aggregator",
       "phase": "base SDK save",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
-      "median_s": 1.4264999999999999,
+      "n": 19,
+      "median_s": 1.395,
       "max_s": 1.81
     },
     {
@@ -390,8 +390,8 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=runtime-service-int-tests",
-      "n": 18,
-      "median_s": 1.1325,
+      "n": 19,
+      "median_s": 1.173,
       "max_s": 9.257
     },
     {
@@ -399,8 +399,8 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=integration-tests",
-      "n": 18,
-      "median_s": 1.0445,
+      "n": 19,
+      "median_s": 1.108,
       "max_s": 12.556
     },
     {
@@ -408,35 +408,35 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=runtime-service-tests",
-      "n": 18,
-      "median_s": 0.977,
+      "n": 19,
+      "median_s": 1.055,
       "max_s": 12.949
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "worker acceptance",
-      "attrs": "",
-      "n": 18,
-      "median_s": 0.953,
-      "max_s": 4.436
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=groovy-dsl",
-      "n": 18,
-      "median_s": 0.952,
+      "n": 19,
+      "median_s": 0.951,
       "max_s": 1.507
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker acceptance",
+      "attrs": "",
+      "n": 19,
+      "median_s": 0.946,
+      "max_s": 4.436
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "base SDK save",
       "attrs": "partition=groovy-dsl",
-      "n": 18,
-      "median_s": 0.949,
+      "n": 19,
+      "median_s": 0.938,
       "max_s": 1.239
     },
     {
@@ -444,8 +444,8 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=quick-checks",
-      "n": 18,
-      "median_s": 0.9095,
+      "n": 19,
+      "median_s": 0.899,
       "max_s": 9.669
     },
     {
@@ -453,8 +453,8 @@
       "mode": "aggregator",
       "phase": "base SDK save",
       "attrs": "partition=module-support",
-      "n": 18,
-      "median_s": 0.8935,
+      "n": 19,
+      "median_s": 0.884,
       "max_s": 1.272
     },
     {
@@ -462,8 +462,8 @@
       "mode": "aggregator",
       "phase": "incoming worker SDK restore",
       "attrs": "worker=admin-tool-tests",
-      "n": 18,
-      "median_s": 0.854,
+      "n": 19,
+      "median_s": 0.864,
       "max_s": 9.281
     },
     {
@@ -471,8 +471,8 @@
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=module-support",
-      "n": 18,
-      "median_s": 0.7885,
+      "n": 19,
+      "median_s": 0.767,
       "max_s": 1.08
     },
     {
@@ -480,35 +480,35 @@
       "mode": "aggregator",
       "phase": "generation SDK restore",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.7475,
-      "max_s": 1.0
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "worker selected activity preparation",
-      "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.742,
-      "max_s": 3.888
+      "max_s": 1.0
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "generation SDK save",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.7024999999999999,
+      "n": 19,
+      "median_s": 0.695,
       "max_s": 0.958
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "worker selected activity preparation",
+      "attrs": "",
+      "n": 19,
+      "median_s": 0.68,
+      "max_s": 3.888
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "base SDK restore",
       "attrs": "partition=dependencies-accessors",
-      "n": 18,
-      "median_s": 0.6055,
+      "n": 19,
+      "median_s": 0.541,
       "max_s": 0.901
     },
     {
@@ -516,8 +516,8 @@
       "mode": "aggregator",
       "phase": "worker snapshot adoption",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
-      "median_s": 0.46799999999999997,
+      "n": 19,
+      "median_s": 0.476,
       "max_s": 0.866
     },
     {
@@ -525,8 +525,8 @@
       "mode": "aggregator",
       "phase": "base install",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.2885,
+      "n": 19,
+      "median_s": 0.284,
       "max_s": 1.877
     },
     {
@@ -534,8 +534,8 @@
       "mode": "aggregator",
       "phase": "worker discovery",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.267,
+      "n": 19,
+      "median_s": 0.262,
       "max_s": 0.319
     },
     {
@@ -543,8 +543,8 @@
       "mode": "aggregator",
       "phase": "worker native validation and index construction",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.23249999999999998,
+      "n": 19,
+      "median_s": 0.235,
       "max_s": 0.531
     },
     {
@@ -552,8 +552,8 @@
       "mode": "aggregator",
       "phase": "required quiescence",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.033,
+      "n": 19,
+      "median_s": 0.032,
       "max_s": 0.057
     },
     {
@@ -561,8 +561,8 @@
       "mode": "aggregator",
       "phase": "shared base install planning",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.0245,
+      "n": 19,
+      "median_s": 0.023,
       "max_s": 0.3
     },
     {
@@ -570,7 +570,7 @@
       "mode": "aggregator",
       "phase": "restore preconditions",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.014,
       "max_s": 0.02
     },
@@ -579,8 +579,8 @@
       "mode": "aggregator",
       "phase": "shared publication staging planning",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.0135,
+      "n": 19,
+      "median_s": 0.014,
       "max_s": 0.029
     },
     {
@@ -588,7 +588,7 @@
       "mode": "aggregator",
       "phase": "install staging retirement",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.009,
       "max_s": 1.661
     },
@@ -597,8 +597,8 @@
       "mode": "aggregator",
       "phase": "generation control admission",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.0075,
+      "n": 19,
+      "median_s": 0.007,
       "max_s": 0.013
     },
     {
@@ -606,7 +606,7 @@
       "mode": "aggregator",
       "phase": "worker staging publication",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.006,
       "max_s": 0.009
     },
@@ -615,61 +615,70 @@
       "mode": "aggregator",
       "phase": "worker merge retirement",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.004,
       "max_s": 0.008
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
-      "phase": "handoff creation",
-      "attrs": "",
-      "n": 18,
-      "median_s": 0.0035,
-      "max_s": 0.005
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
       "phase": "cleanup and retirement",
       "attrs": "",
-      "n": 72,
+      "n": 76,
       "median_s": 0.0035,
       "max_s": 1.977
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
+      "phase": "handoff creation",
+      "attrs": "",
+      "n": 19,
+      "median_s": 0.003,
+      "max_s": 0.005
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
       "phase": "partition staging",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
+      "n": 19,
       "median_s": 0.003,
       "max_s": 0.016
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
-      "phase": "source return",
-      "attrs": "partition=kotlin-dsl",
-      "n": 3,
-      "median_s": 0.003,
-      "max_s": 0.003
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
       "phase": "staging cleanup",
       "attrs": "",
-      "n": 36,
+      "n": 38,
       "median_s": 0.0025,
       "max_s": 0.011
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=kotlin-dsl",
+      "n": 4,
+      "median_s": 0.0025,
+      "max_s": 0.003
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=kotlin-dsl",
+      "n": 4,
+      "median_s": 0.0025,
+      "max_s": 0.003
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
       "phase": "GC",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.002,
       "max_s": 4.605
     },
@@ -678,7 +687,7 @@
       "mode": "aggregator",
       "phase": "partition staging",
       "attrs": "partition=dependency-artifacts",
-      "n": 3,
+      "n": 4,
       "median_s": 0.002,
       "max_s": 0.002
     },
@@ -687,7 +696,7 @@
       "mode": "aggregator",
       "phase": "source return",
       "attrs": "partition=dependency-artifacts",
-      "n": 3,
+      "n": 4,
       "median_s": 0.002,
       "max_s": 0.002
     },
@@ -695,53 +704,17 @@
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "partition staging",
-      "attrs": "partition=kotlin-dsl",
-      "n": 3,
-      "median_s": 0.002,
-      "max_s": 0.003
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "partition staging",
       "attrs": "partition=module-support",
-      "n": 18,
-      "median_s": 0.0015,
+      "n": 19,
+      "median_s": 0.001,
       "max_s": 0.004
     },
     {
       "variant": "mammoth",
       "mode": "aggregator",
       "phase": "source return",
-      "attrs": "partition=groovy-dsl",
-      "n": 18,
-      "median_s": 0.0015,
-      "max_s": 0.002
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "partition staging",
-      "attrs": "partition=transforms-metadata",
-      "n": 2,
-      "median_s": 0.0015,
-      "max_s": 0.002
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "source return",
-      "attrs": "partition=transforms-metadata",
-      "n": 2,
-      "median_s": 0.0015,
-      "max_s": 0.002
-    },
-    {
-      "variant": "mammoth",
-      "mode": "aggregator",
-      "phase": "source return",
       "attrs": "partition=module-support",
-      "n": 18,
+      "n": 19,
       "median_s": 0.001,
       "max_s": 0.002
     },
@@ -750,7 +723,7 @@
       "mode": "aggregator",
       "phase": "source return",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
+      "n": 19,
       "median_s": 0.001,
       "max_s": 0.003
     },
@@ -759,7 +732,16 @@
       "mode": "aggregator",
       "phase": "partition staging",
       "attrs": "partition=groovy-dsl",
-      "n": 18,
+      "n": 19,
+      "median_s": 0.001,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=groovy-dsl",
+      "n": 19,
       "median_s": 0.001,
       "max_s": 0.002
     },
@@ -768,7 +750,7 @@
       "mode": "aggregator",
       "phase": "partition staging",
       "attrs": "partition=build-cache",
-      "n": 18,
+      "n": 19,
       "median_s": 0.001,
       "max_s": 0.004
     },
@@ -777,7 +759,25 @@
       "mode": "aggregator",
       "phase": "source return",
       "attrs": "partition=build-cache",
-      "n": 18,
+      "n": 19,
+      "median_s": 0.001,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "partition staging",
+      "attrs": "partition=transforms-metadata",
+      "n": 3,
+      "median_s": 0.001,
+      "max_s": 0.002
+    },
+    {
+      "variant": "mammoth",
+      "mode": "aggregator",
+      "phase": "source return",
+      "attrs": "partition=transforms-metadata",
+      "n": 3,
       "median_s": 0.001,
       "max_s": 0.002
     },
@@ -804,7 +804,7 @@
       "mode": "aggregator",
       "phase": "partition reuse planning",
       "attrs": "",
-      "n": 18,
+      "n": 19,
       "median_s": 0.0,
       "max_s": 0.0
     },
@@ -1002,7 +1002,7 @@
       "mode": "worker",
       "phase": "preparation",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 38.4955,
       "max_s": 72.261
     },
@@ -1011,7 +1011,7 @@
       "mode": "worker",
       "phase": "base discovery and admission",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 37.753,
       "max_s": 71.707
     },
@@ -1020,7 +1020,7 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-artifacts",
-      "n": 106,
+      "n": 112,
       "median_s": 22.3305,
       "max_s": 49.875
     },
@@ -1029,8 +1029,8 @@
       "mode": "worker",
       "phase": "finalization",
       "attrs": "",
-      "n": 106,
-      "median_s": 3.468,
+      "n": 112,
+      "median_s": 3.5725,
       "max_s": 52.22
     },
     {
@@ -1038,8 +1038,8 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=wrapper-dists",
-      "n": 106,
-      "median_s": 3.3994999999999997,
+      "n": 112,
+      "median_s": 3.409,
       "max_s": 7.501
     },
     {
@@ -1047,8 +1047,8 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=transforms-metadata",
-      "n": 106,
-      "median_s": 3.1630000000000003,
+      "n": 112,
+      "median_s": 3.1790000000000003,
       "max_s": 11.779
     },
     {
@@ -1056,8 +1056,8 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=build-cache",
-      "n": 106,
-      "median_s": 2.3165,
+      "n": 112,
+      "median_s": 2.3905,
       "max_s": 6.779
     },
     {
@@ -1065,7 +1065,7 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-metadata",
-      "n": 106,
+      "n": 112,
       "median_s": 1.572,
       "max_s": 4.625
     },
@@ -1074,7 +1074,7 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=kotlin-dsl",
-      "n": 106,
+      "n": 112,
       "median_s": 1.4304999999999999,
       "max_s": 8.102
     },
@@ -1083,8 +1083,8 @@
       "mode": "worker",
       "phase": "outgoing worker SDK save",
       "attrs": "",
-      "n": 106,
-      "median_s": 1.3435000000000001,
+      "n": 112,
+      "median_s": 1.3695,
       "max_s": 5.831
     },
     {
@@ -1092,8 +1092,8 @@
       "mode": "worker",
       "phase": "consumer quiescence",
       "attrs": "",
-      "n": 106,
-      "median_s": 0.882,
+      "n": 112,
+      "median_s": 0.8895,
       "max_s": 3.585
     },
     {
@@ -1101,16 +1101,16 @@
       "mode": "worker",
       "phase": "shared base validation",
       "attrs": "",
-      "n": 106,
-      "median_s": 0.848,
-      "max_s": 1.452
+      "n": 112,
+      "median_s": 0.8545,
+      "max_s": 1.457
     },
     {
       "variant": "mammoth",
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=groovy-dsl",
-      "n": 106,
+      "n": 112,
       "median_s": 0.745,
       "max_s": 1.79
     },
@@ -1119,7 +1119,7 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=module-support",
-      "n": 106,
+      "n": 112,
       "median_s": 0.617,
       "max_s": 1.252
     },
@@ -1128,7 +1128,7 @@
       "mode": "worker",
       "phase": "generation SDK restore",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.511,
       "max_s": 1.024
     },
@@ -1137,7 +1137,7 @@
       "mode": "worker",
       "phase": "base SDK restore",
       "attrs": "partition=dependencies-accessors",
-      "n": 106,
+      "n": 112,
       "median_s": 0.482,
       "max_s": 1.142
     },
@@ -1146,8 +1146,8 @@
       "mode": "worker",
       "phase": "worker package construction",
       "attrs": "",
-      "n": 106,
-      "median_s": 0.2615,
+      "n": 112,
+      "median_s": 0.3715,
       "max_s": 38.136
     },
     {
@@ -1155,8 +1155,8 @@
       "mode": "worker",
       "phase": "observation capture and index construction",
       "attrs": "",
-      "n": 106,
-      "median_s": 0.1525,
+      "n": 112,
+      "median_s": 0.175,
       "max_s": 11.26
     },
     {
@@ -1164,7 +1164,7 @@
       "mode": "worker",
       "phase": "base install",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.1005,
       "max_s": 0.456
     },
@@ -1173,8 +1173,8 @@
       "mode": "worker",
       "phase": "shared base install planning",
       "attrs": "",
-      "n": 106,
-      "median_s": 0.0215,
+      "n": 112,
+      "median_s": 0.022,
       "max_s": 0.05
     },
     {
@@ -1182,7 +1182,7 @@
       "mode": "worker",
       "phase": "restore preconditions",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.013,
       "max_s": 0.034
     },
@@ -1191,7 +1191,7 @@
       "mode": "worker",
       "phase": "generation control admission",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.007,
       "max_s": 0.027
     },
@@ -1200,7 +1200,7 @@
       "mode": "worker",
       "phase": "install staging retirement",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.004,
       "max_s": 0.006
     },
@@ -1209,7 +1209,7 @@
       "mode": "worker",
       "phase": "handoff creation",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.004,
       "max_s": 0.017
     },
@@ -1218,7 +1218,7 @@
       "mode": "worker",
       "phase": "GC",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.003,
       "max_s": 14.835
     },
@@ -1227,7 +1227,7 @@
       "mode": "worker",
       "phase": "cleanup and retirement",
       "attrs": "",
-      "n": 318,
+      "n": 336,
       "median_s": 0.0,
       "max_s": 0.167
     },
@@ -1236,7 +1236,7 @@
       "mode": "worker",
       "phase": "worker package retirement",
       "attrs": "",
-      "n": 106,
+      "n": 112,
       "median_s": 0.0,
       "max_s": 0.095
     }
