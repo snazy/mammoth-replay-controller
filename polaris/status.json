@@ -1,18 +1,56 @@
 {
  "applied_events": 27,
- "at": "2026-12-09T21:07:20Z",
+ "at": "2026-12-09T21:22:24Z",
  "current": "scored/pr-23",
- "eta": "2026-12-15T03:37:28Z",
+ "eta": "2026-12-15T03:52:24Z",
  "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": "2026-12-09T21:07:28Z",
- "notes": [],
+ "notes": [
+  "create_ref reference scored/pr-23 done",
+  "create_pr reference scored/pr-23 done",
+  "create_ref mammoth scored/pr-23 done",
+  "create_pr mammoth scored/pr-23 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/pr-23",
+   "ref": "heads/replay/scored/pr-23",
+   "repo": "snazy/polaris-mammoth-reference",
+   "sha": "a64082bb96e1e52a41ecb4d6af6bf6946b5ec24c",
+   "type": "create_ref",
+   "variant": "reference"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-23",
+   "head": "replay/scored/pr-23",
+   "repo": "snazy/polaris-mammoth-reference",
+   "title": "Persistence: DynamoDB (atomic) grant records (PR 6210)",
+   "type": "create_pr",
+   "variant": "reference"
+  },
+  {
+   "event": "scored/pr-23",
+   "ref": "heads/replay/scored/pr-23",
+   "repo": "snazy/polaris-mammoth-prototype",
+   "sha": "3f3a1172e325e7cf50c81e2fb92184e7455102ad",
+   "type": "create_ref",
+   "variant": "mammoth"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-23",
+   "head": "replay/scored/pr-23",
+   "repo": "snazy/polaris-mammoth-prototype",
+   "title": "Persistence: DynamoDB (atomic) grant records (PR 6210)",
+   "type": "create_pr",
+   "variant": "mammoth"
+  }
+ ],
  "profile": "polaris",
  "total_events": 70,
- "waiting": [
-  "scored/pr-23: not before 2026-12-09T21:07:28Z"
- ]
+ "waiting": []
 }
