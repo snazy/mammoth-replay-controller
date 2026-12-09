@@ -1,18 +1,56 @@
 {
  "applied_events": 25,
- "at": "2026-12-09T14:52:17Z",
+ "at": "2026-12-09T15:07:19Z",
  "current": "scored/pr-22",
- "eta": "2026-12-15T03:22:19Z",
+ "eta": "2026-12-15T03:37:19Z",
  "eta_after_gate": null,
  "exceptions": [],
  "finished": false,
  "not_before": "2026-12-09T14:52:19Z",
- "notes": [],
+ "notes": [
+  "create_ref reference scored/pr-22 done",
+  "create_pr reference scored/pr-22 done",
+  "create_ref mammoth scored/pr-22 done",
+  "create_pr mammoth scored/pr-22 done"
+ ],
  "paused": false,
- "planned_actions": [],
+ "planned_actions": [
+  {
+   "event": "scored/pr-22",
+   "ref": "heads/replay/scored/pr-22",
+   "repo": "snazy/polaris-mammoth-reference",
+   "sha": "463c3ac02ca5cd18d8923d74eae644d23a68127b",
+   "type": "create_ref",
+   "variant": "reference"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-22",
+   "head": "replay/scored/pr-22",
+   "repo": "snazy/polaris-mammoth-reference",
+   "title": "Update dependency io.quarkus.platform:quarkus-bom to v3.40.2 (PR 6291)",
+   "type": "create_pr",
+   "variant": "reference"
+  },
+  {
+   "event": "scored/pr-22",
+   "ref": "heads/replay/scored/pr-22",
+   "repo": "snazy/polaris-mammoth-prototype",
+   "sha": "f5c751a610981d93dfeb497cc800c3cd8e786d52",
+   "type": "create_ref",
+   "variant": "mammoth"
+  },
+  {
+   "base": "main",
+   "event": "scored/pr-22",
+   "head": "replay/scored/pr-22",
+   "repo": "snazy/polaris-mammoth-prototype",
+   "title": "Update dependency io.quarkus.platform:quarkus-bom to v3.40.2 (PR 6291)",
+   "type": "create_pr",
+   "variant": "mammoth"
+  }
+ ],
  "profile": "polaris",
  "total_events": 70,
- "waiting": [
-  "scored/pr-22: not before 2026-12-09T14:52:19Z"
- ]
+ "waiting": []
 }
