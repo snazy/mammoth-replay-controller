@@ -1,11 +1,10 @@
 # Replay status (polaris)
 
-As of 2026-12-11T01:22:24Z.
-Applied in all variants: 36 of 70 CI events. Current: `scored/main-31`.
-Next mutation not before 2026-12-11T01:22:24Z.
+As of 2026-12-11T01:37:19Z.
+Applied in all variants: 37 of 70 CI events. Current: `scored/main-31`.
 Estimated end: 2026-12-15T04:52:24Z (without further reruns or pauses).
 
-## This tick
+## Waiting
 
-- update_ref mammoth scored/main-31 done
-- update_ref reference scored/main-31 done
+- reference: run 48689612329 attempt 1 in_progress
+- mammoth: run 48689609557 attempt 1 in_progress
