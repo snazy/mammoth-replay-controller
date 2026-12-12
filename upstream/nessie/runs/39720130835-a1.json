@@ -1,0 +1,1496 @@
+{
+ "schema": 1,
+ "collector_version": 2,
+ "collected_at": "2026-12-12T11:44:18Z",
+ "repo": "projectnessie/nessie",
+ "run_id": 39720130835,
+ "attempt": 1,
+ "pull_requests": [],
+ "run": {
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-10-22T04:02:26Z",
+  "updated_at": "2026-10-22T04:30:09Z",
+  "run_started_at": "2026-10-22T04:02:26Z",
+  "run_attempt": 1,
+  "html_url": "https://github.com/projectnessie/nessie/actions/runs/39720130835",
+  "head_sha": "8ff87906e562e34d1d93377e310a4a9689c382f9",
+  "head_branch": "renovate/org.mariadb.jdbc-mariadb-java-client-4.x"
+ },
+ "jobs": [
+  {
+   "api_id": 119631439759,
+   "name": "CI intTest versioned/stores",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:30:08Z",
+   "runner_name": "GitHub Actions 1000217166",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:31Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:31Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:35Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:35Z",
+     "completed_at": "2026-10-22T04:02:36Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:36Z",
+     "completed_at": "2026-10-22T04:03:58Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest versioned/stores",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-10-22T04:03:58Z",
+     "completed_at": "2026-10-22T04:29:57Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:29:57Z",
+     "completed_at": "2026-10-22T04:30:04Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:30:04Z",
+     "completed_at": "2026-10-22T04:30:04Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:30:04Z",
+     "completed_at": "2026-10-22T04:30:04Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:30:04Z",
+     "completed_at": "2026-10-22T04:30:05Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:30:05Z",
+     "completed_at": "2026-10-22T04:30:05Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:30:05Z",
+     "completed_at": "2026-10-22T04:30:05Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/5ggb4igao37xq",
+     "https://gradle.com/s/bqxtaicem5pam",
+     "https://gradle.com/s/t62b5ysfh27gk"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "ITMySQLBackendFactory > productionLike() FAILED",
+     "ITMySQLBackendFactory > backendTestFactory() FAILED",
+     "ITMySQLBackendFactory > incompatibleTableSchema() FAILED",
+     "ITMySQLPersist > CommitLogicTests > noCommonAncestor() FAILED",
+     "ITMySQLPersist > CommitLogicTests > fetchCommits() FAILED",
+     "ITMySQLPersist > CommitLogicTests > commitLog() FAILED",
+     "ITMySQLPersist > CommitLogicTests > commonAncestor() FAILED",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [1] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@5a93ddcd, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@3828e814, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [2] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@176a48f9, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@fc69e53, diff = ",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [3] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@461b8155, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@6768399d, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [4] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@674e1c07, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@2fc4f8bc, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [5] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@2bc23f3c, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@5d7445d, diff = ",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [6] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@7c8ff6b9, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@7a9ed363, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [7] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@6a0c13dc, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@39288297, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [8] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@42f9c5cf, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@666a61a7, diff =",
+     "ITMySQLPersist > CommitLogicTests > diff(Builder, Builder, List, Predicate) > [9] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@21f4a752, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@3f528af3, diff =",
+     "ITMySQLPersist > CommitLogicTests > commitWithModifiedCommittedValue() FAILED",
+     "ITMySQLPersist > CommitLogicTests > fetchCommit() FAILED",
+     "ITMySQLPersist > CommitLogicTests > identifyReferencedAndUnreferencedHeads(int, int) > [1] numBranches = 5, numCommits = 5 FAILED",
+     "ITMySQLPersist > CommitLogicTests > identifyReferencedAndUnreferencedHeads(int, int) > [2] numBranches = 11, numCommits = 3 FAILED",
+     "ITMySQLPersist > CommitLogicTests > headCommit() FAILED",
+     "ITMySQLPersist > CommitLogicTests > commitWithModifiedExpectedValue() FAILED",
+     "ITMySQLPersist > CommitLogicTests > commitIdLog() FAILED",
+     "ITMySQLPersist > CommitLogicTests > diffToCreateCommit() FAILED",
+     "ITMySQLPersist > CommitLogicTests > diffWithPaging() FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > updateRepositoryDescription() FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > defaultRepositoryDescription() FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > customRepositoryDescription(boolean) > [1] createDefaultBranch = true FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > customRepositoryDescription(boolean) > [2] createDefaultBranch = false FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > internalRefsAndDefaultBranch(String) > [1] defaultBranchName = \"main\" FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > internalRefsAndDefaultBranch(String) > [2] defaultBranchName = \"master\" FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > internalRefsAndDefaultBranch(String) > [3] defaultBranchName = \"some-other-name\" FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > emptyRepositoryDescription() FAILED",
+     "ITMySQLPersist > RepositoryLogicTests > repositoryExists() FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > noCommonAncestor() FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > corruptWithReferenceIndex(Persist) FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > fetchCommits() FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > commitLog() FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > commonAncestor() FAILED",
+     "ITMySQLPersist > ConsistencyLogicTests > diff(Builder, Builder, List, Predicate) > [1] commitBuilder1 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@77c8db1f, commitBuilder2 = org.projectnessie.versioned.storage.common.logic.ImmutableCreateCommit$Builder@e84ea69, di"
+    ],
+    "infrastructure_lines": [],
+    "log_bytes": 832859
+   },
+   "failure_class": "unknown"
+  },
+  {
+   "api_id": 119631439926,
+   "name": "CI intTest integrations",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:08:36Z",
+   "runner_name": "GitHub Actions 1000217168",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:31Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:31Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:02:36Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:36Z",
+     "completed_at": "2026-10-22T04:04:10Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest integrations",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:04:10Z",
+     "completed_at": "2026-10-22T04:08:32Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:08:32Z",
+     "completed_at": "2026-10-22T04:08:32Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:08:32Z",
+     "completed_at": "2026-10-22T04:08:32Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:32Z",
+     "completed_at": "2026-10-22T04:08:33Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:33Z",
+     "completed_at": "2026-10-22T04:08:33Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:33Z",
+     "completed_at": "2026-10-22T04:08:33Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:33Z",
+     "completed_at": "2026-10-22T04:08:33Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/lm7nshn4cfslm",
+     "https://gradle.com/s/p4q2fwdut6sag"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 122250
+   }
+  },
+  {
+   "api_id": 119631439954,
+   "name": "CI intTest Admin Tool",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:06:07Z",
+   "runner_name": "GitHub Actions 1000217167",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:36Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:36Z",
+     "completed_at": "2026-10-22T04:02:37Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:37Z",
+     "completed_at": "2026-10-22T04:03:25Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Admin Tool",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:25Z",
+     "completed_at": "2026-10-22T04:06:04Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:04Z",
+     "completed_at": "2026-10-22T04:06:04Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:04Z",
+     "completed_at": "2026-10-22T04:06:04Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:04Z",
+     "completed_at": "2026-10-22T04:06:04Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:05Z",
+     "completed_at": "2026-10-22T04:06:05Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:05Z",
+     "completed_at": "2026-10-22T04:06:05Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:05Z",
+     "completed_at": "2026-10-22T04:06:06Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:06Z",
+     "completed_at": "2026-10-22T04:06:06Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/qfv3z7p27gmtc"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 94967
+   }
+  },
+  {
+   "api_id": 119631439969,
+   "name": "CI intTest",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:28Z",
+   "completed_at": "2026-10-22T04:09:51Z",
+   "runner_name": "GitHub Actions 1000217170",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:35Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:35Z",
+     "completed_at": "2026-10-22T04:03:56Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-10-22T04:03:56Z",
+     "completed_at": "2026-10-22T04:09:45Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:45Z",
+     "completed_at": "2026-10-22T04:09:48Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:09:48Z",
+     "completed_at": "2026-10-22T04:09:48Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:48Z",
+     "completed_at": "2026-10-22T04:09:48Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:48Z",
+     "completed_at": "2026-10-22T04:09:49Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:49Z",
+     "completed_at": "2026-10-22T04:09:49Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:49Z",
+     "completed_at": "2026-10-22T04:09:49Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/4gnccslhgvjdk",
+     "https://gradle.com/s/eeva32jyhvh5k",
+     "https://gradle.com/s/gtpz5ft427pl4",
+     "https://gradle.com/s/rzcfowbm3obs4"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "ITMySQLPersistenceSpi > lifecycleAllOK() FAILED",
+     "ITMySQLPersistenceSpi > baseLocations() FAILED",
+     "ITMySQLPersistenceSpi > fileDeletions() FAILED",
+     "ITMySQLPersistenceSpi > identifyDuplicateContentReferences() FAILED",
+     "ITMySQLPersistenceSpi > identifiedContents() FAILED",
+     "ITMySQLPersistenceSpi > lifecycleExpiryFailure() FAILED",
+     "ITMySQLPersistenceSpi > nonExistingLiveSet() FAILED",
+     "ITMySQLPersistenceSpi > lifecycleIdentifyFailure() FAILED",
+     "> Task :nessie-gc-repository-jdbc:intTest FAILED",
+     "* What went wrong:",
+     "Execution failed for task ':nessie-gc-repository-jdbc:intTest'.",
+     "BUILD FAILED in 4m 56s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [],
+    "log_bytes": 206518
+   },
+   "failure_class": "unknown"
+  },
+  {
+   "api_id": 119631440044,
+   "name": "CI Test Quarkus",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:28Z",
+   "completed_at": "2026-10-22T04:07:20Z",
+   "runner_name": "GitHub Actions 1000217169",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:02:35Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:35Z",
+     "completed_at": "2026-10-22T04:03:24Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / Test Quarkus Server",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:24Z",
+     "completed_at": "2026-10-22T04:07:02Z"
+    },
+    {
+     "number": 7,
+     "name": "Gradle / Test Quarkus Events",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:02Z",
+     "completed_at": "2026-10-22T04:07:06Z"
+    },
+    {
+     "number": 8,
+     "name": "Gradle / Test Quarkus Events RI",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:06Z",
+     "completed_at": "2026-10-22T04:07:17Z"
+    },
+    {
+     "number": 9,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:07:17Z",
+     "completed_at": "2026-10-22T04:07:17Z"
+    },
+    {
+     "number": 10,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:07:17Z",
+     "completed_at": "2026-10-22T04:07:17Z"
+    },
+    {
+     "number": 11,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:07:17Z",
+     "completed_at": "2026-10-22T04:07:17Z"
+    },
+    {
+     "number": 20,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:17Z",
+     "completed_at": "2026-10-22T04:07:18Z"
+    },
+    {
+     "number": 21,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:18Z",
+     "completed_at": "2026-10-22T04:07:18Z"
+    },
+    {
+     "number": 22,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:18Z",
+     "completed_at": "2026-10-22T04:07:18Z"
+    },
+    {
+     "number": 23,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:18Z",
+     "completed_at": "2026-10-22T04:07:18Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/2o63mqnlwnl4u",
+     "https://gradle.com/s/jxqu34hmzjy7y",
+     "https://gradle.com/s/wo4skv7y2ssl6"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 123831
+   }
+  },
+  {
+   "api_id": 119631440056,
+   "name": "CI Code Checks et al",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:13:46Z",
+   "runner_name": "GitHub Actions 1000217171",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:03:52Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / Compile",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:52Z",
+     "completed_at": "2026-10-22T04:08:03Z"
+    },
+    {
+     "number": 7,
+     "name": "Gradle / Compile Quarkus",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:03Z",
+     "completed_at": "2026-10-22T04:08:39Z"
+    },
+    {
+     "number": 8,
+     "name": "Gradle / Code checks",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:08:39Z",
+     "completed_at": "2026-10-22T04:09:18Z"
+    },
+    {
+     "number": 9,
+     "name": "Gradle / Assemble",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:18Z",
+     "completed_at": "2026-10-22T04:09:37Z"
+    },
+    {
+     "number": 10,
+     "name": "Gradle / Publish to Maven local",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:37Z",
+     "completed_at": "2026-10-22T04:09:48Z"
+    },
+    {
+     "number": 11,
+     "name": "Gradle / build tools integration tests",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:09:48Z",
+     "completed_at": "2026-10-22T04:13:43Z"
+    },
+    {
+     "number": 12,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:13:43Z",
+     "completed_at": "2026-10-22T04:13:43Z"
+    },
+    {
+     "number": 22,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:13:43Z",
+     "completed_at": "2026-10-22T04:13:44Z"
+    },
+    {
+     "number": 23,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:13:44Z",
+     "completed_at": "2026-10-22T04:13:44Z"
+    },
+    {
+     "number": 24,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:13:44Z",
+     "completed_at": "2026-10-22T04:13:44Z"
+    },
+    {
+     "number": 25,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:13:44Z",
+     "completed_at": "2026-10-22T04:13:44Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/eczuq5capa3l6",
+     "https://gradle.com/s/f7asejglvtmk4",
+     "https://gradle.com/s/pi6e3trlsbm2e",
+     "https://gradle.com/s/rzo7rs6xxkvos",
+     "https://gradle.com/s/uhr4jjuqx46cu",
+     "https://gradle.com/s/zijvr2njqtkbc"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 1242933
+   }
+  },
+  {
+   "api_id": 119631440116,
+   "name": "CI Test",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:07:28Z",
+   "runner_name": "GitHub Actions 1000217173",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:03:23Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / test",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:23Z",
+     "completed_at": "2026-10-22T04:07:25Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:07:25Z",
+     "completed_at": "2026-10-22T04:07:25Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:07:25Z",
+     "completed_at": "2026-10-22T04:07:25Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:25Z",
+     "completed_at": "2026-10-22T04:07:26Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:26Z",
+     "completed_at": "2026-10-22T04:07:26Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:26Z",
+     "completed_at": "2026-10-22T04:07:26Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:07:26Z",
+     "completed_at": "2026-10-22T04:07:26Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/sekhecpyhm4ae"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 234823
+   }
+  },
+  {
+   "api_id": 119631440119,
+   "name": "CI intTest Quarkus Server",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:28Z",
+   "completed_at": "2026-10-22T04:06:50Z",
+   "runner_name": "GitHub Actions 1000217172",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:36Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:36Z",
+     "completed_at": "2026-10-22T04:02:37Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:37Z",
+     "completed_at": "2026-10-22T04:03:25Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Quarkus Server",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:25Z",
+     "completed_at": "2026-10-22T04:06:47Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:47Z",
+     "completed_at": "2026-10-22T04:06:47Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:47Z",
+     "completed_at": "2026-10-22T04:06:47Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:06:47Z",
+     "completed_at": "2026-10-22T04:06:47Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:47Z",
+     "completed_at": "2026-10-22T04:06:48Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:48Z",
+     "completed_at": "2026-10-22T04:06:48Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:48Z",
+     "completed_at": "2026-10-22T04:06:48Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:06:48Z",
+     "completed_at": "2026-10-22T04:06:48Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/s62tuuokanbl2"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 108599
+   }
+  },
+  {
+   "api_id": 119631440178,
+   "name": "CI intTest Quarkus Events",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:05:55Z",
+   "runner_name": "GitHub Actions 1000217176",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:02:35Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:35Z",
+     "completed_at": "2026-10-22T04:02:36Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:36Z",
+     "completed_at": "2026-10-22T04:04:00Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Quarkus Events",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:04:00Z",
+     "completed_at": "2026-10-22T04:05:52Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:05:52Z",
+     "completed_at": "2026-10-22T04:05:52Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:05:52Z",
+     "completed_at": "2026-10-22T04:05:52Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:05:52Z",
+     "completed_at": "2026-10-22T04:05:52Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:05:52Z",
+     "completed_at": "2026-10-22T04:05:52Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:05:52Z",
+     "completed_at": "2026-10-22T04:05:53Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:05:53Z",
+     "completed_at": "2026-10-22T04:05:53Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:05:53Z",
+     "completed_at": "2026-10-22T04:05:53Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/ei7jzo2r2brie"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 76377
+   }
+  },
+  {
+   "api_id": 119631440197,
+   "name": "CI Website",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:14:39Z",
+   "runner_name": "GitHub Actions 1000217174",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:29Z",
+     "completed_at": "2026-10-22T04:02:30Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:32Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:32Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:03:55Z"
+    },
+    {
+     "number": 6,
+     "name": "Setup Python",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:55Z",
+     "completed_at": "2026-10-22T04:03:59Z"
+    },
+    {
+     "number": 7,
+     "name": "Generate Static Site",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:03:59Z",
+     "completed_at": "2026-10-22T04:14:35Z"
+    },
+    {
+     "number": 8,
+     "name": "Check code block indentation",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:35Z",
+     "completed_at": "2026-10-22T04:14:36Z"
+    },
+    {
+     "number": 9,
+     "name": "Deploy Static Site to GitHub",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-10-22T04:14:36Z",
+     "completed_at": "2026-10-22T04:14:36Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Python",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:36Z",
+     "completed_at": "2026-10-22T04:14:36Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:36Z",
+     "completed_at": "2026-10-22T04:14:36Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:36Z",
+     "completed_at": "2026-10-22T04:14:37Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:37Z",
+     "completed_at": "2026-10-22T04:14:37Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:14:37Z",
+     "completed_at": "2026-10-22T04:14:37Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/qjjyj62gnazf4"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 251975
+   }
+  },
+  {
+   "api_id": 119631440223,
+   "name": "CI Determine jobs",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-22T04:02:27Z",
+   "started_at": "2026-10-22T04:02:29Z",
+   "completed_at": "2026-10-22T04:02:36Z",
+   "runner_name": "GitHub Actions 1000217175",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:30Z",
+     "completed_at": "2026-10-22T04:02:31Z"
+    },
+    {
+     "number": 2,
+     "name": "install minimatch",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:31Z",
+     "completed_at": "2026-10-22T04:02:33Z"
+    },
+    {
+     "number": 3,
+     "name": "Determine conditional jobs to run",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:33Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    },
+    {
+     "number": 4,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-10-22T04:02:34Z",
+     "completed_at": "2026-10-22T04:02:34Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 7760
+   }
+  },
+  {
+   "api_id": 119631492310,
+   "name": "CI Docker and Helm checks",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-10-22T04:02:37Z",
+   "started_at": "2026-10-22T04:02:37Z",
+   "completed_at": "2026-10-22T04:02:37Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  },
+  {
+   "api_id": 119631492373,
+   "name": "CI NesQuEIT",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-10-22T04:02:37Z",
+   "started_at": "2026-10-22T04:02:37Z",
+   "completed_at": "2026-10-22T04:02:37Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  },
+  {
+   "api_id": 119639639804,
+   "name": "CI Store Cache",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-10-22T04:30:08Z",
+   "started_at": "2026-10-22T04:30:08Z",
+   "completed_at": "2026-10-22T04:30:08Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  }
+ ]
+}

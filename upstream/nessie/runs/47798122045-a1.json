@@ -1,0 +1,1592 @@
+{
+ "schema": 1,
+ "collector_version": 2,
+ "collected_at": "2026-12-12T16:27:15Z",
+ "repo": "projectnessie/nessie",
+ "run_id": 47798122045,
+ "attempt": 1,
+ "pull_requests": [
+  13440
+ ],
+ "run": {
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-07T10:14:28Z",
+  "updated_at": "2026-12-07T10:31:37Z",
+  "run_started_at": "2026-12-07T10:14:28Z",
+  "run_attempt": 1,
+  "html_url": "https://github.com/projectnessie/nessie/actions/runs/47798122045",
+  "head_sha": "a8eb2f25ec694303bca97cb8b09b7d9f557594bd",
+  "head_branch": "renovate/com.google.cloud-google-cloud-storage-bom-2.x"
+ },
+ "jobs": [
+  {
+   "api_id": 146557116166,
+   "name": "CI intTest",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:18:43Z",
+   "runner_name": "GitHub Actions 1000250135",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:47Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:16:45Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:45Z",
+     "completed_at": "2026-12-07T10:18:39Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:39Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:40Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:40Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:40Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:40Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:40Z",
+     "completed_at": "2026-12-07T10:18:40Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/667h2id43dq3e",
+     "https://gradle.com/s/def76abmndl5o",
+     "https://gradle.com/s/hgzdc2ral33ta",
+     "https://gradle.com/s/q3qinns2qsoze"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 41s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 100282
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116499,
+   "name": "CI Code Checks et al",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:19:06Z",
+   "runner_name": "GitHub Actions 1000250137",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:49Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:53Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:53Z",
+     "completed_at": "2026-12-07T10:14:54Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:54Z",
+     "completed_at": "2026-12-07T10:16:50Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / Compile",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:50Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 7,
+     "name": "Gradle / Compile Quarkus",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 8,
+     "name": "Gradle / Code checks",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 9,
+     "name": "Gradle / Assemble",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 10,
+     "name": "Gradle / Publish to Maven local",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 11,
+     "name": "Gradle / build tools integration tests",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 12,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 22,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:02Z"
+    },
+    {
+     "number": 23,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:02Z",
+     "completed_at": "2026-12-07T10:19:03Z"
+    },
+    {
+     "number": 24,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:03Z",
+     "completed_at": "2026-12-07T10:19:03Z"
+    },
+    {
+     "number": 25,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:03Z",
+     "completed_at": "2026-12-07T10:19:03Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/rja7jlmzk3odg"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 2m 11s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 81312
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116591,
+   "name": "CI Determine jobs",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:14:51Z",
+   "runner_name": "GitHub Actions 1000250136",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:47Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "install minimatch",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:49Z"
+    },
+    {
+     "number": 3,
+     "name": "Determine conditional jobs to run",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 4,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 7765
+   }
+  },
+  {
+   "api_id": 146557116593,
+   "name": "CI Test",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:18:38Z",
+   "runner_name": "GitHub Actions 1000250140",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:16:40Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / test",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:40Z",
+     "completed_at": "2026-12-07T10:18:34Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:34Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:35Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:35Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:35Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:35Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:35Z",
+     "completed_at": "2026-12-07T10:18:35Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/u4foo6e5qghyq"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 1m 52s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 91843
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116616,
+   "name": "CI intTest integrations",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:19:21Z",
+   "runner_name": "GitHub Actions 1000250142",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:53Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:53Z",
+     "completed_at": "2026-12-07T10:14:54Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:54Z",
+     "completed_at": "2026-12-07T10:16:38Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest integrations",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:38Z",
+     "completed_at": "2026-12-07T10:19:17Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:17Z",
+     "completed_at": "2026-12-07T10:19:18Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:18Z",
+     "completed_at": "2026-12-07T10:19:18Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:18Z",
+     "completed_at": "2026-12-07T10:19:18Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:18Z",
+     "completed_at": "2026-12-07T10:19:18Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:18Z",
+     "completed_at": "2026-12-07T10:19:19Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:19Z",
+     "completed_at": "2026-12-07T10:19:19Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/2pgiwnvsndcr2",
+     "https://gradle.com/s/diaeuzfiqbqf4"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 1m 16s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 85050
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116641,
+   "name": "CI intTest Admin Tool",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:18:22Z",
+   "runner_name": "GitHub Actions 1000250138",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:15:50Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Admin Tool",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:15:50Z",
+     "completed_at": "2026-12-07T10:18:19Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:19Z",
+     "completed_at": "2026-12-07T10:18:19Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:19Z",
+     "completed_at": "2026-12-07T10:18:20Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:20Z",
+     "completed_at": "2026-12-07T10:18:20Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:20Z",
+     "completed_at": "2026-12-07T10:18:21Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:21Z",
+     "completed_at": "2026-12-07T10:18:21Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:21Z",
+     "completed_at": "2026-12-07T10:18:21Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:21Z",
+     "completed_at": "2026-12-07T10:18:21Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/pkhbvazvx7mby"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 2m 27s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 79896
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116648,
+   "name": "CI intTest Quarkus Server",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:18:48Z",
+   "runner_name": "GitHub Actions 1000250143",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:16:27Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Quarkus Server",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:27Z",
+     "completed_at": "2026-12-07T10:18:44Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:44Z",
+     "completed_at": "2026-12-07T10:18:44Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:44Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:45Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:45Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:45Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:45Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:45Z",
+     "completed_at": "2026-12-07T10:18:45Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/aqel5mz5eliuw"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 2m 15s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 82829
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116694,
+   "name": "CI Website",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:18:11Z",
+   "runner_name": "GitHub Actions 1000250139",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:49Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:16:05Z"
+    },
+    {
+     "number": 6,
+     "name": "Setup Python",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:16:05Z",
+     "completed_at": "2026-12-07T10:16:07Z"
+    },
+    {
+     "number": 7,
+     "name": "Generate Static Site",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:07Z",
+     "completed_at": "2026-12-07T10:18:08Z"
+    },
+    {
+     "number": 8,
+     "name": "Check code block indentation",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:08Z",
+     "completed_at": "2026-12-07T10:18:08Z"
+    },
+    {
+     "number": 9,
+     "name": "Deploy Static Site to GitHub",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:18:08Z",
+     "completed_at": "2026-12-07T10:18:08Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Python",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:08Z",
+     "completed_at": "2026-12-07T10:18:08Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:08Z",
+     "completed_at": "2026-12-07T10:18:09Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:09Z",
+     "completed_at": "2026-12-07T10:18:09Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:09Z",
+     "completed_at": "2026-12-07T10:18:09Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:18:09Z",
+     "completed_at": "2026-12-07T10:18:09Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/tdm3w7o6wgnyi"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 1m 48s",
+     "##[error]Process completed with exit code 2."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 121040
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116696,
+   "name": "CI Test Quarkus",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:19:39Z",
+   "runner_name": "GitHub Actions 1000250141",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:49Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:53Z",
+     "completed_at": "2026-12-07T10:16:30Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / Test Quarkus Server",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-07T10:16:30Z",
+     "completed_at": "2026-12-07T10:19:34Z"
+    },
+    {
+     "number": 7,
+     "name": "Gradle / Test Quarkus Events",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:34Z",
+     "completed_at": "2026-12-07T10:19:34Z"
+    },
+    {
+     "number": 8,
+     "name": "Gradle / Test Quarkus Events RI",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:34Z",
+     "completed_at": "2026-12-07T10:19:34Z"
+    },
+    {
+     "number": 9,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:34Z",
+     "completed_at": "2026-12-07T10:19:34Z"
+    },
+    {
+     "number": 10,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:34Z",
+     "completed_at": "2026-12-07T10:19:35Z"
+    },
+    {
+     "number": 11,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:35Z",
+     "completed_at": "2026-12-07T10:19:35Z"
+    },
+    {
+     "number": 20,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:35Z",
+     "completed_at": "2026-12-07T10:19:35Z"
+    },
+    {
+     "number": 21,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:35Z",
+     "completed_at": "2026-12-07T10:19:35Z"
+    },
+    {
+     "number": 22,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:35Z",
+     "completed_at": "2026-12-07T10:19:36Z"
+    },
+    {
+     "number": 23,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:36Z",
+     "completed_at": "2026-12-07T10:19:36Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/ygmpdeakxiwnk"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [
+     "* What went wrong:",
+     "BUILD FAILED in 3m 3s",
+     "##[error]Process completed with exit code 1."
+    ],
+    "infrastructure_lines": [
+     "> Could not find com.google.api.grpc:proto-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:grpc-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api.grpc:gapic-google-cloud-storage-v2:2.80.0.",
+     "> Could not find com.google.api:gax:2.92.0.",
+     "> Could not find com.google.api:gax-grpc:2.92.0.",
+     "> Could not find com.google.api:gax-httpjson:2.92.0.",
+     "> Could not find com.google.api:api-common:2.75.0.",
+     "> Could not find com.google.api.grpc:proto-google-iam-v1:1.78.0.",
+     "> Could not find com.google.api.grpc:proto-google-common-protos:2.83.0.",
+     "> Could not find com.google.api.grpc:proto-google-cloud-monitoring-v3:3.105.0."
+    ],
+    "log_bytes": 84755
+   },
+   "failure_class": "infrastructure"
+  },
+  {
+   "api_id": 146557116798,
+   "name": "CI intTest versioned/stores",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:47Z",
+   "completed_at": "2026-12-07T10:31:36Z",
+   "runner_name": "GitHub Actions 1000250144",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:48Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:48Z",
+     "completed_at": "2026-12-07T10:14:50Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:50Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:16:54Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest versioned/stores",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:16:54Z",
+     "completed_at": "2026-12-07T10:31:33Z"
+    },
+    {
+     "number": 7,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:31:33Z",
+     "completed_at": "2026-12-07T10:31:33Z"
+    },
+    {
+     "number": 8,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:31:33Z",
+     "completed_at": "2026-12-07T10:31:33Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:31:33Z",
+     "completed_at": "2026-12-07T10:31:33Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:31:33Z",
+     "completed_at": "2026-12-07T10:31:33Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:31:33Z",
+     "completed_at": "2026-12-07T10:31:34Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:31:34Z",
+     "completed_at": "2026-12-07T10:31:34Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/4kgrx62vyxoo6",
+     "https://gradle.com/s/xlylfsyinrrbc",
+     "https://gradle.com/s/yvkvujd4acq5s"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 127070
+   }
+  },
+  {
+   "api_id": 146557116932,
+   "name": "CI intTest Quarkus Events",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-07T10:14:45Z",
+   "started_at": "2026-12-07T10:14:48Z",
+   "completed_at": "2026-12-07T10:19:29Z",
+   "runner_name": "GitHub Actions 1000250145",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:49Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:49Z",
+     "completed_at": "2026-12-07T10:14:51Z"
+    },
+    {
+     "number": 3,
+     "name": "Setup runner",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:51Z",
+     "completed_at": "2026-12-07T10:14:52Z"
+    },
+    {
+     "number": 4,
+     "name": "Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:52Z",
+     "completed_at": "2026-12-07T10:14:53Z"
+    },
+    {
+     "number": 5,
+     "name": "Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:14:53Z",
+     "completed_at": "2026-12-07T10:16:30Z"
+    },
+    {
+     "number": 6,
+     "name": "Gradle / intTest Quarkus Events",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:16:30Z",
+     "completed_at": "2026-12-07T10:19:25Z"
+    },
+    {
+     "number": 7,
+     "name": "Dump quarkus.log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:25Z",
+     "completed_at": "2026-12-07T10:19:25Z"
+    },
+    {
+     "number": 8,
+     "name": "Capture Test Reports",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:25Z",
+     "completed_at": "2026-12-07T10:19:25Z"
+    },
+    {
+     "number": 9,
+     "name": "Save partial Gradle build cache",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-07T10:19:25Z",
+     "completed_at": "2026-12-07T10:19:25Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Prepare Gradle build cache",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:25Z",
+     "completed_at": "2026-12-07T10:19:26Z"
+    },
+    {
+     "number": 17,
+     "name": "Post Setup Java, Gradle",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:26Z",
+     "completed_at": "2026-12-07T10:19:26Z"
+    },
+    {
+     "number": 18,
+     "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:26Z",
+     "completed_at": "2026-12-07T10:19:26Z"
+    },
+    {
+     "number": 19,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-07T10:19:26Z",
+     "completed_at": "2026-12-07T10:19:26Z"
+    }
+   ],
+   "log": {
+    "scan_urls": [
+     "https://gradle.com/s/gvpyb4nr6jh74"
+    ],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "failure_excerpt": [],
+    "infrastructure_lines": [],
+    "log_bytes": 77441
+   }
+  },
+  {
+   "api_id": 146557180765,
+   "name": "CI NesQuEIT",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-07T10:14:52Z",
+   "started_at": "2026-12-07T10:14:52Z",
+   "completed_at": "2026-12-07T10:14:52Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  },
+  {
+   "api_id": 146557181808,
+   "name": "CI Docker and Helm checks",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-07T10:14:52Z",
+   "started_at": "2026-12-07T10:14:52Z",
+   "completed_at": "2026-12-07T10:14:52Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  },
+  {
+   "api_id": 146566819911,
+   "name": "CI Store Cache",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-07T10:31:37Z",
+   "started_at": "2026-12-07T10:31:37Z",
+   "completed_at": "2026-12-07T10:31:37Z",
+   "runner_name": null,
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "steps": []
+  }
+ ]
+}
