@@ -1,0 +1,3178 @@
+{
+ "attempt": 2,
+ "collected_at": "2026-12-12T02:52:19Z",
+ "collector_version": 2,
+ "event": "scored/main-42",
+ "event_type": "main",
+ "failures": [],
+ "jobs": [
+  {
+   "api_id": 150457637758,
+   "completed_at": "2026-12-12T02:41:03Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:46Z",
+   "job": "quick-checks",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 80268,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.016
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.493
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.008
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 20.778
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.555
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.423
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.916
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.604
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.894
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.457
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.899
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.94
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.867
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 35.862
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.05
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.108
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 36.659
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 1.218
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 0.172
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 0.775
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 1.566
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.001
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 6.871
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/dsdxku4b47oxy",
+     "https://gradle.com/s/idifu4kp4xe6e",
+     "https://gradle.com/s/nkheiyq7v3y6u"
+    ]
+   },
+   "name": "Quick Checks",
+   "runner_name": "GitHub Actions 1000023294",
+   "started_at": "2026-12-12T02:37:49Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:37:54Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:37:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:37:56Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:37:54Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:37:56Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:37:56Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:37:57Z",
+     "conclusion": "success",
+     "name": "Setup test environment",
+     "number": 4,
+     "started_at": "2026-12-12T02:37:56Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:38:34Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-12-12T02:37:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:38:34Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-12-12T02:38:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:39:52Z",
+     "conclusion": "success",
+     "name": "Run RAT license check",
+     "number": 7,
+     "started_at": "2026-12-12T02:38:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:39:56Z",
+     "conclusion": "success",
+     "name": "Check changelog fragments",
+     "number": 8,
+     "started_at": "2026-12-12T02:39:52Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:40:51Z",
+     "conclusion": "success",
+     "name": "Run build logic tests",
+     "number": 9,
+     "started_at": "2026-12-12T02:39:56Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:40:53Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 10,
+     "started_at": "2026-12-12T02:40:51Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:40:53Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 11,
+     "started_at": "2026-12-12T02:40:53Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:00Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 20,
+     "started_at": "2026-12-12T02:40:53Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:01Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 21,
+     "started_at": "2026-12-12T02:41:00Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:01Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 22,
+     "started_at": "2026-12-12T02:41:01Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:01Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 23,
+     "started_at": "2026-12-12T02:41:01Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457638904,
+   "completed_at": "2026-12-12T02:22:41Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:46Z",
+   "job": "changes",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 2671,
+    "scan_urls": []
+   },
+   "name": "Detect Changes",
+   "runner_name": "GitHub Actions 1000023278",
+   "started_at": "2026-12-12T02:22:37Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:39Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:38Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:39Z",
+     "conclusion": "skipped",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:39Z",
+     "conclusion": "skipped",
+     "name": "Resolve base commit",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:39Z",
+     "conclusion": "skipped",
+     "name": "Filter changed paths",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:39Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:39Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 5,
+     "started_at": "2026-12-12T02:22:39Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457639209,
+   "completed_at": "2026-12-12T02:24:56Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:46Z",
+   "job": "admin-tool-tests",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 88720,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.01
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.481
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.009
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 22.604
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.542
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.468
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.375
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.365
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.348
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.464
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 5.426
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.659
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.805
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 41.57
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.022
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.402
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.018
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 42.718
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 0.89
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 7.527
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 4.128
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 5.579
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 1.087
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 19.466
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/rqecqcscvieaw"
+    ]
+   },
+   "name": "Admin Tool Tests",
+   "runner_name": "GitHub Actions 1000023288",
+   "started_at": "2026-12-12T02:22:44Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:47Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:49Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:47Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:49Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:32Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:32Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 5,
+     "started_at": "2026-12-12T02:23:32Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:32Z",
+     "conclusion": "success",
+     "name": "Run Quarkus admin tests",
+     "number": 6,
+     "started_at": "2026-12-12T02:23:32Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:34Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 7,
+     "started_at": "2026-12-12T02:24:32Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:34Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 8,
+     "started_at": "2026-12-12T02:24:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:54Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 14,
+     "started_at": "2026-12-12T02:24:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:54Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 15,
+     "started_at": "2026-12-12T02:24:54Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:54Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 16,
+     "started_at": "2026-12-12T02:24:54Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:54Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 17,
+     "started_at": "2026-12-12T02:24:54Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457639754,
+   "completed_at": "2026-12-12T02:25:18Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:46Z",
+   "job": "runtime-service-int-tests",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 92300,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.011
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.926
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 34.172
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.309
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.567
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.92
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.585
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.889
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.98
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 9.268
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.159
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.643
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 62.445
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.017
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.073
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 63.142
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 0.538
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 6.209
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 2.719
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 4.003
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 1.752
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 15.416
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/znqvsqkbfxjge"
+    ]
+   },
+   "name": "Runtime Service Integration Tests",
+   "runner_name": "GitHub Actions 1000023287",
+   "started_at": "2026-12-12T02:22:44Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:45Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:55Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:55Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:55Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:58Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:55Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:58Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 5,
+     "started_at": "2026-12-12T02:23:58Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:57Z",
+     "conclusion": "success",
+     "name": "Run Quarkus runtime tests",
+     "number": 6,
+     "started_at": "2026-12-12T02:23:58Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:59Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 7,
+     "started_at": "2026-12-12T02:24:57Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:59Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 8,
+     "started_at": "2026-12-12T02:24:59Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:15Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 14,
+     "started_at": "2026-12-12T02:24:59Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:15Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 15,
+     "started_at": "2026-12-12T02:25:15Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:15Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 16,
+     "started_at": "2026-12-12T02:25:15Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:15Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 17,
+     "started_at": "2026-12-12T02:25:15Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457670212,
+   "completed_at": "2026-12-12T02:25:02Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:52Z",
+   "job": "runtime-service-tests",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 99273,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.013
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.411
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.008
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 21.491
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.601
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.612
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.529
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.096
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.145
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.446
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 9.131
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.789
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.87
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 42.152
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.022
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.184
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 42.921
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 0.834
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 6.696
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 4.081
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 4.773
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 1.0
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 17.625
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/m26x77acx3pxc"
+    ]
+   },
+   "name": "Runtime Service Tests",
+   "runner_name": "GitHub Actions 1000023289",
+   "started_at": "2026-12-12T02:22:44Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:48Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:52Z",
+     "conclusion": "success",
+     "name": "Setup test environment",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:35Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-12-12T02:22:52Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:35Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-12-12T02:23:35Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:40Z",
+     "conclusion": "success",
+     "name": "Run Quarkus runtime tests",
+     "number": 7,
+     "started_at": "2026-12-12T02:23:35Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:42Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 8,
+     "started_at": "2026-12-12T02:24:40Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:42Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 9,
+     "started_at": "2026-12-12T02:24:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:59Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-12-12T02:24:42Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:24:59Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 17,
+     "started_at": "2026-12-12T02:24:59Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:00Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 18,
+     "started_at": "2026-12-12T02:24:59Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:25:00Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-12-12T02:25:00Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457670745,
+   "completed_at": "2026-12-12T02:26:36Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:52Z",
+   "job": "build-checks",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 439349,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.013
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.14
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.009
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 19.593
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.234
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.522
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.385
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.766
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.561
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.502
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.509
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.466
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.884
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 33.597
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.025
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.281
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.005
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.237
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 34.69
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 0.896
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 8.275
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 1.96
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 9.926
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 0.947
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 22.268
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/tgidoglmgw6sy"
+    ]
+   },
+   "name": "Gradle Build Checks",
+   "runner_name": "GitHub Actions 1000023286",
+   "started_at": "2026-12-12T02:22:43Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:48Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:49Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:49Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:54Z",
+     "conclusion": "success",
+     "name": "Setup test environment",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:29Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-12-12T02:22:54Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:29Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-12-12T02:23:29Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:04Z",
+     "conclusion": "success",
+     "name": "Run Checks",
+     "number": 7,
+     "started_at": "2026-12-12T02:23:29Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:09Z",
+     "conclusion": "success",
+     "name": "Verify configuration reference is up to date",
+     "number": 8,
+     "started_at": "2026-12-12T02:26:04Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:11Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 9,
+     "started_at": "2026-12-12T02:26:09Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:11Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 10,
+     "started_at": "2026-12-12T02:26:11Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:34Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 18,
+     "started_at": "2026-12-12T02:26:11Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:34Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 19,
+     "started_at": "2026-12-12T02:26:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:34Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 20,
+     "started_at": "2026-12-12T02:26:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:26:34Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 21,
+     "started_at": "2026-12-12T02:26:34Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150457675784,
+   "completed_at": "2026-12-12T02:32:04Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:37:53Z",
+   "job": "integration-tests",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 135980,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.011
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.475
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.009
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 20.152
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.562
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.272
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 3.073
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.125
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.845
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.696
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 5.535
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.629
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 0.761
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 37.16
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.025
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.179
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.007
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 37.867
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "consumer quiescence",
+      "s": 0.554
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 6.075
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 3.08
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package construction",
+      "s": 4.574
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "outgoing worker SDK save",
+      "s": 1.171
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker package retirement",
+      "s": 0.001
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "worker-uploaded",
+      "phase": "finalization",
+      "s": 15.63
+     }
+    ],
+    "scan_urls": [
+     "https://gradle.com/s/nre5dyda6l2ak"
+    ]
+   },
+   "name": "Other Integration Tests",
+   "runner_name": "GitHub Actions 1000023290",
+   "started_at": "2026-12-12T02:22:43Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:22:48Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:22:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:22:48Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:50Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:22:53Z",
+     "conclusion": "success",
+     "name": "Setup test environment",
+     "number": 4,
+     "started_at": "2026-12-12T02:22:50Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:31Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (distributed worker)",
+     "number": 5,
+     "started_at": "2026-12-12T02:22:53Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:23:31Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 6,
+     "started_at": "2026-12-12T02:23:31Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:31:44Z",
+     "conclusion": "success",
+     "name": "Run integration tests",
+     "number": 7,
+     "started_at": "2026-12-12T02:23:31Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:31:46Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 8,
+     "started_at": "2026-12-12T02:31:44Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:31:46Z",
+     "conclusion": "skipped",
+     "name": "Archive test results",
+     "number": 9,
+     "started_at": "2026-12-12T02:31:46Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:32:02Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (distributed worker)",
+     "number": 16,
+     "started_at": "2026-12-12T02:31:46Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:32:02Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 17,
+     "started_at": "2026-12-12T02:32:02Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:32:02Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 18,
+     "started_at": "2026-12-12T02:32:02Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:32:02Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 19,
+     "started_at": "2026-12-12T02:32:02Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "api_id": 150458743649,
+   "completed_at": "2026-12-12T02:43:15Z",
+   "conclusion": "success",
+   "created_at": "2026-12-12T02:41:03Z",
+   "job": "store-gradle-cache",
+   "labels": [
+    "ubuntu-26.04"
+   ],
+   "log": {
+    "failure_excerpt": [],
+    "http_429": 0,
+    "http_429_maven_central": 0,
+    "infrastructure_lines": [],
+    "log_bytes": 80022,
+    "mammoth_phases": [
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "restore preconditions",
+      "s": 0.009
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "generation SDK restore",
+      "s": 0.946
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "generation control admission",
+      "s": 0.006
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 35.729
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.215
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.393
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.535
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.514
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 1.939
+     },
+     {
+      "attrs": "partition=dependencies-accessors",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 0.454
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 4.731
+     },
+     {
+      "attrs": "partition=wrapper-dists",
+      "outcome": "hit",
+      "phase": "base SDK restore",
+      "s": 2.833
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base validation",
+      "s": 2.277
+     },
+     {
+      "attrs": "",
+      "outcome": "hit",
+      "phase": "base discovery and admission",
+      "s": 59.593
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker discovery",
+      "s": 0.282
+     },
+     {
+      "attrs": "worker=runtime-service-tests",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 1.411
+     },
+     {
+      "attrs": "worker=runtime-service-int-tests",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 1.462
+     },
+     {
+      "attrs": "worker=admin-tool-tests",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 1.423
+     },
+     {
+      "attrs": "worker=build-checks",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 2.848
+     },
+     {
+      "attrs": "worker=quick-checks",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 2.91
+     },
+     {
+      "attrs": "worker=integration-tests",
+      "outcome": "success",
+      "phase": "incoming worker SDK restore",
+      "s": 2.132
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared worker validation and merge",
+      "s": 6.529
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared base install planning",
+      "s": 0.02
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "base install",
+      "s": 0.201
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker staging publication",
+      "s": 0.007
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker native validation and index construction",
+      "s": 0.341
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker selected activity preparation",
+      "s": 1.558
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker merge retirement",
+      "s": 0.003
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker acceptance",
+      "s": 1.913
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "success",
+      "phase": "worker snapshot adoption",
+      "s": 0.426
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "worker install",
+      "s": 3.456
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "install staging retirement",
+      "s": 0.605
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "handoff creation",
+      "s": 0.004
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.006
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "current-lineage-hit",
+      "phase": "preparation",
+      "s": 76.752
+     },
+     {
+      "attrs": "",
+      "outcome": "ready",
+      "phase": "required quiescence",
+      "s": 0.027
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "observation capture and index construction",
+      "s": 7.114
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "GC",
+      "s": 0.002
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "partition reuse planning",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "shared publication staging planning",
+      "s": 0.018
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 11.91
+     },
+     {
+      "attrs": "partition=dependency-artifacts",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.003
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 1.185
+     },
+     {
+      "attrs": "partition=module-support",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.002
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 1.912
+     },
+     {
+      "attrs": "partition=dependency-metadata",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 3.975
+     },
+     {
+      "attrs": "partition=transforms-metadata",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.003
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 2.733
+     },
+     {
+      "attrs": "partition=kotlin-dsl",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.0
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 1.431
+     },
+     {
+      "attrs": "partition=groovy-dsl",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "success",
+      "phase": "partition staging",
+      "s": 0.001
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "confirmed",
+      "phase": "base SDK save",
+      "s": 3.958
+     },
+     {
+      "attrs": "partition=build-cache",
+      "outcome": "success",
+      "phase": "source return",
+      "s": 0.001
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "staging cleanup",
+      "s": 0.007
+     },
+     {
+      "attrs": "",
+      "outcome": "confirmed",
+      "phase": "generation SDK save",
+      "s": 0.796
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "staging cleanup",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "published",
+      "phase": "base publication",
+      "s": 27.963
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.562
+     },
+     {
+      "attrs": "",
+      "outcome": "success",
+      "phase": "cleanup and retirement",
+      "s": 0.0
+     },
+     {
+      "attrs": "",
+      "outcome": "published",
+      "phase": "finalization",
+      "s": 37.974
+     }
+    ],
+    "scan_urls": []
+   },
+   "name": "Store Gradle Cache",
+   "runner_name": "GitHub Actions 1000023295",
+   "started_at": "2026-12-12T02:41:06Z",
+   "status": "completed",
+   "steps": [
+    {
+     "completed_at": "2026-12-12T02:41:11Z",
+     "conclusion": "success",
+     "name": "Set up job",
+     "number": 1,
+     "started_at": "2026-12-12T02:41:07Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:14Z",
+     "conclusion": "success",
+     "name": "Checkout",
+     "number": 2,
+     "started_at": "2026-12-12T02:41:11Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:41:14Z",
+     "conclusion": "success",
+     "name": "Set up JDK 21",
+     "number": 3,
+     "started_at": "2026-12-12T02:41:14Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:42:31Z",
+     "conclusion": "success",
+     "name": "Mammoth Gradle cache (aggregator)",
+     "number": 4,
+     "started_at": "2026-12-12T02:41:14Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:42:31Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / begin",
+     "number": 5,
+     "started_at": "2026-12-12T02:42:31Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:42:34Z",
+     "conclusion": "success",
+     "name": "Replay telemetry / end",
+     "number": 6,
+     "started_at": "2026-12-12T02:42:31Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:43:12Z",
+     "conclusion": "success",
+     "name": "Post Mammoth Gradle cache (aggregator)",
+     "number": 10,
+     "started_at": "2026-12-12T02:42:34Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:43:12Z",
+     "conclusion": "success",
+     "name": "Post Set up JDK 21",
+     "number": 11,
+     "started_at": "2026-12-12T02:43:12Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:43:12Z",
+     "conclusion": "success",
+     "name": "Post Checkout",
+     "number": 12,
+     "started_at": "2026-12-12T02:43:12Z",
+     "status": "completed"
+    },
+    {
+     "completed_at": "2026-12-12T02:43:12Z",
+     "conclusion": "success",
+     "name": "Complete job",
+     "number": 13,
+     "started_at": "2026-12-12T02:43:12Z",
+     "status": "completed"
+    }
+   ]
+  }
+ ],
+ "run": {
+  "conclusion": "success",
+  "created_at": "2026-12-12T02:37:45Z",
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "ba315a96dfe01b1f29f6d657f865a9b23d0f69ab",
+  "html_url": "https://github.com/snazy/polaris-mammoth-prototype/actions/runs/48918781684",
+  "run_attempt": 2,
+  "run_started_at": "2026-12-12T02:37:44Z",
+  "status": "completed",
+  "updated_at": "2026-12-12T02:43:16Z"
+ },
+ "run_id": 48918781684,
+ "schema": 1,
+ "sha": "ba315a96dfe01b1f29f6d657f865a9b23d0f69ab",
+ "telemetry": {
+  "quick-checks": {
+   "deps": {
+    "begin": {
+     "at": 1797043114785,
+     "bytes": 2492092748,
+     "files": 2798,
+     "phase": "begin",
+     "roDepCache": ""
+    },
+    "end": {
+     "at": 1797043252723,
+     "bytes": 2506422512,
+     "files": 2865,
+     "phase": "end",
+     "roDepCache": ""
+    }
+   },
+   "invocations": [
+    {
+     "endedAt": 1797043190978,
+     "gradle": "9.7.1",
+     "outcomes": {
+      "executed": 13,
+      "from-cache": 9,
+      "skipped": 5
+     },
+     "schema": 1,
+     "startedAt": 1797043132369,
+     "task_count": 27,
+     "tasks": [
+      {
+       "end": 1797043146273,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043146261
+      },
+      {
+       "end": 1797043146833,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:generateExternalPluginSpecBuilders",
+       "start": 1797043146286
+      },
+      {
+       "end": 1797043146854,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:extractPrecompiledScriptPluginPlugins",
+       "start": 1797043146835
+      },
+      {
+       "end": 1797043151159,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:compilePluginsBlocks",
+       "start": 1797043146856
+      },
+      {
+       "end": 1797043153011,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:generatePrecompiledScriptPluginAccessors",
+       "start": 1797043151160
+      },
+      {
+       "end": 1797043153018,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:generateScriptPluginAdapters",
+       "start": 1797043153012
+      },
+      {
+       "end": 1797043153229,
+       "outcome": "from-cache",
+       "path": ":polaris-build-logic:compileKotlin",
+       "start": 1797043153019
+      },
+      {
+       "end": 1797043153237,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043153231
+      },
+      {
+       "end": 1797043153248,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:pluginDescriptors",
+       "start": 1797043153238
+      },
+      {
+       "end": 1797043153264,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:processResources",
+       "start": 1797043153248
+      },
+      {
+       "end": 1797043153265,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:classes",
+       "start": 1797043153264
+      },
+      {
+       "end": 1797043153468,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:jar",
+       "start": 1797043153265
+      },
+      {
+       "end": 1797043161831,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043161831
+      },
+      {
+       "end": 1797043162094,
+       "outcome": "from-cache",
+       "path": ":polaris-license-check-plugin:compileKotlin",
+       "start": 1797043161833
+      },
+      {
+       "end": 1797043162097,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043162095
+      },
+      {
+       "end": 1797043162105,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:pluginDescriptors",
+       "start": 1797043162098
+      },
+      {
+       "end": 1797043162111,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:processResources",
+       "start": 1797043162106
+      },
+      {
+       "end": 1797043162112,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:classes",
+       "start": 1797043162112
+      },
+      {
+       "end": 1797043162137,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:jar",
+       "start": 1797043162112
+      },
+      {
+       "end": 1797043166841,
+       "outcome": "skipped",
+       "path": ":polaris-server-test-runner:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043166840
+      },
+      {
+       "end": 1797043166934,
+       "outcome": "from-cache",
+       "path": ":polaris-server-test-runner:compileKotlin",
+       "start": 1797043166843
+      },
+      {
+       "end": 1797043170104,
+       "outcome": "from-cache",
+       "path": ":polaris-server-test-runner:compileJava",
+       "start": 1797043166936
+      },
+      {
+       "end": 1797043170108,
+       "outcome": "executed",
+       "path": ":polaris-server-test-runner:pluginDescriptors",
+       "start": 1797043170105
+      },
+      {
+       "end": 1797043170114,
+       "outcome": "executed",
+       "path": ":polaris-server-test-runner:processResources",
+       "start": 1797043170109
+      },
+      {
+       "end": 1797043170114,
+       "outcome": "executed",
+       "path": ":polaris-server-test-runner:classes",
+       "start": 1797043170114
+      },
+      {
+       "end": 1797043170128,
+       "outcome": "executed",
+       "path": ":polaris-server-test-runner:jar",
+       "start": 1797043170115
+      },
+      {
+       "end": 1797043190949,
+       "outcome": "executed",
+       "path": ":rat",
+       "start": 1797043179419
+      }
+     ]
+    },
+    {
+     "endedAt": 1797043196320,
+     "gradle": "9.7.1",
+     "outcomes": {
+      "from-cache": 1,
+      "skipped": 5,
+      "up-to-date": 21
+     },
+     "schema": 1,
+     "startedAt": 1797043192755,
+     "task_count": 27,
+     "tasks": [
+      {
+       "end": 1797043193587,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043193587
+      },
+      {
+       "end": 1797043193629,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generateExternalPluginSpecBuilders",
+       "start": 1797043193588
+      },
+      {
+       "end": 1797043193631,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:extractPrecompiledScriptPluginPlugins",
+       "start": 1797043193630
+      },
+      {
+       "end": 1797043193664,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:compilePluginsBlocks",
+       "start": 1797043193632
+      },
+      {
+       "end": 1797043193680,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generatePrecompiledScriptPluginAccessors",
+       "start": 1797043193665
+      },
+      {
+       "end": 1797043193681,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generateScriptPluginAdapters",
+       "start": 1797043193680
+      },
+      {
+       "end": 1797043193701,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:compileKotlin",
+       "start": 1797043193682
+      },
+      {
+       "end": 1797043193703,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043193702
+      },
+      {
+       "end": 1797043193705,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:pluginDescriptors",
+       "start": 1797043193704
+      },
+      {
+       "end": 1797043193707,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:processResources",
+       "start": 1797043193705
+      },
+      {
+       "end": 1797043193707,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:classes",
+       "start": 1797043193707
+      },
+      {
+       "end": 1797043193710,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:jar",
+       "start": 1797043193708
+      },
+      {
+       "end": 1797043193985,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043193985
+      },
+      {
+       "end": 1797043194000,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:compileKotlin",
+       "start": 1797043193987
+      },
+      {
+       "end": 1797043194003,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043194002
+      },
+      {
+       "end": 1797043194004,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:pluginDescriptors",
+       "start": 1797043194003
+      },
+      {
+       "end": 1797043194006,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:processResources",
+       "start": 1797043194005
+      },
+      {
+       "end": 1797043194007,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:classes",
+       "start": 1797043194007
+      },
+      {
+       "end": 1797043194009,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:jar",
+       "start": 1797043194007
+      },
+      {
+       "end": 1797043194488,
+       "outcome": "skipped",
+       "path": ":polaris-server-test-runner:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043194488
+      },
+      {
+       "end": 1797043194499,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:compileKotlin",
+       "start": 1797043194491
+      },
+      {
+       "end": 1797043194502,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:compileJava",
+       "start": 1797043194500
+      },
+      {
+       "end": 1797043194503,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:pluginDescriptors",
+       "start": 1797043194503
+      },
+      {
+       "end": 1797043194505,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:processResources",
+       "start": 1797043194504
+      },
+      {
+       "end": 1797043194506,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:classes",
+       "start": 1797043194505
+      },
+      {
+       "end": 1797043194507,
+       "outcome": "up-to-date",
+       "path": ":polaris-server-test-runner:jar",
+       "start": 1797043194506
+      },
+      {
+       "end": 1797043196316,
+       "outcome": "from-cache",
+       "path": ":checkChangelogFragments",
+       "start": 1797043196304
+      }
+     ]
+    },
+    {
+     "endedAt": 1797043250944,
+     "gradle": "9.7.1",
+     "outcomes": {
+      "executed": 10,
+      "from-cache": 3,
+      "skipped": 9,
+      "up-to-date": 18
+     },
+     "schema": 1,
+     "startedAt": 1797043197490,
+     "task_count": 40,
+     "tasks": [
+      {
+       "end": 1797043198468,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043198468
+      },
+      {
+       "end": 1797043198470,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:checkKotlinGradlePluginConfigurationErrors",
+       "skip": "SKIPPED",
+       "start": 1797043198470
+      },
+      {
+       "end": 1797043198490,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generateExternalPluginSpecBuilders",
+       "start": 1797043198469
+      },
+      {
+       "end": 1797043198492,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:extractPrecompiledScriptPluginPlugins",
+       "start": 1797043198490
+      },
+      {
+       "end": 1797043198494,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:compileKotlin",
+       "start": 1797043198471
+      },
+      {
+       "end": 1797043198495,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043198494
+      },
+      {
+       "end": 1797043198497,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:pluginDescriptors",
+       "start": 1797043198496
+      },
+      {
+       "end": 1797043198499,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:processResources",
+       "start": 1797043198498
+      },
+      {
+       "end": 1797043198500,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:classes",
+       "start": 1797043198500
+      },
+      {
+       "end": 1797043198503,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:jar",
+       "start": 1797043198501
+      },
+      {
+       "end": 1797043198508,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:compilePluginsBlocks",
+       "start": 1797043198493
+      },
+      {
+       "end": 1797043198515,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generatePrecompiledScriptPluginAccessors",
+       "start": 1797043198508
+      },
+      {
+       "end": 1797043198516,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:generateScriptPluginAdapters",
+       "start": 1797043198515
+      },
+      {
+       "end": 1797043198530,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:compileKotlin",
+       "start": 1797043198517
+      },
+      {
+       "end": 1797043198532,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:compileJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043198531
+      },
+      {
+       "end": 1797043198534,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:pluginDescriptors",
+       "start": 1797043198533
+      },
+      {
+       "end": 1797043198535,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:processResources",
+       "start": 1797043198534
+      },
+      {
+       "end": 1797043198536,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:classes",
+       "start": 1797043198535
+      },
+      {
+       "end": 1797043198537,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:jar",
+       "start": 1797043198536
+      },
+      {
+       "end": 1797043199925,
+       "outcome": "from-cache",
+       "path": ":polaris-license-check-plugin:compileTestKotlin",
+       "start": 1797043198504
+      },
+      {
+       "end": 1797043199930,
+       "outcome": "skipped",
+       "path": ":polaris-license-check-plugin:compileTestJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043199929
+      },
+      {
+       "end": 1797043200668,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:pluginUnderTestMetadata",
+       "start": 1797043199931
+      },
+      {
+       "end": 1797043200673,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:processTestResources",
+       "start": 1797043200669
+      },
+      {
+       "end": 1797043200674,
+       "outcome": "executed",
+       "path": ":polaris-license-check-plugin:testClasses",
+       "start": 1797043200673
+      },
+      {
+       "end": 1797043200911,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:pluginUnderTestMetadata",
+       "start": 1797043200896
+      },
+      {
+       "end": 1797043200915,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:processTestResources",
+       "skip": "NO-SOURCE",
+       "start": 1797043200914
+      },
+      {
+       "end": 1797043203116,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:validatePlugins",
+       "start": 1797043200916
+      },
+      {
+       "end": 1797043204464,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:processIntegrationTestResources",
+       "skip": "NO-SOURCE",
+       "start": 1797043204462
+      },
+      {
+       "end": 1797043204920,
+       "outcome": "from-cache",
+       "path": ":polaris-license-check-plugin:test",
+       "start": 1797043200675
+      },
+      {
+       "end": 1797043204992,
+       "outcome": "from-cache",
+       "path": ":polaris-license-check-plugin:validatePlugins",
+       "start": 1797043204923
+      },
+      {
+       "end": 1797043204993,
+       "outcome": "up-to-date",
+       "path": ":polaris-license-check-plugin:check",
+       "start": 1797043204993
+      },
+      {
+       "end": 1797043211863,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:compileIntegrationTestKotlin",
+       "start": 1797043203118
+      },
+      {
+       "end": 1797043211867,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:compileIntegrationTestJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043211865
+      },
+      {
+       "end": 1797043211867,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:integrationTestClasses",
+       "start": 1797043211867
+      },
+      {
+       "end": 1797043211874,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:compileTestKotlin",
+       "start": 1797043198539
+      },
+      {
+       "end": 1797043229069,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:integrationTest",
+       "start": 1797043211868
+      },
+      {
+       "end": 1797043229100,
+       "outcome": "skipped",
+       "path": ":polaris-build-logic:compileTestJava",
+       "skip": "NO-SOURCE",
+       "start": 1797043229071
+      },
+      {
+       "end": 1797043229100,
+       "outcome": "up-to-date",
+       "path": ":polaris-build-logic:testClasses",
+       "start": 1797043229100
+      },
+      {
+       "end": 1797043250921,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:test",
+       "start": 1797043229101
+      },
+      {
+       "end": 1797043250922,
+       "outcome": "executed",
+       "path": ":polaris-build-logic:check",
+       "start": 1797043250921
+      }
+     ]
+    }
+   ],
+   "job": {
+    "cacheOutputs": {
+     "base-cache-restore-status": "current-lineage-hit",
+     "cache-family-key": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91",
+     "cache-lineage-prefix": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91-r-4a031c6fd1f125f218bbd1f465cc349ed8f67495ca55594b6b0af030aa26600c-g-",
+     "dependency-gc-due": "false",
+     "dependent-delta-artifact-count": "0",
+     "dependent-delta-status": "not-configured",
+     "gradle-ro-dep-cache": "",
+     "gradle-versions": "9.7.1",
+     "job-mode": "distributed-worker",
+     "read-only": "false",
+     "restored-cache-key": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91-r-4a031c6fd1f125f218bbd1f465cc349ed8f67495ca55594b6b0af030aa26600c-g-0af4f319e14c47c783e4776ac60b5a6e842aa162d8c1ac509d3af98c85e47f2d-d-0dfcf969f41572f8dcaac6c4008a9b7867495eaf833abd5bcc86e138d6a73abf",
+     "wrapper-count": "1",
+     "wrapper-downloaded-count": "1",
+     "wrapper-reused-count": "0"
+    },
+    "event": "push",
+    "imageVersion": "20261129.15.1",
+    "job": "quick-checks",
+    "runAttempt": "2",
+    "runId": "48918781684",
+    "runnerArch": "X64",
+    "runnerOs": "Linux",
+    "schema": 1,
+    "sha": "ba315a96dfe01b1f29f6d657f865a9b23d0f69ab"
+   }
+  },
+  "store-gradle-cache": {
+   "deps": {
+    "begin": {
+     "at": 1797043351545,
+     "bytes": 2506422512,
+     "files": 2865,
+     "phase": "begin",
+     "roDepCache": ""
+    },
+    "end": {
+     "at": 1797043352446,
+     "bytes": 2506422512,
+     "files": 2865,
+     "phase": "end",
+     "roDepCache": ""
+    }
+   },
+   "invocations": [],
+   "job": {
+    "cacheOutputs": {
+     "base-cache-restore-status": "current-lineage-hit",
+     "cache-family-key": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91",
+     "cache-lineage-prefix": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91-r-4a031c6fd1f125f218bbd1f465cc349ed8f67495ca55594b6b0af030aa26600c-g-",
+     "dependency-gc-due": "false",
+     "dependent-delta-artifact-count": "6",
+     "dependent-delta-status": "applied",
+     "gradle-ro-dep-cache": "",
+     "gradle-versions": "9.7.1",
+     "job-mode": "distributed-aggregator",
+     "read-only": "false",
+     "restored-cache-key": "mammoth-s1-gradle-e4864c4de3730d713ed43bd5792640a574ebac007b97c1a14800256d02695a91-r-4a031c6fd1f125f218bbd1f465cc349ed8f67495ca55594b6b0af030aa26600c-g-0af4f319e14c47c783e4776ac60b5a6e842aa162d8c1ac509d3af98c85e47f2d-d-0dfcf969f41572f8dcaac6c4008a9b7867495eaf833abd5bcc86e138d6a73abf",
+     "wrapper-count": "1",
+     "wrapper-downloaded-count": "1",
+     "wrapper-reused-count": "0"
+    },
+    "event": "push",
+    "imageVersion": "20261129.15.1",
+    "job": "store-gradle-cache",
+    "runAttempt": "2",
+    "runId": "48918781684",
+    "runnerArch": "X64",
+    "runnerOs": "Linux",
+    "schema": 1,
+    "sha": "ba315a96dfe01b1f29f6d657f865a9b23d0f69ab"
+   }
+  }
+ },
+ "upstream": "0aa0a722a5b8e6fd5ab97d0e1ed66eb412c87368",
+ "variant": "mammoth"
+}
