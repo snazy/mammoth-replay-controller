@@ -65,69 +65,69 @@
     "pr": {
       "total_exec_s": {
         "reference": {
-          "n": 2,
-          "median": 6102.0
-        },
-        "mammoth": {
-          "n": 3,
-          "median": 4796.0
-        }
-      },
-      "critical_path_s": {
-        "reference": {
-          "n": 2,
-          "median": 1723.5
-        },
-        "mammoth": {
-          "n": 3,
-          "median": 1736.0
-        }
-      },
-      "cache_s": {
-        "reference": {
-          "n": 2,
-          "median": 130.5
-        },
-        "mammoth": {
-          "n": 3,
-          "median": 256.0
-        }
-      },
-      "success_total_exec_s": {
-        "reference": {
           "n": 3,
           "median": 5153.0
         },
         "mammoth": {
-          "n": 3,
-          "median": 4796.0
+          "n": 4,
+          "median": 3848.0
         }
       },
-      "success_critical_path_s": {
+      "critical_path_s": {
         "reference": {
           "n": 3,
           "median": 1624.0
         },
         "mammoth": {
-          "n": 3,
-          "median": 1736.0
+          "n": 4,
+          "median": 1655.5
         }
       },
-      "success_cache_s": {
+      "cache_s": {
         "reference": {
           "n": 3,
           "median": 189.0
         },
         "mammoth": {
-          "n": 3,
-          "median": 256.0
+          "n": 4,
+          "median": 262.0
+        }
+      },
+      "success_total_exec_s": {
+        "reference": {
+          "n": 4,
+          "median": 4192.0
+        },
+        "mammoth": {
+          "n": 4,
+          "median": 3848.0
+        }
+      },
+      "success_critical_path_s": {
+        "reference": {
+          "n": 4,
+          "median": 1535.0
+        },
+        "mammoth": {
+          "n": 4,
+          "median": 1655.5
+        }
+      },
+      "success_cache_s": {
+        "reference": {
+          "n": 4,
+          "median": 196.0
+        },
+        "mammoth": {
+          "n": 4,
+          "median": 262.0
         }
       }
     }
   },
   "reruns": {
     "reference": {
-      "runs": 44,
+      "runs": 45,
       "runs_with_reruns": 6,
       "runs_not_succeeded": 0,
       "reruns": 6,
@@ -145,7 +145,7 @@
       "delay_to_success_s": 8828.0
     },
     "mammoth": {
-      "runs": 44,
+      "runs": 45,
       "runs_with_reruns": 2,
       "runs_not_succeeded": 0,
       "reruns": 2,
@@ -184,16 +184,16 @@
       }
     },
     "pr": {
-      "pairs": 21,
+      "pairs": 28,
       "net_s": {
-        "reference": 15435.0,
-        "mammoth": 14356.0,
-        "ratio": 0.9300939423388404
+        "reference": 16945.0,
+        "mammoth": 15453.0,
+        "ratio": 0.9119504278548244
       },
       "cache_s": {
-        "reference": 464.0,
-        "mammoth": 749.0,
-        "ratio": 1.6142241379310345
+        "reference": 730.0,
+        "mammoth": 1111.0,
+        "ratio": 1.521917808219178
       }
     }
   },
@@ -815,71 +815,71 @@
       "mode": "read-only",
       "phase": "preparation",
       "attrs": "",
-      "n": 18,
-      "median_s": 37.666,
-      "max_s": 64.843
+      "n": 24,
+      "median_s": 40.575,
+      "max_s": 86.013
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base discovery and admission",
       "attrs": "",
-      "n": 18,
-      "median_s": 37.0475,
-      "max_s": 64.279
+      "n": 24,
+      "median_s": 39.659,
+      "max_s": 85.521
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-artifacts",
-      "n": 18,
-      "median_s": 23.2825,
-      "max_s": 38.042
-    },
-    {
-      "variant": "mammoth",
-      "mode": "read-only",
-      "phase": "base SDK restore",
-      "attrs": "partition=wrapper-dists",
-      "n": 18,
-      "median_s": 3.1109999999999998,
-      "max_s": 7.741
+      "n": 24,
+      "median_s": 23.982999999999997,
+      "max_s": 45.25
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=build-cache",
-      "n": 18,
-      "median_s": 3.1025,
-      "max_s": 6.12
+      "n": 24,
+      "median_s": 3.387,
+      "max_s": 27.341
+    },
+    {
+      "variant": "mammoth",
+      "mode": "read-only",
+      "phase": "base SDK restore",
+      "attrs": "partition=wrapper-dists",
+      "n": 24,
+      "median_s": 3.1585,
+      "max_s": 13.589
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=transforms-metadata",
-      "n": 18,
-      "median_s": 3.0445,
-      "max_s": 5.083
+      "n": 24,
+      "median_s": 3.133,
+      "max_s": 5.966
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=dependency-metadata",
-      "n": 18,
-      "median_s": 1.427,
-      "max_s": 2.661
+      "n": 24,
+      "median_s": 1.604,
+      "max_s": 6.624
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=kotlin-dsl",
-      "n": 18,
-      "median_s": 1.3605,
+      "n": 24,
+      "median_s": 1.4055,
       "max_s": 2.891
     },
     {
@@ -887,16 +887,16 @@
       "mode": "read-only",
       "phase": "shared base validation",
       "attrs": "",
-      "n": 18,
+      "n": 24,
       "median_s": 0.87,
-      "max_s": 1.425
+      "max_s": 1.468
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=groovy-dsl",
-      "n": 18,
+      "n": 24,
       "median_s": 0.786,
       "max_s": 1.63
     },
@@ -905,8 +905,8 @@
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=module-support",
-      "n": 18,
-      "median_s": 0.557,
+      "n": 24,
+      "median_s": 0.5905,
       "max_s": 1.294
     },
     {
@@ -914,8 +914,8 @@
       "mode": "read-only",
       "phase": "base SDK restore",
       "attrs": "partition=dependencies-accessors",
-      "n": 18,
-      "median_s": 0.5075000000000001,
+      "n": 24,
+      "median_s": 0.529,
       "max_s": 1.051
     },
     {
@@ -923,8 +923,8 @@
       "mode": "read-only",
       "phase": "generation SDK restore",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.46799999999999997,
+      "n": 24,
+      "median_s": 0.4805,
       "max_s": 1.303
     },
     {
@@ -932,8 +932,8 @@
       "mode": "read-only",
       "phase": "base install",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.112,
+      "n": 24,
+      "median_s": 0.11,
       "max_s": 0.521
     },
     {
@@ -941,17 +941,17 @@
       "mode": "read-only",
       "phase": "finalization",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.0975,
-      "max_s": 0.137
+      "n": 24,
+      "median_s": 0.095,
+      "max_s": 0.143
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "shared base install planning",
       "attrs": "",
-      "n": 18,
-      "median_s": 0.0205,
+      "n": 24,
+      "median_s": 0.02,
       "max_s": 0.032
     },
     {
@@ -959,7 +959,7 @@
       "mode": "read-only",
       "phase": "restore preconditions",
       "attrs": "",
-      "n": 18,
+      "n": 24,
       "median_s": 0.013,
       "max_s": 0.03
     },
@@ -968,16 +968,16 @@
       "mode": "read-only",
       "phase": "generation control admission",
       "attrs": "",
-      "n": 18,
+      "n": 24,
       "median_s": 0.007,
-      "max_s": 0.011
+      "max_s": 0.012
     },
     {
       "variant": "mammoth",
       "mode": "read-only",
       "phase": "install staging retirement",
       "attrs": "",
-      "n": 18,
+      "n": 24,
       "median_s": 0.004,
       "max_s": 0.011
     },
@@ -986,7 +986,7 @@
       "mode": "read-only",
       "phase": "handoff creation",
       "attrs": "",
-      "n": 18,
+      "n": 24,
       "median_s": 0.0035,
       "max_s": 0.006
     },
@@ -995,7 +995,7 @@
       "mode": "read-only",
       "phase": "cleanup and retirement",
       "attrs": "",
-      "n": 36,
+      "n": 48,
       "median_s": 0.001,
       "max_s": 0.079
     },
