@@ -2,7 +2,8 @@
 
 Results of replaying Polaris's history in two repositories that differ only in how CI caches
 Gradle's state. Numbers are from the replay report of 2026-12-15; incidents and evidence are in
-[observations.md](observations.md), the setup in [launch-plan.md](launch-plan.md).
+[observations.md](observations.md), the setup in [launch-plan.md](launch-plan.md). What
+Polaris would change to adopt Mammoth is in [adoption.md](adoption.md).
 
 ## Summary
 
@@ -122,10 +123,11 @@ PR runs (6 per variant) point the same way: job time 0.90×, cache time 1.50×, 
   - Upload per job: 4 s against 2 s.
   - Store Gradle Cache job: aggregating 55 s against the incumbent's 34 s for unpacking the
     deltas, saving 22 s against 25 s.
-- **Mammoth's 429 reruns come from a configuration gap.** Only `build-checks` saves dependency
-  metadata, but `:rat` runs only in Quick Checks, so `apache-rat-core`'s resolution entry is never
-  saved and every Quick Checks build revalidates it: all 4 of Mammoth's Quick Checks reruns failed
-  on that file. The fifth (Other Integration Tests, a Guice jar) is likely the same kind of gap.
+- **4 of Mammoth's 5 429 reruns come from a configuration gap.** Only `build-checks` saves
+  dependency metadata, but `:rat` runs only in Quick Checks, so `apache-rat-core`'s resolution
+  entry is never saved and every Quick Checks build revalidates it: all 4 of Mammoth's Quick Checks
+  reruns failed on that file. The fifth (Other Integration Tests, a Guice jar) is not explained;
+  that job has no such gap.
 - **Build-cache hits are about equal.** Both variants took about 110 tasks from Gradle's build
   cache per build (85,849 against 83,521 over all first attempts). The two jcstress tasks of
   `build-checks` (about 6 minutes together) executed 14 times in 9 Mammoth events and 13 times in

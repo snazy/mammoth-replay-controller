@@ -32,12 +32,20 @@ All 4 of Mammoth's Quick Checks failures (`scored/main-42`, 59, 62, 69) were HTT
 Central on `HEAD .../apache-rat-core-0.18.pom`. `:rat` runs only in Quick Checks, but the
 prototype's configuration lets only `build-checks` write the `dependency-metadata` partition, so
 rat's resolution entry is never saved, and every Quick Checks build checks the file against the
-repository. The one 429 in Other Integration Tests (`main-46`, a Guice jar) is likely the same
-gap. The incumbent's failures were all on `kotlin-gradle-plugin-api` (see
+repository. The incumbent's failures were all on `kotlin-gradle-plugin-api` (see
 [report.md](report.md)).
 
-- Upstream Nessie's configuration has the same shape (`code-checks` is the only writer); whether
-  another job resolves dependencies `code-checks` doesn't is to be checked.
+- The workers' logs confirm it: in warm runs Quick Checks captures about 50 changed
+  `dependency-metadata` files, which the aggregator drops; the other non-writer jobs capture 2–3
+  (index files that change in every run). So Quick Checks is the only job with this gap.
+- The rat plugin resolves `apache-rat-core` through a detached configuration, which build logic
+  can't reach. The fix is to let `build-checks` run `rat` too (its `-x rat` excludes it); see
+  [adoption.md](adoption.md).
+- The one 429 in Other Integration Tests (`main-46`, a Guice jar) is not explained: that job has
+  no persistent gap.
+- Upstream Nessie's configuration has the same shape (`code-checks` is the only writer). There,
+  CI Test, CI intTest and CI intTest integrations each capture about 90–100 files per run that
+  `code-checks` doesn't resolve, most likely test-runtime dependencies.
 - A Mammoth question: whether non-writer workers could contribute resolution entries the writer
   lacks.
 
