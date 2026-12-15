@@ -4,6 +4,43 @@ What the Polaris replay showed so far, newest first. **Observed** entries are ba
 may stop working when runs are deleted or expire); **suspected** entries are explanations still to
 be confirmed. Smoke-campaign observations don't count towards the scored comparison.
 
+## Incumbent: the Store Gradle Cache cleanup empties the dependency cache (observed, 2026-12-15)
+
+In 9 warm events (`scored/main-16`, 18, 20, 22, 41, 56, 58, 60, 63) every incumbent producer job
+started with an (almost) empty dependency cache (0–42 files in `modules-2/files-2.1` instead of
+about 5,700) and downloaded all ~21,900 dependency files again. The Store Gradle Cache logs
+(archived under `polaris/logs/store-cache/reference/` on the `data` branch) show the cause:
+
+- The job runs setup-gradle with `cache-cleanup: on-success`. After `scored/main-15` its cleanup
+  logged `[subdir: .../modules-2/files-2.1] cleanup deleted 11552 files/directories`: the job runs
+  no build, so the dependencies it had restored counted as unused.
+- setup-gradle then saved `gradle-dependencies-v1-e7f22baf…` with 12 KB, and the next event's
+  jobs restored that entry.
+- In the event after that the re-downloaded files were new and survived the cleanup; their entry
+  had the key of the earlier full entry, which already existed, so it wasn't saved again but
+  restored by the next event. Its Store job deleted the files again, and the cycle repeated
+  (main-15 to main-22, main-55 to main-63).
+- The cleanup deleted nothing in the other Store runs; the logs don't show why.
+
+Mammoth didn't lose its dependency cache in any event. Effect on the comparison: in the 9 events
+the incumbent's cache time was higher (median 504 s against 294 s), its job time hardly, because
+re-downloading takes about as long as the revalidation it replaces.
+
+## Mammoth: Quick Checks revalidates `apache-rat-core` in every event (observed, 2026-12-15)
+
+All 4 of Mammoth's Quick Checks failures (`scored/main-42`, 59, 62, 69) were HTTP 429 from Maven
+Central on `HEAD .../apache-rat-core-0.18.pom`. `:rat` runs only in Quick Checks, but the
+prototype's configuration lets only `build-checks` write the `dependency-metadata` partition, so
+rat's resolution entry is never saved, and every Quick Checks build checks the file against the
+repository. The one 429 in Other Integration Tests (`main-46`, a Guice jar) is likely the same
+gap. The incumbent's failures were all on `kotlin-gradle-plugin-api` (see
+[report.md](report.md)).
+
+- Upstream Nessie's configuration has the same shape (`code-checks` is the only writer); whether
+  another job resolves dependencies `code-checks` doesn't is to be checked.
+- A Mammoth question: whether non-writer workers could contribute resolution entries the writer
+  lacks.
+
 ## Mammoth: needless `groovy-dsl`, `module-support` and `wrapper-dists` changes (observed, 2026-12-08)
 
 Two Mammoth issues make every Gradle job report changes that aren't real; both are fixed after
@@ -19,6 +56,9 @@ Two Mammoth issues make every Gradle job report changes that aren't real; both a
   | --- | --- | --- |
   | `scored/main-01` | 512 files, 1.8 MB | 235 files, 1.1 MB |
   | `scored/main-11` | 2912 files, 10.1 MB | 1315 files, 6.4 MB |
+  | `scored/main-69` | 15032 files, 52.5 MB | 1819 files, 8.8 MB |
+
+  `module-support` grew much less after `main-11`; not investigated.
 
 - **Wrapper download lock.** Every wrapper run touched `<distribution>.zip.lck`, so each worker
   captured it as a changed `wrapper-dists` file (`captured=1 files/0 logical bytes`). The
@@ -75,7 +115,9 @@ both warm:
   verifies files it has locally but has no resolution entry (`modules-*/metadata-*`) for. A warm
   Nessie incumbent build shows the same (6,192 HEAD requests, see the Nessie
   [report](../nessie/report.md)).
-- One build per variant. **To check with the scored data:** whether every warm event shows this.
+- One build per variant. **Checked with the scored data:** in each of the 337 paired first builds
+  of warm events, the incumbent took longer until its first task (median 31 s against 12 s, see
+  [report.md](report.md)).
 
 ## Mammoth 0.8.5 workers skip their uploads (observed, 2026-12-06)
 
@@ -112,11 +154,11 @@ seed was warm from the aborted first seed, whose aggregator saved despite the fa
   seed, which makes up about 380 s of `build-checks`' 550 s against 223 s in `main-01`.
 - **Not explained yet.** Candidates: the incumbent's delta handling for a cold start (one big
   delta per job, merged in one Gradle home), or cache cleanup when setup-gradle saves.
-- **To check with the scored data:** for every `main` and PR event, the outcome of both jcstress
-  tasks in both variants. The scored seed starts cold in both variants, so `scored/main-01` shows
-  whether the reference loses them again after a cold seed. If the reference executes them
-  repeatedly while Mammoth takes them from its cache, that's another improvement from Mammoth.
-  If it happens only after cold starts, it matters little in steady state.
+- **Checked with the scored data:** the reference took both tasks from its cache in
+  `scored/main-01` after the cold seed. Over the scored campaign the tasks executed 13 times in 8
+  reference events and 14 times in 9 Mammoth events, the seed included, so neither variant loses
+  them systematically. Not explained: the events where one variant executed them and the other
+  didn't (e.g. `main-06` reference, `main-07` Mammoth).
 
 ## Mammoth's worker post step hangs after a job timeout (observed, 2026-12-06)
 
